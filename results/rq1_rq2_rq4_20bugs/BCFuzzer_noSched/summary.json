@@ -1,0 +1,132 @@
+{
+  "tool": "BCFuzzer_noSched",
+  "duration_secs": 121.8,
+  "executed_tests": 8,
+  "matched_catalog_ids": [
+    "CM-NEW-14",
+    "CM-RC-01",
+    "CM-RC-02",
+    "FB-NEW-01"
+  ],
+  "matched_paper_ids": [
+    1,
+    2,
+    5,
+    12
+  ],
+  "top20_count": 4,
+  "exec_log": [
+    {
+      "platform": "chainmaker",
+      "profile": "cm_tbft",
+      "scope": "single_non_validator",
+      "key": "bc1.consensus.cross_protocol_switch",
+      "op": "cons_switch_raft_on_tbft",
+      "seed": "cm_nonval_idle_observe",
+      "admission": "admitted",
+      "duration_secs": 20.39,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-CHAINMAKER-001-d4b4c5"
+      ]
+    },
+    {
+      "platform": "chainmaker",
+      "profile": "cm_tbft",
+      "scope": "single_non_validator",
+      "key": "bc1.consensus.cross_protocol_switch",
+      "op": "cons_switch_maxbft_on_tbft",
+      "seed": "cm_nonval_idle_observe",
+      "admission": "admitted",
+      "duration_secs": 43.37,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-CHAINMAKER-002-6f8942"
+      ]
+    },
+    {
+      "platform": "chainmaker",
+      "profile": "cm_dpos",
+      "scope": "shared_genesis",
+      "key": "bc1.dpos.ext_config.TBFT_propose_timeout",
+      "op": "cons_dpos_invalid_duration_segv",
+      "seed": "cm_dpos_startup_idle",
+      "admission": "startup_anomaly",
+      "duration_secs": 12.17,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-CHAINMAKER-003-2739e2"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_rpbft_evm",
+      "scope": "shared_genesis",
+      "key": "genesis.consensus.epoch_block_num",
+      "op": "cons_rpbft_epoch_block_num_zero",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.96,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-001-893504"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.txpool.check_block_limit",
+      "op": "tx_disable_block_limit_check",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.94,
+      "findings": [],
+      "report_ids": []
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.experimental.single_point_consensus",
+      "op": "cons_single_point_true",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.96,
+      "findings": [],
+      "report_ids": []
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_ext",
+      "scope": "single_validator",
+      "key": "ini.p2p.enable_ssl_verify",
+      "op": "net_disable_ssl_verify",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.97,
+      "findings": [],
+      "report_ids": []
+    },
+    {
+      "platform": "geth",
+      "profile": "geth_pos_engine",
+      "scope": "shared_genesis",
+      "key": "genesis.gasLimit",
+      "op": "cons_gaslimit_below_min_5000",
+      "seed": "geth_startup_smoke",
+      "admission": "admitted",
+      "duration_secs": 0.78,
+      "findings": [],
+      "report_ids": []
+    }
+  ]
+}

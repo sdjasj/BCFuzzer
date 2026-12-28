@@ -1,0 +1,66 @@
+{
+  "tool": "ECFuzz",
+  "duration_secs": 41.7,
+  "executed_tests": 4,
+  "matched_catalog_ids": [
+    "FB-NEW-01"
+  ],
+  "matched_paper_ids": [
+    12
+  ],
+  "top20_count": 1,
+  "exec_log": [
+    {
+      "platform": "fisco",
+      "profile": "fisco_rpbft_evm",
+      "scope": "shared_genesis",
+      "key": "genesis.consensus.epoch_block_num",
+      "op": "cons_rpbft_epoch_block_num_zero",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.97,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-001-893504"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.txpool.check_block_limit",
+      "op": "tx_disable_block_limit_check",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 9.96,
+      "findings": [],
+      "report_ids": []
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.experimental.single_point_consensus",
+      "op": "cons_single_point_true",
+      "seed": "fisco_single_tx",
+      "admission": "admitted",
+      "duration_secs": 16.48,
+      "findings": [],
+      "report_ids": []
+    },
+    {
+      "platform": "geth",
+      "profile": "geth_pos_engine",
+      "scope": "shared_genesis",
+      "key": "genesis.gasLimit",
+      "op": "cons_gaslimit_below_min_5000",
+      "seed": "geth_startup_smoke",
+      "admission": "admitted",
+      "duration_secs": 0.98,
+      "findings": [],
+      "report_ids": []
+    }
+  ]
+}

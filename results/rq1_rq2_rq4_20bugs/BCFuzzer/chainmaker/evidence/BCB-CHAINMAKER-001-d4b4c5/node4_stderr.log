@@ -1,0 +1,18 @@
+2026-12-18 16:04:24.309326 I | Allocated new queue in 20.469µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1765 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc0293c3400, {0xc02b3e2360, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc0293c3400, 0xc02b3d6858)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1764
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg

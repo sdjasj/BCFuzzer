@@ -5,22 +5,23 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Runtime artifacts (campaigns produce these under --output dirs)
+# Compiled binaries and large instrumentation outputs
+bin/
 runtime/
 state/
+generated/
 *.gcda
+*.gcno
 *.gcov
 *.lcov
-goc.log
-sdk.log.*
-coverage/
+*.profraw
+*.profdata
+sdk.log*
+default.log*
 
 # Editor / OS
 .vscode/
 .idea/
 *.swp
 .DS_Store
-
-# Temporary build outputs
-/tmp/
 *.tmp

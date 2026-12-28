@@ -1,0 +1,96 @@
+1ad9a62bb4cfc904b11127a4d59f5a9bcf79456e848995b831da0fe61ad723744c3855bf9c3a0c4c10597926b5150e3f98447cb19c35a69af9bc046b2bde7f9ab68d033987696bab7dcc4f03510abac87a79ce79f6117206ef7efba905161624104af8abf3a7dc821844fdb74f6b6eefefc3b56662de95e8857b374edb17641c5f27b98db92140475884501040330203010001,currentNodeSize=2
+info|2026-12-18 16:11:34.288401|p2pTeardown-0x00007f5e9153c6c0|[Gateway][GatewayNodeManager]onRemoveNodeIDs,p2pid=ac70b98b
+info|2026-12-18 16:11:34.288406|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]PeersRouterTable: removeP2PID,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288411|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288418|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288460|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288471|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288478|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288486|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288492|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288565|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288582|p2pTeardown-0x00007f5e9153c6c0|[Gateway][Router]GatewayStatus: removeP2PNode,p2pID=ac70b98b
+info|2026-12-18 16:11:34.288587|p2pTeardown-0x00007f5e9153c6c0|[P2PService][Service2][onEraseSession],dst=ac70b98b
+info|2026-12-18 16:11:34.288593|p2pTeardown-0x00007f5e9153c6c0|[P2PService][Service]onDisconnect,code=3,what=Dynamic exception type: bcos::gateway::NetworkException
+std::exception::what: Disconnect
+info|2026-12-18 16:11:34.288627|p2pTeardown-0x00007f5e9153c6c0|[P2PService][P2PSession][P2PSession::~P2PSession] this=0x7f5df402cda0
+info|2026-12-18 16:11:34.288672|p2pTeardown-0x00007f5e9153c6c0|[SESSION][Session][Session::~Session] this=0x7f5e00012970
+info|2026-12-18 16:11:34.335487|fisco-bcos-0x000000002eb6e880|[HTTP][SERVER][stop]http server
+info|2026-12-18 16:11:34.335572|fisco-bcos-0x000000002eb6e880|[stopThread]stop the timer thread
+info|2026-12-18 16:11:34.335634|timerFactory-0x00007f5e067fc6c0|[startThread]the timer thread stop
+info|2026-12-18 16:11:34.354026|fisco-bcos-0x000000002eb6e880|[EVENT][SUB][stop]stop event sub successfully
+info|2026-12-18 16:11:34.359223|fisco-bcos-0x000000002eb6e880|[HTTP][SERVER][stop]http server
+info|2026-12-18 16:11:34.359250|fisco-bcos-0x000000002eb6e880|[stopThread]stop the timer thread
+info|2026-12-18 16:11:34.359310|timerFactory-0x00007f5d9c7c06c0|[startThread]the timer thread stop
+info|2026-12-18 16:11:34.359478|fisco-bcos-0x000000002eb6e880|[RPC][RPC][RPC][stop]stop rpc successfully
+warning|2026-12-18 16:11:34.359567|ioService-0x00007f5e13fff6c0|[P2PService][Service]timer canceled,code=system:125
+info|2026-12-18 16:11:34.360669|fisco-bcos-0x000000002eb6e880|[P2PService][P2PSession][P2PSession::~P2PSession] this=0x7f5de000f1d0
+info|2026-12-18 16:11:34.360712|fisco-bcos-0x000000002eb6e880|[P2PService][P2PSession][P2PSession::~P2PSession] this=0x7f5e640039a0
+info|2026-12-18 16:11:34.360753|fisco-bcos-0x000000002eb6e880|[Gateway][Gateway]stop end.
+info|2026-12-18 16:11:34.360766|fisco-bcos-0x000000002eb6e880|[FRONTSERVICE]Stop the front service
+info|2026-12-18 16:11:34.360941|fisco-bcos-0x000000002eb6e880|[FrontService]FrontService stop,nodeID=cab623be471d34b1450bc6d91aad40a23ec80239abe7c4ee814c44d9587c93cc88cfafeefd6978ef46744e22b830ef2b32e4f8ec0c7c7ffcc379f9a7b928f7b5,groupID=group0
+info|2026-12-18 16:11:34.360971|fisco-bcos-0x000000002eb6e880|[CONSENSUS][SEALER]stop the sealer
+info|2026-12-18 16:11:34.364700|fisco-bcos-0x000000002eb6e880|[BLOCK SYNC]Stop BlockSync
+info|2026-12-18 16:11:34.470135|fisco-bcos-0x000000002eb6e880|[CONSENSUS][Core]Stop consensusEngine
+info|2026-12-18 16:11:34.471414|fisco-bcos-0x000000002eb6e880|[CONSENSUS][Core]ConsensusEngine stopped
+info|2026-12-18 16:11:34.472440|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]stop the PBFTEngine
+info|2026-12-18 16:11:34.472479|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]Stop the PBFT module.
+info|2026-12-18 16:11:34.472531|fisco-bcos-0x000000002eb6e880|[STORAGE-RocksDB]rocksdb stopped
+info|2026-12-18 16:11:34.472552|fisco-bcos-0x000000002eb6e880|[INITIALIZER]Stop the txpool
+info|2026-12-18 16:11:34.473119|fisco-bcos-0x000000002eb6e880|[SYNC]stop TransactionSync
+info|2026-12-18 16:11:34.473145|fisco-bcos-0x000000002eb6e880|[TXPOOL]Stop the txpool.
+info|2026-12-18 16:11:34.473331|fisco-bcos-0x000000002eb6e880|[FRONTSERVICE]The front service has already been stopped
+info|2026-12-18 16:11:34.473349|fisco-bcos-0x000000002eb6e880|[CONSENSUS][SEALER]the sealer has already been stopped
+info|2026-12-18 16:11:34.473357|fisco-bcos-0x000000002eb6e880|[BLOCK SYNC]BlockSync has already been stopped
+info|2026-12-18 16:11:34.473364|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]The PBFT module has already been stopped!
+info|2026-12-18 16:11:34.473393|fisco-bcos-0x000000002eb6e880|[STORAGE-RocksDB]rocksdb stopped
+info|2026-12-18 16:11:34.473397|fisco-bcos-0x000000002eb6e880|[INITIALIZER]The txpool has already been stopped
+info|2026-12-18 16:11:34.473680|fisco-bcos-0x000000002eb6e880|[CONSENSUS][SEALER]the sealer has already been stopped
+info|2026-12-18 16:11:34.473689|fisco-bcos-0x000000002eb6e880|[BLOCK SYNC]BlockSync has already been stopped
+info|2026-12-18 16:11:34.473694|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]The PBFT module has already been stopped!
+info|2026-12-18 16:11:34.473705|fisco-bcos-0x000000002eb6e880|[STORAGE-RocksDB]rocksdb stopped
+info|2026-12-18 16:11:34.473718|fisco-bcos-0x000000002eb6e880|[INITIALIZER]The txpool has already been stopped
+info|2026-12-18 16:11:34.473724|fisco-bcos-0x000000002eb6e880|[FRONTSERVICE]The front service has already been stopped
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+info|2026-12-18 16:11:28.171810|fisco-bcos-0x000000002eb6e880|[NodeConfig]loadLedgerConfig,consensus_type=pbft,block_tx_count_limit=1000,gas_limit=3000000000,leader_period=1,minSealTime=0,compatibilityVersion=3.17.1
+info|2026-12-18 16:11:28.172603|fisco-bcos-0x000000002eb6e880|[NodeConfig]loadLedgerConfig,consensus_type=pbft,block_tx_count_limit=1000,gas_limit=3000000000,leader_period=1,minSealTime=0,compatibilityVersion=3.17.1
+info|2026-12-18 16:11:28.375174|fisco-bcos-0x000000002eb6e880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:11:28.375745|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=ff7e610d...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:11:28.375761|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]PBFTConfig: resetExpectedCheckPoint,committedIndex=0,consNum=1,committedHash=ff7e610d...,view=0,toView=0,changeCycle=0,expectedCheckPoint=0,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...,expectedCheckPoint=0
+info|2026-12-18 16:11:28.375791|fisco-bcos-0x000000002eb6e880|[CONSENSUS][Core][METRIC]updateConsensusNodeList,nodeNum=10,nodeIndex=8,committedIndex=0
+info|2026-12-18 16:11:28.375799|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]notifyResetSealing,committedIndex=0,consNum=1,committedHash=ff7e610d...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.375828|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]reNotifySealer,expectedStart=1,highWaterMark=51,leader=1,committedIndex=0,consNum=1,committedHash=ff7e610d...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.375839|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]notifyResetSealing success,committedIndex=0,consNum=1,committedHash=ff7e610d...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.375851|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=ff7e610d...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.386327|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:11:28.386352|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.386483|fisco-bcos-0x000000002eb6e880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:11:28.386966|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:11:28.386982|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.387377|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=8,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.389532|fisco-bcos-0x000000002eb6e880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=8,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:28.437962|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=1
+info|2026-12-18 16:11:28.437995|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:11:28.439326|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=2
+info|2026-12-18 16:11:28.439334|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=aa216493
+info|2026-12-18 16:11:28.445144|fisco-bcos-0x00007f5e904396c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=3
+info|2026-12-18 16:11:28.445153|fisco-bcos-0x00007f5e904396c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:11:28.447521|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=4
+info|2026-12-18 16:11:28.447534|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:11:28.453740|fisco-bcos-0x00007f5e72ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=5
+info|2026-12-18 16:11:28.453783|fisco-bcos-0x00007f5e72ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:11:28.456132|fisco-bcos-0x00007f5e904396c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=6
+info|2026-12-18 16:11:28.456147|fisco-bcos-0x00007f5e904396c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:11:28.456321|fisco-bcos-0x00007f5e72ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=7
+info|2026-12-18 16:11:28.456335|fisco-bcos-0x00007f5e72ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:11:28.462995|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=8
+info|2026-12-18 16:11:28.463007|fisco-bcos-0x00007f5e737fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:11:28.467239|fisco-bcos-0x00007f5e904396c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=9
+info|2026-12-18 16:11:28.467259|fisco-bcos-0x00007f5e904396c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:11:31.086350|pbft-0x00007f5e1977a6c0|[CONSENSUS][PBFT]handlePrePrepareMsg,reqHash=875a7a7c...,reqIndex=1,reqV=1,fromIdx=2,wait(ms)=2,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...,utc=1452628212
+info|2026-12-18 16:11:31.086442|pbft-0x00007f5e1977a6c0|[CONSENSUS][PBFT]handlePrePrepareMsg: reject non-local-view PrePrepare in the normal path,reqHash=875a7a7c...,reqIndex=1,reqV=1,fromIdx=2,wait(ms)=2,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:11:31.088720|pbft-0x00007f5e1977a6c0|[CONSENSUS][PBFT]addPrepareCache,reqHash=875a7a7c...,reqIndex=1,reqV=1,fromIdx=2,wait(ms)=1,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...,weight=1
+info|2026-12-18 16:11:31.089188|pbft-0x00007f5e1977a6c0|[CONSENSUS][PBFT]addCommitCache,reqHash=875a7a7c...,reqIndex=1,reqV=1,fromIdx=2,wait(ms)=2,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...,weight=1
+info|2026-12-18 16:11:31.089650|pbft-0x00007f5e1977a6c0|[CONSENSUS][PBFT]handleCheckPointMsg: try to add the checkpoint message into the cache,reqHash=edb2c607...,reqIndex=1,reqV=1,fromIdx=2,wait(ms)=2,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...

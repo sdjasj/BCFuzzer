@@ -1,0 +1,167 @@
+[
+  {
+    "report_id": "BCB-GETH-001-a1d739",
+    "timestamp": "2026-12-18T08:20:45.820401+00:00",
+    "platform": "geth",
+    "profile": "geth_pos_engine",
+    "scope": "single_validator",
+    "placement_hash": "2da0d011e346455b4355",
+    "seed_id": "geth_nat_quic_enr",
+    "bug_type": "PeerFailure",
+    "detector_id": "D3",
+    "title": "NAT port-mapping ENR corruption (unmapped enr.QUIC / overwritten enr.UDP)",
+    "severity": "high",
+    "summary": "NAT-PMP mapped disc_udp 16110->16117, quic_udp 16113->16118, tcp 16110->16119, yet peer-visible ENR advertises udp=16117, quic=16113, tcp=16119 (quic_unmapped=True, udp_overwritten_by_quic=False)",
+    "mutations": [
+      {
+        "op": "net_nat_pmp_with_quic_port",
+        "key": "cli.coupled.nat_quic_port",
+        "category": "network",
+        "carrier": "cli_flag",
+        "value": {
+          "nat": "pmp:127.0.0.1",
+          "quic.port": "auto"
+        },
+        "scope": "single_validator",
+        "profile": "geth_pos_engine",
+        "meta": {
+          "tags": [
+            "nat_quic_enr"
+          ],
+          "preferred_seed": "geth_nat_quic_enr"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node0",
+      "node1"
+    ],
+    "evidence": {
+      "local_disc_udp": 16110,
+      "local_quic_udp": 16113,
+      "nat_mapped_disc_udp": 16117,
+      "nat_mapped_quic_udp": 16118,
+      "nat_mapped_tcp": 16119,
+      "enr_self": {
+        "seq": 1797582040362,
+        "eth": "c684488f179780",
+        "id": "7634",
+        "ip": "127.0.0.1",
+        "qh": "d366fef97b0ebdc281e8df61dfd0f34a7919702386ce6f935da167b9b726de8d8748efe7114bc3dbe640050a59ae19ee562101d84ab9b38a7c63e945996d6767",
+        "quic": 16113,
+        "secp256k1": "0206627c3a3b57908afe05778801a83aefa1636f2e4a5923b13f6b785ee3389487",
+        "snap": "",
+        "tcp": 16119,
+        "udp": 16117
+      },
+      "enr_peer_visible": {
+        "seq": 1797582040362,
+        "eth": "c684488f179780",
+        "id": "7634",
+        "ip": "127.0.0.1",
+        "qh": "d366fef97b0ebdc281e8df61dfd0f34a7919702386ce6f935da167b9b726de8d8748efe7114bc3dbe640050a59ae19ee562101d84ab9b38a7c63e945996d6767",
+        "quic": 16113,
+        "secp256k1": "0206627c3a3b57908afe05778801a83aefa1636f2e4a5923b13f6b785ee3389487",
+        "snap": "",
+        "tcp": 16119,
+        "udp": 16117
+      },
+      "peer_count_node1": 1,
+      "pmp_requests": [
+        {
+          "op": "map_TCP",
+          "int_port": 16110,
+          "ext_port": 16119,
+          "lifetime": 600
+        },
+        {
+          "op": "ext_ip",
+          "ip": "127.0.0.1"
+        },
+        {
+          "op": "map_TCP",
+          "int_port": 16110,
+          "ext_port": 16119,
+          "lifetime": 600
+        },
+        {
+          "op": "map_UDP",
+          "int_port": 16113,
+          "ext_port": 16118,
+          "lifetime": 600
+        },
+        {
+          "op": "map_UDP",
+          "int_port": 16110,
+          "ext_port": 16117,
+          "lifetime": 600
+        }
+      ],
+      "quic_unmapped": true,
+      "udp_overwritten_by_quic": false,
+      "enr_nat_port_mismatch": true,
+      "affected_nodes": [
+        "node0",
+        "node1"
+      ],
+      "enr_mismatch_summary": "NAT-PMP mapped disc_udp 16110->16117, quic_udp 16113->16118, tcp 16110->16119, yet peer-visible ENR advertises udp=16117, quic=16113, tcp=16119 (quic_unmapped=True, udp_overwritten_by_quic=False)"
+    },
+    "duration_secs": 4.43,
+    "matched_known_id": null
+  },
+  {
+    "report_id": "BCB-GETH-002-45e736",
+    "timestamp": "2026-12-18T08:20:51.508575+00:00",
+    "platform": "geth",
+    "profile": "geth_pos_engine",
+    "scope": "single_validator",
+    "placement_hash": "4c6b78f37a697a2a7f64",
+    "seed_id": "geth_eth72_blob_partial_delivery",
+    "bug_type": "PeerFailure",
+    "detector_id": "D2",
+    "title": "Permanent in-memory fetcher state leak after partial cell delivery",
+    "severity": "high",
+    "summary": "After 3 partial ETH/72 cell deliveries and peer disconnects (net_peerCount=0), BlobFetcher permanently leaked eth_fetcher_blob_fetching_hashes=3",
+    "mutations": [
+      {
+        "op": "tx_blobpool_fetchprob_100",
+        "key": "cli.blobpool.fetchprobability",
+        "category": "transaction",
+        "carrier": "cli_flag",
+        "value": 100,
+        "scope": "single_validator",
+        "profile": "geth_pos_engine",
+        "meta": {
+          "tags": [
+            "blob_fetcher_eth72"
+          ],
+          "preferred_seed": "geth_eth72_blob_partial_delivery"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node0"
+    ],
+    "evidence": {
+      "driver_result": {
+        "rounds": 3,
+        "partial_deliveries": 3,
+        "empty_deliveries": 1,
+        "get_cells_received": 4,
+        "eth72_negotiated": true
+      },
+      "peers_after_disconnect": 0,
+      "blob_fetching_hashes": 3,
+      "blob_fetching_peers": 0,
+      "blob_request_out": 7,
+      "blob_request_done": 3,
+      "leaked_fetcher_hashes": 3,
+      "affected_nodes": [
+        "node0"
+      ],
+      "fetcher_leak_summary": "After 3 partial ETH/72 cell deliveries and peer disconnects (net_peerCount=0), BlobFetcher permanently leaked eth_fetcher_blob_fetching_hashes=3"
+    },
+    "duration_secs": 5.53,
+    "matched_known_id": null
+  }
+]

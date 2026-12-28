@@ -1,0 +1,65 @@
+{
+  "report_id": "BCB-FISCO-001-cc728a",
+  "timestamp": "2026-12-18T08:09:54.225545+00:00",
+  "platform": "fisco",
+  "profile": "fisco_pbft_evm",
+  "scope": "single_validator",
+  "placement_hash": "3f206c6301bafae401a5",
+  "seed_id": "fisco_rotating_reconnect_oom",
+  "bug_type": "PeerFailure",
+  "detector_id": "D2",
+  "title": "Remote/cross-node OOM kill on honest peer",
+  "severity": "critical",
+  "summary": "node1 killed (rc=-9, peak_rss=992.5 MiB)",
+  "mutations": [
+    {
+      "op": "net_uuid_oversized_24m_rotating",
+      "key": "ini.p2p.uuid",
+      "category": "network",
+      "carrier": "node_config",
+      "value": {
+        "mode": "rotating_large",
+        "size_bytes": 25165824,
+        "cycles": 20
+      },
+      "scope": "single_validator",
+      "profile": "fisco_pbft_evm",
+      "meta": {
+        "tags": [
+          "rotating_reconnect"
+        ],
+        "preferred_seed": "fisco_rotating_reconnect_oom"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1"
+  ],
+  "evidence": {
+    "oom_nodes": [
+      {
+        "node": "node1",
+        "exit_code": -9,
+        "peak_rss_mb": 992.5,
+        "rss_series_mb": [
+          54.9,
+          103.5,
+          199.7,
+          295.6,
+          391.6,
+          487.7,
+          559.9,
+          656.1,
+          728.0,
+          776.2,
+          824.4,
+          896.3,
+          944.5,
+          992.5
+        ]
+      }
+    ]
+  },
+  "duration_secs": 61.38,
+  "matched_known_id": null
+}

@@ -1,0 +1,63 @@
+PnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+DEBUG[12-18|16:11:57.147] Failed to add random port mapping        protocol=UDP extport=28815 intport=15825 err="SOAP fault. Code: s:Client | Explanation: UPnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+TRACE[12-18|16:11:57.723] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x6003cbbe594c5427
+TRACE[12-18|16:11:57.723] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x6003cbbe594c5427 tot=1 n=0
+TRACE[12-18|16:11:57.724] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x847e8ed0cb78959c
+TRACE[12-18|16:11:57.724] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x847e8ed0cb78959c tot=1 n=0
+DEBUG[12-18|16:11:57.931] Failed to add random port mapping        protocol=UDP extport=38089 intport=15825 err="SOAP fault. Code: s:Client | Explanation: UPnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+DEBUG[12-18|16:11:57.931] Couldn't add port mapping                proto=UDP extport=0 intport=15825 interface="UPNP IGDv1-IP1" err="SOAP fault. Code: s:Client | Explanation: UPnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+TRACE[12-18|16:11:58.724] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8b9d7447f233bf7e
+TRACE[12-18|16:11:58.724] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8b9d7447f233bf7e tot=1 n=0
+TRACE[12-18|16:11:58.725] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0xb2efc33fcd2f4b17
+TRACE[12-18|16:11:58.725] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0xb2efc33fcd2f4b17 tot=1 n=0
+TRACE[12-18|16:11:59.725] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5d96ea2184615c4e
+TRACE[12-18|16:11:59.726] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5d96ea2184615c4e tot=1 n=0
+TRACE[12-18|16:11:59.726] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x75c114d28449648b
+TRACE[12-18|16:11:59.726] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x75c114d28449648b tot=1 n=0
+TRACE[12-18|16:11:59.988] << PING/v5                               id=df5225849be98f7f addr=127.0.0.1:15822   req=0x034cf2b2ad9eb915 enrseq=1,797,581,510,690
+TRACE[12-18|16:11:59.988] >> PONG/v5                               id=df5225849be98f7f addr=127.0.0.1:15822   req=0x034cf2b2ad9eb915 enrseq=1,797,581,510,130
+TRACE[12-18|16:11:59.989] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x198a14e5b0582651
+TRACE[12-18|16:11:59.989] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x198a14e5b0582651 tot=1 n=0
+DEBUG[12-18|16:12:00.143] Tx tracker status                        need-resubmit=0 stale=0 ok=0
+TRACE[12-18|16:12:00.728] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x696a3f6969bf39c1
+TRACE[12-18|16:12:00.729] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x696a3f6969bf39c1 tot=1 n=0
+TRACE[12-18|16:12:00.731] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5c4174cded6e4908
+TRACE[12-18|16:12:00.732] >> NODES/v5                              id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5c4174cded6e4908 tot=1 n=0
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+TRACE[12-18|16:11:50.697] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822 req=0xf7fe45463ac649ff
+TRACE[12-18|16:11:50.698] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822 req=0x8e9c98d44a8ba54b
+TRACE[12-18|16:11:50.698] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822 req=0xa4cb5ab2c644073b
+TRACE[12-18|16:11:50.699] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822 req=0xfa02361bc1397c21
+TRACE[12-18|16:11:50.704] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822 req=0xa8fae3c6dcb7f949
+TRACE[12-18|16:11:51.143] >> FINDNODE/v5                           id=df5225849be98f7f addr=203.0.113.1:15822 req=0x49ade1e774c38a45
+TRACE[12-18|16:11:51.142] Discarding dial candidate                id=df5225849be98f7f ip=203.0.113.1 reason="not contained in netrestrict list"
+TRACE[12-18|16:11:51.705] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x3d1327b0a4570e02
+TRACE[12-18|16:11:51.706] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8436ec597b3b9d85
+TRACE[12-18|16:11:51.843] Discarding dial candidate                id=df5225849be98f7f ip=203.0.113.1 reason="not contained in netrestrict list"
+TRACE[12-18|16:11:51.843] >> PING/v5                               id=df5225849be98f7f addr=203.0.113.1:15822 req=0xf0c341a66ed4f509 enrseq=1,797,581,510,129
+DEBUG[12-18|16:11:52.544] Removed dead node                        b=16 id=df5225849be98f7f ip=203.0.113.1
+TRACE[12-18|16:11:52.544] >> FINDNODE/v5                           id=df5225849be98f7f addr=203.0.113.1:15822 req=0xbae678847fd299df
+TRACE[12-18|16:11:52.707] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x6e5a78146c52e9fc
+TRACE[12-18|16:11:52.709] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x3d29ee07df46d29e
+TRACE[12-18|16:11:53.122] << PING/v5                               id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8f5f8e0a1ef184e7 enrseq=1,797,581,510,690
+TRACE[12-18|16:11:53.123] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x3836fb1d82d5d6f4
+TRACE[12-18|16:11:53.709] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0xf566235c3a6f7191
+TRACE[12-18|16:11:53.711] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0xe779022a6958de63
+TRACE[12-18|16:11:54.711] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x16d75864b37b71bb
+TRACE[12-18|16:11:54.713] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x096a1dbfb5a36c41
+TRACE[12-18|16:11:55.712] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0xae0074b82feca5cd
+TRACE[12-18|16:11:55.720] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x3f30e5f53b0191f3
+TRACE[12-18|16:11:56.721] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8c2319adca7a5fba
+TRACE[12-18|16:11:56.722] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x799cfd8c36fa0096
+TRACE[12-18|16:11:57.723] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x6003cbbe594c5427
+TRACE[12-18|16:11:57.724] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x847e8ed0cb78959c
+TRACE[12-18|16:11:58.724] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x8b9d7447f233bf7e
+TRACE[12-18|16:11:58.725] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0xb2efc33fcd2f4b17
+TRACE[12-18|16:11:59.725] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5d96ea2184615c4e
+TRACE[12-18|16:11:59.726] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x75c114d28449648b
+TRACE[12-18|16:11:59.988] << PING/v5                               id=df5225849be98f7f addr=127.0.0.1:15822   req=0x034cf2b2ad9eb915 enrseq=1,797,581,510,690
+TRACE[12-18|16:11:59.989] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x198a14e5b0582651
+TRACE[12-18|16:12:00.728] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x696a3f6969bf39c1
+TRACE[12-18|16:12:00.731] << FINDNODE/v5                           id=df5225849be98f7f addr=127.0.0.1:15822   req=0x5c4174cded6e4908

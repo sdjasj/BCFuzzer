@@ -1,0 +1,220 @@
+[
+  {
+    "report_id": "BCB-FISCO-001-62fda2",
+    "timestamp": "2026-12-18T12:53:40.168186+00:00",
+    "platform": "fisco",
+    "profile": "fisco_pbft_evm",
+    "scope": "single_validator",
+    "placement_hash": "76c1075aa8645fe339ea",
+    "seed_id": "fisco_expired_tx_replay",
+    "bug_type": "TransactionFailure",
+    "detector_id": "D7",
+    "title": "Expired historical transaction replayed across all honest nodes",
+    "severity": "critical",
+    "summary": "Expired tx 0x8169d3b0b0cb.. replayed across all 10 nodes: counter 1->2, honest receipt block overwritten 2->18",
+    "mutations": [
+      {
+        "op": "tx_disable_block_limit_check",
+        "key": "ini.txpool.check_block_limit",
+        "category": "transaction",
+        "carrier": "node_config",
+        "value": false,
+        "scope": "single_validator",
+        "profile": "fisco_pbft_evm",
+        "meta": {
+          "genesis_override": {
+            "chain.block_limit": 5
+          },
+          "tags": [
+            "expired_replay"
+          ],
+          "preferred_seed": "fisco_expired_tx_replay"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node0",
+      "node1",
+      "node2",
+      "node3",
+      "node4",
+      "node5",
+      "node6",
+      "node7",
+      "node8",
+      "node9"
+    ],
+    "evidence": {
+      "contract": "0x93FEB81f0d93A45A7cd5d0f296bD3915Fa437585",
+      "tx_hash": "0x8169d3b0b0cbb0c9d7e4f6c12f5db0925e348072993d4bbdff21570eeddad94d",
+      "slot0_before": 1,
+      "slots_after": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "receipt_block_before": 2,
+      "receipt_block_after": 18,
+      "expired_tx_replayed": true,
+      "affected_nodes": [
+        "node0",
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5",
+        "node6",
+        "node7",
+        "node8",
+        "node9"
+      ],
+      "replay_summary": "Expired tx 0x8169d3b0b0cb.. replayed across all 10 nodes: counter 1->2, honest receipt block overwritten 2->18"
+    },
+    "duration_secs": 30.02,
+    "matched_known_id": null
+  },
+  {
+    "report_id": "BCB-FISCO-002-cd046c",
+    "timestamp": "2026-12-18T12:53:52.666420+00:00",
+    "platform": "fisco",
+    "profile": "fisco_pbft_ext",
+    "scope": "single_validator",
+    "placement_hash": "ffd49145f48d5f825dda",
+    "seed_id": "fisco_external_selfsigned_join",
+    "bug_type": "PeerFailure",
+    "detector_id": "D3",
+    "title": "Untrusted external peer penetrated honest mTLS routing tables",
+    "severity": "critical",
+    "summary": "Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 2, 'node5': 2, 'node9': 2}",
+    "mutations": [
+      {
+        "op": "net_disable_ssl_verify",
+        "key": "ini.p2p.enable_ssl_verify",
+        "category": "network",
+        "carrier": "node_config",
+        "value": false,
+        "scope": "single_validator",
+        "profile": "fisco_pbft_ext",
+        "meta": {
+          "tags": [
+            "external_rogue"
+          ],
+          "preferred_seed": "fisco_external_selfsigned_join"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node1",
+      "node5",
+      "node9"
+    ],
+    "evidence": {
+      "rogue_short_id": "aa216493",
+      "honest_router_hits": {
+        "node1": 2,
+        "node5": 2,
+        "node9": 2
+      },
+      "untrusted_peer_in_honest_router": 3,
+      "affected_nodes": [
+        "node1",
+        "node5",
+        "node9"
+      ],
+      "router_penetration_summary": "Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 2, 'node5': 2, 'node9': 2}"
+    },
+    "duration_secs": 11.13,
+    "matched_known_id": null
+  },
+  {
+    "report_id": "BCB-FISCO-003-2a2a90",
+    "timestamp": "2026-12-18T12:54:57.296912+00:00",
+    "platform": "fisco",
+    "profile": "fisco_pbft_evm",
+    "scope": "single_validator",
+    "placement_hash": "b48cd3cab8270fbb373b",
+    "seed_id": "fisco_advance_and_kill_mutant",
+    "bug_type": "ProgressFailure",
+    "detector_id": "D4",
+    "title": "All 9 honest validators permanently frozen at height 4 after killing node0",
+    "severity": "critical",
+    "summary": "node0 reached height 56; after killing node0 and sending fresh txs, honest node1..9 stayed frozen at [4, 4, 4, 4, 3, 4, 4, 3, 4]",
+    "mutations": [
+      {
+        "op": "cons_single_point_true",
+        "key": "ini.experimental.single_point_consensus",
+        "category": "consensus",
+        "carrier": "node_config",
+        "value": true,
+        "scope": "single_validator",
+        "profile": "fisco_pbft_evm",
+        "meta": {
+          "tags": [
+            "hot_reload_kill"
+          ],
+          "preferred_seed": "fisco_advance_and_kill_mutant"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node1",
+      "node2",
+      "node3",
+      "node4",
+      "node5",
+      "node6",
+      "node7",
+      "node8",
+      "node9"
+    ],
+    "evidence": {
+      "node0_peak_height": 56,
+      "honest_before_kill": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "honest_after_kill": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "honest_stalled": true,
+      "stall_severity": "critical",
+      "stall_title": "All 9 honest validators permanently frozen at height 4 after killing node0",
+      "stall_summary": "node0 reached height 56; after killing node0 and sending fresh txs, honest node1..9 stayed frozen at [4, 4, 4, 4, 3, 4, 4, 3, 4]",
+      "stalled_nodes": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5",
+        "node6",
+        "node7",
+        "node8",
+        "node9"
+      ]
+    },
+    "duration_secs": 63.99,
+    "matched_known_id": null
+  }
+]

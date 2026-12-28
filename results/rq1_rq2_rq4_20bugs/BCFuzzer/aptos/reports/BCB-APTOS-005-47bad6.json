@@ -1,0 +1,82 @@
+{
+  "report_id": "BCB-APTOS-005-47bad6",
+  "timestamp": "2026-12-18T08:39:41.681897+00:00",
+  "platform": "aptos",
+  "profile": "aptos_validators",
+  "scope": "single_validator",
+  "placement_hash": "657f8ea15296fcd55e56",
+  "seed_id": "aptos_qs_batch_request_load",
+  "bug_type": "ProgressFailure",
+  "detector_id": "D6",
+  "title": "Cross-node RPC saturation / redundant verification amplification",
+  "severity": "medium",
+  "summary": "Honest validators v1..v9 received 1372 BatchRequestMsg RPCs (peak single honest validator=340) under batch_request_num_peers=100000",
+  "mutations": [
+    {
+      "op": "cons_qs_batch_request_num_peers_100k",
+      "key": "yaml.consensus.quorum_store.coupled_batch_request_amp",
+      "category": "consensus",
+      "carrier": "node_config",
+      "value": {
+        "consensus.quorum_store.batch_request_num_peers": 100000,
+        "consensus.quorum_store.batch_request_retry_interval_ms": 1,
+        "consensus.quorum_store.batch_quota": 0
+      },
+      "scope": "single_validator",
+      "profile": "aptos_validators",
+      "meta": {
+        "tags": [
+          "qs_batch_req_load"
+        ],
+        "preferred_seed": "aptos_qs_batch_request_load"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1",
+    "node2",
+    "node3",
+    "node4",
+    "node5",
+    "node6",
+    "node7",
+    "node8",
+    "node9"
+  ],
+  "evidence": {
+    "consensus": {
+      "per_node_batch_request_msgs": {
+        "node1": 340,
+        "node2": 184,
+        "node3": 138,
+        "node4": 152,
+        "node5": 99,
+        "node6": 141,
+        "node7": 122,
+        "node8": 68,
+        "node9": 128
+      },
+      "max_honest_batch_request_msgs": 340,
+      "total_honest_batch_request_msgs": 1372,
+      "honest_inbound_rpc_saturated": 1372,
+      "amplification_summary": "Honest validators v1..v9 received 1372 BatchRequestMsg RPCs (peak single honest validator=340) under batch_request_num_peers=100000",
+      "affected_nodes": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5",
+        "node6",
+        "node7",
+        "node8",
+        "node9"
+      ]
+    },
+    "tx": {
+      "loadgen_rc": 0,
+      "loadgen_out": "LOADED count=2000 ok=2000 err=0 elapsed_ms=7243 first_error=None\n"
+    }
+  },
+  "duration_secs": 60.81,
+  "matched_known_id": null
+}

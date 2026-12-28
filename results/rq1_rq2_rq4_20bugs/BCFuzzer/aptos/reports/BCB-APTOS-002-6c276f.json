@@ -1,0 +1,55 @@
+{
+  "report_id": "BCB-APTOS-002-6c276f",
+  "timestamp": "2026-12-18T08:36:35.887359+00:00",
+  "platform": "aptos",
+  "profile": "aptos_val_vfn",
+  "scope": "upstream_majority",
+  "placement_hash": "819dcd7a481deaa5d33d",
+  "seed_id": "aptos_vfn_storage_sync",
+  "bug_type": "ProgressFailure",
+  "detector_id": "D4",
+  "title": "Honest VFN permanently stalled at version 0 (zero OptimalChunkSizes) & watchdog panic",
+  "severity": "high",
+  "summary": "validator1 reached version 207; VFN stuck at version 0 with 12 zero-chunk errors (alive=False, rc=12)",
+  "mutations": [
+    {
+      "op": "stor_zero_all_chunk_sizes",
+      "key": "yaml.state_sync.storage_service.zero_chunk_sizes",
+      "category": "storage",
+      "carrier": "node_config",
+      "value": {
+        "state_sync.storage_service.max_epoch_chunk_size": 0,
+        "state_sync.storage_service.max_state_chunk_size": 0,
+        "state_sync.storage_service.max_transaction_chunk_size": 0,
+        "state_sync.storage_service.max_transaction_output_chunk_size": 0
+      },
+      "scope": "upstream_majority",
+      "profile": "aptos_val_vfn",
+      "meta": {
+        "vfn_watchdog_secs": 30,
+        "tags": [
+          "vfn_storage_sync"
+        ],
+        "preferred_seed": "aptos_vfn_storage_sync"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node10"
+  ],
+  "evidence": {
+    "validator1_version": 207,
+    "vfn_version": 0,
+    "vfn_alive": false,
+    "vfn_exit_code": 12,
+    "zero_chunk_errors": 12,
+    "sync_peer_stalled": true,
+    "sync_stall_title": "Honest VFN permanently stalled at version 0 (zero OptimalChunkSizes) & watchdog panic",
+    "sync_stall_summary": "validator1 reached version 207; VFN stuck at version 0 with 12 zero-chunk errors (alive=False, rc=12)",
+    "stalled_sync_nodes": [
+      "node10"
+    ]
+  },
+  "duration_secs": 55.01,
+  "matched_known_id": null
+}

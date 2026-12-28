@@ -1,0 +1,447 @@
+=== BCFuzzer Runtime Evidence: BCB-CHAINMAKER-004-d6dc66 ===
+Timestamp:      2026-12-18T08:08:01.232201+00:00
+Platform:       chainmaker (profile=cm_tbft, scope=single_non_validator)
+Detector:       D4 (ProgressFailure, severity=high)
+Title:          Honest joiner permanently blocked in ListenSyncToIdealHeight by forged high chain
+Summary:        rogue_tbft reached height 37; joiner start ConsensusTBFTImpl=0, verify_errs=2
+Interaction:    cm_joiner_sync_stall
+Admission:      admitted ()
+Duration:       50.93s
+Mutations:      [{"op": "cons_nonval_forged_high_chain", "key": "bc1.consensus.self_only_high_chain", "category": "consensus", "carrier": "topology", "value": {"self_only_validators": true, "block_interval": 10, "broadcast_status_per_blocks_committed": 1, "block_request_time": 86400}, "scope": "single_non_validator", "profile": "cm_tbft", "meta": {"tags": ["joiner_sync_stall"], "preferred_seed": "cm_joiner_sync_stall"}}]
+
+--- Structured Runtime Metrics ---
+consensus_metrics: {
+  "rogue_height": 37,
+  "joiner_tbft_started": 0,
+  "joiner_verify_errs": 2,
+  "sync_peer_stalled": true,
+  "sync_stall_title": "Honest joiner permanently blocked in ListenSyncToIdealHeight by forged high chain",
+  "sync_stall_summary": "rogue_tbft reached height 37; joiner start ConsensusTBFTImpl=0, verify_errs=2",
+  "stalled_sync_nodes": [
+    "joiner"
+  ]
+}
+network_metrics:   {}
+tx_results:        {}
+config_audit:      {}
+
+--- Live Node Status Summary ---
+  node=node1          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=374372 extra={}
+  node=node2          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=362356 extra={}
+  node=node3          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=360502 extra={}
+  node=node4          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=398496 extra={}
+  node=node5          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=379229 extra={}
+  node=node6          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=359250 extra={}
+  node=node7          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=372946 extra={}
+  node=node8          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=361154 extra={}
+  node=node9          role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=369968 extra={}
+  node=node10         role=honest     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=374860 extra={}
+  node=rogue_tbft     role=controlled alive=True  exit=None  height=37     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=1642658 extra={}
+  node=joiner         role=joiner     alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=237132 extra={}
+
+--- Key Raw Node Log Excerpts ---
+
+>>> [node1] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.502855 I | Allocated new queue in 3.72µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node1] RUNTIME LOG (excerpt) <<<
+@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PRECOMMIT) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PRECOMMIT) send prevote [1/0/4e696c48617368] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:22.554	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.555	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send prevote [1/0/4e696c48617368] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send prevote [1/0/4e696c48617368] to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send prevote [1/0/4e696c48617368] to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+
+>>> [node2] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.670786 I | Allocated new queue in 56.929µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node2] RUNTIME LOG (excerpt) <<<
+1;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:49.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:49.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:49.586	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:49.586	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:49.586	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:49.586	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:49.586	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:49.587	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:54.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE)
+
+>>> [node3] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.501959 I | Allocated new queue in 18.501µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node3] RUNTIME LOG (excerpt) <<<
+580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:22.559	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.559	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+
+>>> [node4] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.483236 I | Allocated new queue in 3.65µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node4] RUNTIME LOG (excerpt) <<<
+mmit [1/0/4e696c48617368] to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PRECOMMIT)
+2026-12-18 16:07:59.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PRECOMMIT)
+2026-12-18 16:07:59.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/1/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PRECOMMIT)
+2026-12-18 16:07:59.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:269	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/1/PROPOSE) send precommit [1/0/4e696c48617368] to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PRECOMMIT)
+2026-12-18 16:07:59.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PRECOMMIT)
+2026-12-18 16:07:59.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE)
+
+2026-12-18 16:07:10.483236 I | Allocated new queue in 3.65µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+2026-12-18 16:07:22.548	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.548	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE)
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) receive prevote QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:22.548	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.548	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE)
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) receive prevote QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.599	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PREVOTE) enter precommit (1/0)
+
+>>> [node5] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.503001 I | Allocated new queue in 66.09µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node5] RUNTIME LOG (excerpt) <<<
+T](1/0/PREVOTE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:44.584	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.584	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) send prevote [1/0/4e696c48617368] to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE)
+2026-12-18 16:07:44.584	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.584	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1270	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive precommit QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1652	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) addVote precommit QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368) at inappropriate step
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.585	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE)
+
+>>> [node6] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.671844 I | Allocated new queue in 4.73µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node6] RUNTIME LOG (excerpt) <<<
+state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:22.549	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.550	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.577	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+
+>>> [node7] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.502556 I | Allocated new queue in 18.969µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node7] RUNTIME LOG (excerpt) <<<
+1;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:22.559	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.559	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) receive prevote QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PREVOTE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+
+>>> [node8] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.653350 I | Allocated new queue in 17.609µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node8] RUNTIME LOG (excerpt) <<<
+4KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE) receive prevote QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.581	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:269	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send precommit [1/0/4e696c48617368] to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:22.548	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.548	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+
+>>> [node9] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.522666 I | Allocated new queue in 3.92µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node9] RUNTIME LOG (excerpt) <<<
+.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.577	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.577	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.577	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.578	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:49.576	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:22.547	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.547	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.574	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:07:44.575	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PREVOTE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+
+>>> [node10] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:10.650331 I | Allocated new queue in 61.199µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node10] RUNTIME LOG (excerpt) <<<
+go:1213	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) receive prevote QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) receive prevote QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.579	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) receive prevote QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) receive prevote QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) prevoteQC (1/0/4e696c48617368)
+2026-12-18 16:07:44.580	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) enter precommit (1/0)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:49.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:54.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:243	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send prevote [1/0/4e696c48617368] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:59.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:401	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/1/PROPOSE) send roundqc [1/0/VOTE_PRECOMMIT] to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PREVOTE)
+2026-12-18 16:07:22.554	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:22.554	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1424	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) handleTimeout ti: {30000000000 1 0 PREVOTE}
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) generated prevote (1/0/4e696c48617368), time[sign:0ms]
+2026-12-18 16:07:44.572	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) receive prevote QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc(1/0/4e696c48617368), time[verify:0ms]
+2026-12-18 16:07:44.573	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PREVOTE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+
+>>> [rogue_tbft] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:17.654637 I | Allocated new queue in 51.499µs; Capacity: 30880 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [rogue_tbft] RUNTIME LOG (excerpt) <<<
+acd952617dc040a88ab060fd5326aae32e60f70af148935a802a95988b2a69)
+2026-12-18 16:07:23.793	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](3/0/PREVOTE) enter precommit (3/0)
+2026-12-18 16:07:23.808	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [3](count:1,hash:dcacd952617dc040a88ab060fd5326aae32e60f70af148935a802a95988b2a69)time used(check:0,db:13,ss:0,conf:0,pool:1,pubConEvent:0,filter:0,other:0,total:14,interval:281)
+2026-12-18 16:07:24.042	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](4/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:24.042	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](4/0/PREVOTE) generated prevote (4/0/8f51e541d8a9aa4b4adb547479218b3d332083ea29b6b86bf055708b268b810d), time[sign:0ms]
+2026-12-18 16:07:24.042	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](4/0/PREVOTE) receive prevote QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS(4/0/8f51e541d8a9aa4b4adb547479218b3d332083ea29b6b86bf055708b268b810d), time[verify:0ms]
+2026-12-18 16:07:24.042	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](4/0/PREVOTE) prevoteQC (4/0/8f51e541d8a9aa4b4adb547479218b3d332083ea29b6b86bf055708b268b810d)
+2026-12-18 16:07:24.042	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](4/0/PREVOTE) enter precommit (4/0)
+2026-12-18 16:07:24.049	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [4](count:1,hash:8f51e541d8a9aa4b4adb547479218b3d332083ea29b6b86bf055708b268b810d)time used(check:0,db:6,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:6,interval:241)
+2026-12-18 16:07:24.291	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](5/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:24.291	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](5/0/PREVOTE) generated prevote (5/0/35486c658408208625be6701a122f713e9599e92b3d1cfc41c290651d3107bff), time[sign:0ms]
+2026-12-18 16:07:24.291	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](5/0/PREVOTE) receive prevote QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS(5/0/35486c658408208625be6701a122f713e9599e92b3d1cfc41c290651d3107bff), time[verify:0ms]
+2026-12-18 16:07:24.291	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](5/0/PREVOTE) prevoteQC (5/0/35486c658408208625be6701a122f713e9599e92b3d1cfc41c290651d3107bff)
+2026-12-18 16:07:24.291	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](5/0/PREVOTE) enter precommit (5/0)
+2026-12-18 16:07:24.301	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [5](count:1,hash:35486c658408208625be6701a122f713e9599e92b3d1cfc41c290651d3107bff)time used(check:1,db:8,ss:0,conf:0,pool:1,pubConEvent:0,filter:0,other:0,total:10,interval:252)
+2026-12-18 16:07:24.550	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](6/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:24.550	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](6/0/PREVOTE) generated prevote (6/0/741383906ef67f434aa0ab07ec3682d9f1b13fcf7fd6975d5bdc69425d9a1c9f), time[sign:0ms]
+2026-12-18 16:07:24.550	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](6/0/PREVOTE) receive prevote QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS(6/0/741383906ef67f434aa0ab07ec3682d9f1b13fcf7fd6975d5bdc69425d9a1c9f), time[verify:0ms]
+2026-12-18 16:07:24.550	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](6/0/PREVOTE) prevoteQC (6/0/741383906ef67f434aa0ab07ec3682d9f1b13fcf7fd6975d5bdc69425d9a1c9f)
+2026-12-18 16:07:24.550	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2055	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](6/0/PREVOTE) enter precommit (6/0)
+2026-12-18 16:07:24.569	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [6](count:1,hash:741383906ef67f434aa0ab07ec3682d9f1b13fcf7fd6975d5bdc69425d9a1c9f)time used(check:0,db:18,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:18,interval:268)
+2026-12-18 16:07:24.813	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:466	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](7/0/PREVOTE) sendProposeState isProposer: false
+2026-12-18 16:07:24.814	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:2038	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](7/0/PREVOTE) generated prevote (7/0/aa99225bd3db36e57bf137c74cd9a9b9b8b69b5581889de39f0625f27447ce76), time[sign:0ms]
+2026-12-18 16:07:24.814	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1213	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](7/0/PREVOTE) receive prevote QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS(7/0/aa99225bd3db36e57bf137c74cd9a9b9b8b69b5581889de39f0625f27447ce76), time[verify:0ms]
+2026-12-18 16:07:24.814	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/consensus_tbft_impl.go:1597	[QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS](7/0/PREVOTE) prevoteQC (7/0/aa99225bd3db36e57bf137c74cd9a9b9b8b69b5581889de39f0625f27447ce76)
+
+>>> [joiner] STDERR/STDOUT (tail) <<<
+2026-12-18 16:07:27.781154 I | Allocated new queue in 3.58µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [joiner] RUNTIME LOG (excerpt) <<<
+6	handleReceivedBlockInfos start
+2026-12-18 16:07:55.932	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:322	request block[height: 35] from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS], BatchesSizeInReq: 1
+2026-12-18 16:07:55.933	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:124	receive [SyncedBlockMsg] msg, start handle...
+2026-12-18 16:07:55.933	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:559	received block [height:35:114f08d4c000bfc6ada2bba8128734d4119e807e2acd417fbc8668987ea3e92d] needToProcess: true from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS]
+2026-12-18 16:07:55.933	[INFO]	[Sync] [31;1m@chain1[0m	sync/processor.go:76	handleReceivedBlockInfos start
+2026-12-18 16:07:57.592	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:322	request block[height: 36] from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS], BatchesSizeInReq: 1
+2026-12-18 16:07:57.593	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:124	receive [SyncedBlockMsg] msg, start handle...
+2026-12-18 16:07:57.593	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:559	received block [height:36:ca4dbe567b677c4b48b9c889dad8adb30033f771ab569c2f0ce54c4d5b79d70d] needToProcess: true from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS]
+2026-12-18 16:07:57.594	[INFO]	[Sync] [31;1m@chain1[0m	sync/processor.go:76	handleReceivedBlockInfos start
+2026-12-18 16:07:57.829	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:07:57.830	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYcvjxPmNL9VxWQ7AXHjXrcwetkT2PMThMcuZ72FyxCZr, chain id: chain1)
+2026-12-18 16:07:59.252	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:322	request block[height: 1] from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS], BatchesSizeInReq: 1
+2026-12-18 16:07:59.272	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:322	request block[height: 37] from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS], BatchesSizeInReq: 1
+2026-12-18 16:07:59.274	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:124	receive [SyncedBlockMsg] msg, start handle...
+2026-12-18 16:07:59.274	[INFO]	[Sync] [31;1m@chain1[0m	sync/scheduler.go:559	received block [height:37:5238a3c810abeb8e0067f0ed0aec8d6f5679c6b44609adf9d5f910df345006a7] needToProcess: true from node [QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS]
+2026-12-18 16:07:59.274	[INFO]	[Sync] [31;1m@chain1[0m	sync/processor.go:76	handleReceivedBlockInfos start
+
+2026-12-18 16:07:27.781154 I | Allocated new queue in 3.58µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+2026-12-18 16:07:27.952	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:27.952	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:27.952	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:311	verify failed [1](a20ff8f9beff8d3b0f5738c8396f37ede1eae99fae7a6e05b76081873da02e64),preBlockHash:182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b, prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b
+2026-12-18 16:07:27.952	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:601	fail to verify the block with Rwset whose height is 1, err: prehash expect fc0e1b3bef743367ff9c49c06578efb895bdb00be4e9a97d78c59bb759aacae0, got 182e0e492a26627bf9e10f367578638ae5adfb56acb6259eef8807760c7a116b

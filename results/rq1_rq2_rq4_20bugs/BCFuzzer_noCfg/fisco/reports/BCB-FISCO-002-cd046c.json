@@ -1,0 +1,53 @@
+{
+  "report_id": "BCB-FISCO-002-cd046c",
+  "timestamp": "2026-12-18T12:53:52.666420+00:00",
+  "platform": "fisco",
+  "profile": "fisco_pbft_ext",
+  "scope": "single_validator",
+  "placement_hash": "ffd49145f48d5f825dda",
+  "seed_id": "fisco_external_selfsigned_join",
+  "bug_type": "PeerFailure",
+  "detector_id": "D3",
+  "title": "Untrusted external peer penetrated honest mTLS routing tables",
+  "severity": "critical",
+  "summary": "Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 2, 'node5': 2, 'node9': 2}",
+  "mutations": [
+    {
+      "op": "net_disable_ssl_verify",
+      "key": "ini.p2p.enable_ssl_verify",
+      "category": "network",
+      "carrier": "node_config",
+      "value": false,
+      "scope": "single_validator",
+      "profile": "fisco_pbft_ext",
+      "meta": {
+        "tags": [
+          "external_rogue"
+        ],
+        "preferred_seed": "fisco_external_selfsigned_join"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1",
+    "node5",
+    "node9"
+  ],
+  "evidence": {
+    "rogue_short_id": "aa216493",
+    "honest_router_hits": {
+      "node1": 2,
+      "node5": 2,
+      "node9": 2
+    },
+    "untrusted_peer_in_honest_router": 3,
+    "affected_nodes": [
+      "node1",
+      "node5",
+      "node9"
+    ],
+    "router_penetration_summary": "Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 2, 'node5': 2, 'node9': 2}"
+  },
+  "duration_secs": 11.13,
+  "matched_known_id": null
+}

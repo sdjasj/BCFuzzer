@@ -1,0 +1,51 @@
+{
+  "report_id": "BCB-GETH-002-f7239e",
+  "timestamp": "2026-12-18T08:12:10.953806+00:00",
+  "platform": "geth",
+  "profile": "geth_discv4",
+  "scope": "external_peer",
+  "placement_hash": "8a2748dcdb581c40adb5",
+  "seed_id": "geth_discv_peering",
+  "bug_type": "PeerFailure",
+  "detector_id": "D3",
+  "title": "Unverified outbound network dial/probe to advertised IP",
+  "severity": "critical",
+  "summary": "Honest node1 (--netrestrict 10.0.0.0/8) replied to external discv4 PING from 127.0.0.1:15834: pong_v4=3, bonding_ping_v4=8",
+  "mutations": [
+    {
+      "op": "net_discv4_inbound_netrestrict_bypass",
+      "key": "cli.netrestrict",
+      "category": "network",
+      "carrier": "cli_flag",
+      "value": "10.0.0.0/8",
+      "scope": "external_peer",
+      "profile": "geth_discv4",
+      "meta": {
+        "honest_netrestrict": "10.0.0.0/8",
+        "inbound_discv4_bypass": true,
+        "tags": [
+          "discv_probe"
+        ],
+        "preferred_seed": "geth_discv_peering"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1"
+  ],
+  "evidence": {
+    "target_ip": "127.0.0.1:15834",
+    "honest_netrestrict": "10.0.0.0/8",
+    "protocol": "discv4",
+    "udp_pong_v4": 3,
+    "udp_ping_v4": 8,
+    "unverified_outbound_dials": 11,
+    "bypassed_netrestrict": true,
+    "affected_nodes": [
+      "node1"
+    ],
+    "outbound_dial_summary": "Honest node1 (--netrestrict 10.0.0.0/8) replied to external discv4 PING from 127.0.0.1:15834: pong_v4=3, bonding_ping_v4=8"
+  },
+  "duration_secs": 9.91,
+  "matched_known_id": null
+}

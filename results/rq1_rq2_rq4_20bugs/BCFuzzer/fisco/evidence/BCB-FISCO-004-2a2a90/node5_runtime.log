@@ -1,0 +1,82 @@
+a1f8b6c0|[CONSENSUS][PBFT]notify the committed proposal index to the sync module success,index=5
+info|2026-12-18 16:11:13.889309|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]broadcastViewChangeReq,reqHash=a0a6815c...,reqIndex=5,reqV=9,fromIdx=7,wait(ms)=0,packetSize=164
+info|2026-12-18 16:11:13.889344|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]addViewChangeReq,reqHash=a0a6815c...,reqIndex=5,reqV=9,fromIdx=7,wait(ms)=0,weight=1,maxCommittedIndex=5,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=5,consNum=6,committedHash=a0a6815c...,view=4,toView=9,changeCycle=3,expectedCheckPoint=6,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+warning|2026-12-18 16:11:13.889360|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]After onTimeout,committedIndex=5,consNum=6,committedHash=a0a6815c...,view=4,toView=9,changeCycle=3,expectedCheckPoint=6,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...,lockT=0,timecost=1
+info|2026-12-18 16:11:15.121657|txpoolTimer-0x00007ff00a3fb6c0|[TXPOOL]cleanUpExpiredTransactions,pendingTxs=1,erasedTxs=0,sealedTxs=0,traversedTxsNum=49
+info|2026-12-18 16:11:15.338937|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:15.338996|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:16.949164|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:16.949234|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:18.121705|txpoolTimer-0x00007ff00a3fb6c0|[TXPOOL]cleanUpExpiredTransactions,pendingTxs=1,erasedTxs=0,sealedTxs=0,traversedTxsNum=49
+info|2026-12-18 16:11:18.557967|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:18.558040|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:18.724141|ioService-0x00007fef9af7d6c0|[NETWORK][Host]Connecting to node,endpoint=127.0.0.1:15708
+info|2026-12-18 16:11:18.724261|timerFactory-0x00007fef8a7fc6c0|[WS][SERVICE]connected nodes,count=0
+info|2026-12-18 16:11:18.724420|ioService-0x00007fef9af7d6c0|[P2PService][Service][METRIC]heartBeat,connected count=8
+info|2026-12-18 16:11:18.724468|ioService-0x00007fef9af7d6c0|[P2PService][Service][METRIC]heartBeat,endpoint=127.0.0.1:15710,write queue size=1
+info|2026-12-18 16:11:18.726242|ioService-0x00007fef99f7b6c0|[ASIO][ASIO]asyncResolveConnect,endpoint=127.0.0.1:15708
+error|2026-12-18 16:11:18.727082|ioService-0x00007fef8bfff6c0|[NETWORK][Host]TCP Connection refused by node,endpoint=127.0.0.1:15708,message=Connection refused
+warning|2026-12-18 16:11:18.728050|fisco-bcos-0x00007feff1ffb6c0|[P2PService][Service]onConnect,code=5,p2pid=empty,nodeName=,endpoint=unknown,message=Connect failed
+info|2026-12-18 16:11:18.730662|timerFactory-0x00007fef1dfd36c0|[WS][SERVICE]connected nodes,count=0
+info|2026-12-18 16:11:21.223246|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:21.223343|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:21.224854|txpoolTimer-0x00007ff00a3fb6c0|[TXPOOL]cleanUpExpiredTransactions,pendingTxs=1,erasedTxs=0,sealedTxs=0,traversedTxsNum=49
+info|2026-12-18 16:11:22.984934|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:22.985007|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:24.014143|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]notify to seal next proposal,nextProposalIndex=6
+info|2026-12-18 16:11:24.014443|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]notify the committed proposal index to the sync module success,index=5
+info|2026-12-18 16:11:24.014926|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]broadcastViewChangeReq,reqHash=a0a6815c...,reqIndex=5,reqV=10,fromIdx=7,wait(ms)=0,packetSize=164
+info|2026-12-18 16:11:24.016205|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]addViewChangeReq,reqHash=a0a6815c...,reqIndex=5,reqV=10,fromIdx=7,wait(ms)=2,weight=1,maxCommittedIndex=5,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=5,consNum=6,committedHash=a0a6815c...,view=4,toView=10,changeCycle=3,expectedCheckPoint=6,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+warning|2026-12-18 16:11:24.016271|pbftTimer-0x00007fefa1f8b6c0|[CONSENSUS][PBFT]After onTimeout,committedIndex=5,consNum=6,committedHash=a0a6815c...,view=4,toView=10,changeCycle=3,expectedCheckPoint=6,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...,lockT=0,timecost=2
+info|2026-12-18 16:11:24.225776|txpoolTimer-0x00007ff00a3fb6c0|[TXPOOL]cleanUpExpiredTransactions,pendingTxs=1,erasedTxs=0,sealedTxs=0,traversedTxsNum=49
+info|2026-12-18 16:11:24.591023|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:24.591117|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:26.197744|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][requestBlocks],from=5,to=6
+warning|2026-12-18 16:11:26.197840|Download-0x00007fef9ff876c0|[BLOCK SYNC][Download][Request]Couldn't find any peers to request blocks,from=5,to=6
+info|2026-12-18 16:11:27.225897|txpoolTimer-0x00007ff00a3fb6c0|[TXPOOL]cleanUpExpiredTransactions,pendingTxs=1,erasedTxs=0,sealedTxs=0,traversedTxsNum=49
+info|2026-12-18 16:11:27.494844|ioService-0x00007fef1cfd16c0|[HTTP][SERVER][accept],local_endpoint=127.0.0.1:15737,remote_endpoint=127.0.0.1:57964
+info|2026-12-18 16:11:27.496041|ioService-0x00007fef16ffd6c0|[HTTP][STREAM]close the stream,this=0x7feecc0010a0
+info|2026-12-18 16:11:27.549563|ioService-0x00007fef1cfd16c0|[HTTP][SERVER][accept],local_endpoint=127.0.0.1:15737,remote_endpoint=127.0.0.1:57976
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+info|2026-12-18 16:10:28.212159|fisco-bcos-0x000000003d0be880|[NodeConfig]loadLedgerConfig,consensus_type=pbft,block_tx_count_limit=1000,gas_limit=3000000000,leader_period=1,minSealTime=0,compatibilityVersion=3.17.1
+info|2026-12-18 16:10:28.212764|fisco-bcos-0x000000003d0be880|[NodeConfig]loadLedgerConfig,consensus_type=pbft,block_tx_count_limit=1000,gas_limit=3000000000,leader_period=1,minSealTime=0,compatibilityVersion=3.17.1
+info|2026-12-18 16:10:28.490935|fisco-bcos-0x000000003d0be880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:28.491840|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=fd208c96...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:28.491921|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]PBFTConfig: resetExpectedCheckPoint,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=0,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...,expectedCheckPoint=0
+info|2026-12-18 16:10:28.492019|fisco-bcos-0x000000003d0be880|[CONSENSUS][Core][METRIC]updateConsensusNodeList,nodeNum=10,nodeIndex=7,committedIndex=0
+info|2026-12-18 16:10:28.492091|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]notifyResetSealing,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.492242|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]reNotifySealer,expectedStart=1,highWaterMark=51,leader=1,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.492315|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]notifyResetSealing success,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.492406|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.512413|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:28.512451|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.512590|fisco-bcos-0x000000003d0be880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:28.513093|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:28.513109|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.513470|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=7,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.519133|fisco-bcos-0x000000003d0be880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=7,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:28.578531|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=1
+info|2026-12-18 16:10:28.578564|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=aa216493
+info|2026-12-18 16:10:28.583764|fisco-bcos-0x00007feff17fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=2
+info|2026-12-18 16:10:28.583774|fisco-bcos-0x00007feff17fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:28.585782|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=3
+info|2026-12-18 16:10:28.585790|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:28.588797|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:28.588803|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:28.602399|fisco-bcos-0x00007feff17fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=5
+info|2026-12-18 16:10:28.602410|fisco-bcos-0x00007feff17fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:28.613194|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=6
+info|2026-12-18 16:10:28.613206|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:28.630494|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=7
+info|2026-12-18 16:10:28.630504|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:28.649388|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=8
+info|2026-12-18 16:10:28.649418|fisco-bcos-0x00007ff00a7fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:28.657184|fisco-bcos-0x00007feff1ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=9
+info|2026-12-18 16:10:28.657212|fisco-bcos-0x00007feff1ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:41.578635|pbft-0x00007fef9bf7f6c0|[CONSENSUS][PBFT]addCheckPointMsg,reqHash=66aaffc8...,reqIndex=4,reqV=4,fromIdx=1,wait(ms)=1,Idx=7,weight=4,minRequiredWeight=7
+info|2026-12-18 16:10:41.579306|pbft-0x00007fef9bf7f6c0|[CONSENSUS][PBFT]handleCheckPointMsg: try to add the checkpoint message into the cache,reqHash=66aaffc8...,reqIndex=4,reqV=4,fromIdx=6,wait(ms)=1,committedIndex=3,consNum=4,committedHash=10ebeeac...,view=4,toView=4,changeCycle=0,expectedCheckPoint=5,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:41.579338|pbft-0x00007fef9bf7f6c0|[CONSENSUS][PBFT]addCheckPointMsg,reqHash=66aaffc8...,reqIndex=4,reqV=4,fromIdx=6,wait(ms)=1,Idx=7,weight=5,minRequiredWeight=7
+info|2026-12-18 16:10:41.579966|pbft-0x00007fef9bf7f6c0|[CONSENSUS][PBFT]handleCheckPointMsg: try to add the checkpoint message into the cache,reqHash=66aaffc8...,reqIndex=4,reqV=4,fromIdx=5,wait(ms)=0,committedIndex=3,consNum=4,committedHash=10ebeeac...,view=4,toView=4,changeCycle=0,expectedCheckPoint=5,Idx=7,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=bb4315f8...
+info|2026-12-18 16:10:41.579999|pbft-0x00007fef9bf7f6c0|[CONSENSUS][PBFT]addCheckPointMsg,reqHash=66aaffc8...,reqIndex=4,reqV=4,fromIdx=5,wait(ms)=1,Idx=7,weight=6,minRequiredWeight=7

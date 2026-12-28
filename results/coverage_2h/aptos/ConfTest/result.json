@@ -1,0 +1,19 @@
+{
+  "platform": "aptos",
+  "tool": "ConfTest",
+  "budget_secs": 7200,
+  "binary": "/workspace/BCFuzzer/bin/aptos-node-cov",
+  "run_stats": {
+    "iters": 1409,
+    "admitted": 70,
+    "rejected": 1339,
+    "elapsed_secs": 7201.7
+  },
+  "coverage": {
+    "total_lines": 381474,
+    "covered_lines": 69124,
+    "pct": 18.12,
+    "files": 1855
+  },
+  "timestamp_utc": "2026-12-18T12:58:43Z"
+}

@@ -1,0 +1,20 @@
+{
+  "platform": "fisco",
+  "tool": "ECFuzz",
+  "budget_secs": 7200,
+  "binary": "/workspace/BCFuzzer/bin/fisco-bcos-cov",
+  "run_stats": {
+    "iters": 3180,
+    "admitted": 1909,
+    "rejected": 1271,
+    "elapsed_secs": 7201.1
+  },
+  "coverage": {
+    "total_lines": 60342,
+    "covered_lines": 17938,
+    "pct": 29.73,
+    "files": 806,
+    "merged_proc_trees": 1
+  },
+  "timestamp_utc": "2026-12-18T11:40:24Z"
+}

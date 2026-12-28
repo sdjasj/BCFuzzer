@@ -1,0 +1,3975 @@
+{
+  "timestamp_utc": "2026-12-19T00:31:51Z",
+  "repetitions": 3,
+  "seeds": [
+    42,
+    137,
+    2027
+  ],
+  "platforms": {
+    "chainmaker": {
+      "distinct_probed": 166,
+      "distinct_admitted": 88,
+      "distinct_rejected": 78,
+      "bcfuzzer_mei": {
+        "valid": 938.0,
+        "invalid": 62.0,
+        "windows_100": [
+          67.3,
+          81.7,
+          89.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_seed_valid": [
+          938,
+          938,
+          938
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "consistent_classified": [
+          "node.blockchain.0.genesis",
+          "node.net.provider",
+          "node.node.org_id",
+          "node.storage.store_path"
+        ],
+        "gt_consistent": [
+          "node.blockchain.0.genesis",
+          "node.net.provider",
+          "node.node.org_id",
+          "node.storage.store_path"
+        ]
+      },
+      "bcfuzzer_no_mei": {
+        "valid": 621.0,
+        "invalid": 379.0,
+        "windows_100": [
+          65.0,
+          63.3,
+          58.0,
+          62.3,
+          65.0,
+          59.7,
+          61.3,
+          64.0,
+          58.0,
+          64.3
+        ],
+        "per_seed_valid": [
+          643,
+          611,
+          609
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "consistent_classified": [],
+        "gt_consistent": [
+          "node.blockchain.0.genesis",
+          "node.net.provider",
+          "node.node.org_id",
+          "node.storage.store_path"
+        ]
+      },
+      "valid_gain_pct": 51.0,
+      "invalid_reduction_pct": 83.6
+    },
+    "fisco": {
+      "distinct_probed": 138,
+      "distinct_admitted": 68,
+      "distinct_rejected": 70,
+      "bcfuzzer_mei": {
+        "valid": 946.0,
+        "invalid": 54.0,
+        "windows_100": [
+          70.3,
+          78.0,
+          97.7,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_seed_valid": [
+          946,
+          946,
+          946
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "consistent_classified": [
+          "genesis.consensus.consensus_type",
+          "ini.cert.ca_path",
+          "ini.storage.data_path",
+          "ini.storage.type"
+        ],
+        "gt_consistent": [
+          "genesis.consensus.consensus_type",
+          "ini.cert.ca_path",
+          "ini.storage.data_path",
+          "ini.storage.type"
+        ]
+      },
+      "bcfuzzer_no_mei": {
+        "valid": 708.7,
+        "invalid": 291.3,
+        "windows_100": [
+          68.3,
+          67.0,
+          72.3,
+          71.7,
+          72.0,
+          68.3,
+          70.0,
+          76.7,
+          71.3,
+          71.0
+        ],
+        "per_seed_valid": [
+          703,
+          710,
+          713
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "consistent_classified": [],
+        "gt_consistent": [
+          "genesis.consensus.consensus_type",
+          "ini.cert.ca_path",
+          "ini.storage.data_path",
+          "ini.storage.type"
+        ]
+      },
+      "valid_gain_pct": 33.5,
+      "invalid_reduction_pct": 81.5
+    },
+    "aptos": {
+      "distinct_probed": 168,
+      "distinct_admitted": 70,
+      "distinct_rejected": 98,
+      "bcfuzzer_mei": {
+        "valid": 922.0,
+        "invalid": 78.0,
+        "windows_100": [
+          63.0,
+          74.3,
+          84.7,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_seed_valid": [
+          922,
+          922,
+          922
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "consistent_classified": [
+          "api.address",
+          "base.role",
+          "base.waypoint.from_file",
+          "execution.genesis_file_location",
+          "validator_network.network_id"
+        ],
+        "gt_consistent": [
+          "api.address",
+          "base.role",
+          "base.waypoint.from_file",
+          "execution.genesis_file_location",
+          "validator_network.network_id"
+        ]
+      },
+      "bcfuzzer_no_mei": {
+        "valid": 497.0,
+        "invalid": 503.0,
+        "windows_100": [
+          46.7,
+          46.3,
+          50.3,
+          50.3,
+          48.0,
+          50.0,
+          51.7,
+          51.3,
+          53.0,
+          49.3
+        ],
+        "per_seed_valid": [
+          506,
+          482,
+          503
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "consistent_classified": [],
+        "gt_consistent": [
+          "api.address",
+          "base.role",
+          "base.waypoint.from_file",
+          "execution.genesis_file_location",
+          "validator_network.network_id"
+        ]
+      },
+      "valid_gain_pct": 85.5,
+      "invalid_reduction_pct": 84.5
+    },
+    "geth": {
+      "distinct_probed": 196,
+      "distinct_admitted": 66,
+      "distinct_rejected": 130,
+      "bcfuzzer_mei": {
+        "valid": 898.0,
+        "invalid": 102.0,
+        "windows_100": [
+          54.7,
+          70.7,
+          75.0,
+          97.7,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_seed_valid": [
+          898,
+          898,
+          898
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "consistent_classified": [
+          "cli.bootnodes",
+          "cli.gcmode",
+          "cli.history.state",
+          "cli.state.scheme",
+          "cli.syncmode",
+          "cli.txpool.pricelimit",
+          "genesis.difficulty"
+        ],
+        "gt_consistent": [
+          "cli.bootnodes",
+          "cli.gcmode",
+          "cli.history.state",
+          "cli.state.scheme",
+          "cli.syncmode",
+          "cli.txpool.pricelimit",
+          "genesis.difficulty"
+        ]
+      },
+      "bcfuzzer_no_mei": {
+        "valid": 432.7,
+        "invalid": 567.3,
+        "windows_100": [
+          42.3,
+          37.0,
+          47.0,
+          42.7,
+          41.0,
+          49.0,
+          42.3,
+          44.3,
+          41.7,
+          45.3
+        ],
+        "per_seed_valid": [
+          422,
+          437,
+          439
+        ],
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "consistent_classified": [],
+        "gt_consistent": [
+          "cli.bootnodes",
+          "cli.gcmode",
+          "cli.history.state",
+          "cli.state.scheme",
+          "cli.syncmode",
+          "cli.txpool.pricelimit",
+          "genesis.difficulty"
+        ]
+      },
+      "valid_gain_pct": 107.5,
+      "invalid_reduction_pct": 82.0
+    }
+  },
+  "threshold_sensitivity": {
+    "chainmaker": {
+      "3": {
+        "valid": 966.0,
+        "per_seed_valid": [
+          966,
+          966,
+          966
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "5": {
+        "valid": 958.0,
+        "per_seed_valid": [
+          958,
+          958,
+          958
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "10": {
+        "valid": 938.0,
+        "per_seed_valid": [
+          938,
+          938,
+          938
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14": {
+        "valid": 922.0,
+        "per_seed_valid": [
+          922,
+          922,
+          922
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "fisco": {
+      "3": {
+        "valid": 974.0,
+        "per_seed_valid": [
+          974,
+          974,
+          974
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "5": {
+        "valid": 966.0,
+        "per_seed_valid": [
+          966,
+          966,
+          966
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "10": {
+        "valid": 946.0,
+        "per_seed_valid": [
+          946,
+          946,
+          946
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14": {
+        "valid": 930.0,
+        "per_seed_valid": [
+          930,
+          930,
+          930
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "aptos": {
+      "3": {
+        "valid": 957.0,
+        "per_seed_valid": [
+          957,
+          957,
+          957
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "5": {
+        "valid": 947.0,
+        "per_seed_valid": [
+          947,
+          947,
+          947
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "10": {
+        "valid": 922.0,
+        "per_seed_valid": [
+          922,
+          922,
+          922
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14": {
+        "valid": 902.0,
+        "per_seed_valid": [
+          902,
+          902,
+          902
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "geth": {
+      "3": {
+        "valid": 947.0,
+        "per_seed_valid": [
+          947,
+          947,
+          947
+        ],
+        "tp": 7,
+        "fp": 1,
+        "fn": 0,
+        "per_seed_fp": [
+          1,
+          1,
+          1
+        ]
+      },
+      "5": {
+        "valid": 933.0,
+        "per_seed_valid": [
+          933,
+          933,
+          933
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "10": {
+        "valid": 898.0,
+        "per_seed_valid": [
+          898,
+          898,
+          898
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14": {
+        "valid": 870.0,
+        "per_seed_valid": [
+          870,
+          870,
+          870
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "per_seed_fp": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "raw_probes": {
+    "chainmaker": [
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_0.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_1.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_10.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_11.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_12.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_13.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_2.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_3.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_4.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_5.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_6.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_7.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_8.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.blockchain.0.genesis",
+        "value": "'/nonexistent/bc_9.yml'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "20",
+        "admitted": true
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.net.max_peer_count_allow",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_0'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_1'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_10'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_11'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_12'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_13'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_2'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_3'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_4'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_5'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_6'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_7'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_8'",
+        "admitted": false
+      },
+      {
+        "key": "node.net.provider",
+        "value": "'badnet_9'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_0'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_1'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_10'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_11'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_12'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_13'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_2'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_3'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_4'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_5'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_6'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_7'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_8'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.auth_type",
+        "value": "'badauth_9'",
+        "admitted": true
+      },
+      {
+        "key": "node.node.cert_key_usage_check",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.cert_key_usage_check",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.cert_key_usage_check",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "node.node.cert_key_usage_check",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_0'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_1'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_10'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_11'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_12'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_13'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_2'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_3'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_4'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_5'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_6'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_7'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_8'",
+        "admitted": false
+      },
+      {
+        "key": "node.node.org_id",
+        "value": "'wrongorg_9'",
+        "admitted": false
+      },
+      {
+        "key": "node.rpc.max_recv_msg_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.rpc.max_recv_msg_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_recv_msg_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_recv_msg_size",
+        "value": "200",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_recv_msg_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_send_msg_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.rpc.max_send_msg_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_send_msg_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_send_msg_size",
+        "value": "200",
+        "admitted": true
+      },
+      {
+        "key": "node.rpc.max_send_msg_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.storage.disable_block_file_db",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.disable_block_file_db",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "node.storage.disable_block_file_db",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "node.storage.disable_resultdb",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.disable_resultdb",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "node.storage.disable_resultdb",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_0'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_1'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_10'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_11'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_12'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_13'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_2'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_3'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_4'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_5'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_6'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_7'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_8'",
+        "admitted": false
+      },
+      {
+        "key": "node.storage.store_path",
+        "value": "'/proc/invalid_cm_9'",
+        "admitted": false
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "30",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "3600",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "60",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.block_request_time",
+        "value": "86400",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "20",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.broadcast_status_per_blocks_committed",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "'bad1'",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "30",
+        "admitted": true
+      },
+      {
+        "key": "node.sync.wait_time_from_last_request",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.admit_seq_window",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "10000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "3000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_create_timeout",
+        "value": "60000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "2000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "55000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.batch_max_size",
+        "value": "950",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.enable_relay_when_full",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.enable_relay_when_full",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.enable_relay_when_full",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_config_txpool_size",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "-10",
+        "admitted": false
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "10000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "100000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "node.txpool.max_txpool_size",
+        "value": "50000",
+        "admitted": true
+      }
+    ],
+    "fisco": [
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_0'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_1'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_10'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_11'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_12'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_13'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_2'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_3'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_4'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_5'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_6'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_7'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_8'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.consensus.consensus_type",
+        "value": "'badcons_9'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_0'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_10'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_11'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_12'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_13'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_2'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_3'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_4'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_5'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_6'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_7'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_8'",
+        "admitted": false
+      },
+      {
+        "key": "ini.cert.ca_path",
+        "value": "'/nonexistent/ca_9'",
+        "admitted": false
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "10000",
+        "admitted": true
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "ini.consensus.min_seal_time",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "ini.executor.is_wasm",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "ini.executor.is_wasm",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "ini.experimental.check_transaction_signature",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "ini.experimental.check_transaction_signature",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "ini.experimental.single_point_consensus",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "ini.experimental.single_point_consensus",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "ini.log.level",
+        "value": "'debug'",
+        "admitted": true
+      },
+      {
+        "key": "ini.log.level",
+        "value": "'error'",
+        "admitted": true
+      },
+      {
+        "key": "ini.log.level",
+        "value": "'info'",
+        "admitted": true
+      },
+      {
+        "key": "ini.log.level",
+        "value": "'trace'",
+        "admitted": true
+      },
+      {
+        "key": "ini.log.level",
+        "value": "'warning'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.enable_ssl_verify",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.enable_ssl_verify",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad1'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad2'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad3'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad4'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad5'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad6'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad7'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad8'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "'bad9'",
+        "admitted": true
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "-10",
+        "admitted": false
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "70000",
+        "admitted": false
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "80000",
+        "admitted": false
+      },
+      {
+        "key": "ini.p2p.listen_port",
+        "value": "99999",
+        "admitted": false
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "'bad1'",
+        "admitted": true
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "4",
+        "admitted": true
+      },
+      {
+        "key": "ini.rpc.thread_count",
+        "value": "8",
+        "admitted": true
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_0'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_10'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_11'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_12'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_13'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_2'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_3'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_4'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_5'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_6'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_7'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_8'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.data_path",
+        "value": "'/proc/invalid_fb_9'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_0'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_10'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_11'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_12'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_13'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_2'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_3'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_4'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_5'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_6'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_7'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_8'",
+        "admitted": false
+      },
+      {
+        "key": "ini.storage.type",
+        "value": "'baddb_9'",
+        "admitted": false
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "'bad1'",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "20",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "ini.sync.sync_blk_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.check_block_limit",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.check_block_limit",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "-50",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "0",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "100000",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "15000",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.limit",
+        "value": "50000",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "4",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.notify_worker_num",
+        "value": "8",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "1800",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "300",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "60",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.txs_expiration_time",
+        "value": "600",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "-1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "16",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "4",
+        "admitted": true
+      },
+      {
+        "key": "ini.txpool.verify_worker_num",
+        "value": "8",
+        "admitted": true
+      }
+    ],
+    "aptos": [
+      {
+        "key": "api.address",
+        "value": "'999.0.0.0:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.10:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.11:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.12:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.13:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.1:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.2:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.3:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.4:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.5:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.6:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.7:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.8:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.address",
+        "value": "'999.0.0.9:80'",
+        "admitted": false
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "20",
+        "admitted": true
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "api.max_submit_transaction_batch_size",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_0'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_1'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_10'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_11'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_12'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_13'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_2'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_3'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_4'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_5'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_6'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_7'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_8'",
+        "admitted": false
+      },
+      {
+        "key": "base.role",
+        "value": "'badrole_9'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_0'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_1'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_10'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_11'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_12'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_13'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_2'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_3'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_4'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_5'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_6'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_7'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_8'",
+        "admitted": false
+      },
+      {
+        "key": "base.waypoint.from_file",
+        "value": "'/nonexistent/w_9'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "2500",
+        "admitted": true
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "consensus.max_sending_block_txns",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "100000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "16",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store.batch_request_num_peers",
+        "value": "4",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "150",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "300",
+        "admitted": true
+      },
+      {
+        "key": "consensus.quorum_store_poll_time_ms",
+        "value": "50",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "1500",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "3000",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "consensus.round_initial_timeout_ms",
+        "value": "5000",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.enable_v2_message_sending",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus_observer.enable_v2_message_sending",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "consensus_observer.enable_v2_message_sending",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.enable_v2_message_sending",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "0",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "16",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "4",
+        "admitted": true
+      },
+      {
+        "key": "consensus_observer.max_parallel_serialization_tasks",
+        "value": "8",
+        "admitted": true
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_0.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_1.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_10.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_11.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_12.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_13.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_2.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_3.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_4.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_5.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_6.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_7.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_8.blob'",
+        "admitted": false
+      },
+      {
+        "key": "execution.genesis_file_location",
+        "value": "'/nonexistent/g_9.blob'",
+        "admitted": false
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "10000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "1000000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "2000000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "50000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.capacity",
+        "value": "500000",
+        "admitted": true
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "1",
+        "admitted": true
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "2",
+        "admitted": true
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "3",
+        "admitted": true
+      },
+      {
+        "key": "mempool.default_failovers",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "10",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "20",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "30",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "5",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.state_sync_driver.max_connection_deadline_secs",
+        "value": "60",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.enable_transaction_data_v2",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.storage_service.enable_transaction_data_v2",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.storage_service.enable_transaction_data_v2",
+        "value": "False",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.enable_transaction_data_v2",
+        "value": "True",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "-1",
+        "admitted": false
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "0",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "100",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "1000",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "4000",
+        "admitted": true
+      },
+      {
+        "key": "state_sync.storage_service.max_transaction_chunk_size",
+        "value": "500",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_0'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_1'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_10'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_11'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_12'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_13'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_2'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_3'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_4'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_5'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_6'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_7'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_8'",
+        "admitted": true
+      },
+      {
+        "key": "storage.dir",
+        "value": "'/proc/invalid_ap_9'",
+        "admitted": true
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_0'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_1'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_10'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_11'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_12'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_13'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_2'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_3'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_4'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_5'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_6'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_7'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_8'",
+        "admitted": false
+      },
+      {
+        "key": "validator_network.network_id",
+        "value": "'badnet_9'",
+        "admitted": false
+      }
+    ],
+    "geth": [
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'100'",
+        "admitted": true
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'15'",
+        "admitted": true
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'25'",
+        "admitted": true
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'50'",
+        "admitted": true
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.blobpool.fetchprobability",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad0@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad10@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad11@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad12@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad13@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad1@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad2@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad3@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad4@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad5@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad6@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad7@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad8@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.bootnodes",
+        "value": "'enode://bad9@127.0.0.1:1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.cache",
+        "value": "'-1'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'1024'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'2048'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'256'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'4096'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'512'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'64'",
+        "admitted": true
+      },
+      {
+        "key": "cli.cache",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.cache",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_0'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_10'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_11'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_12'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_13'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_3'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_4'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_6'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_7'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_8'",
+        "admitted": false
+      },
+      {
+        "key": "cli.gcmode",
+        "value": "'badgc_9'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_0'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_10'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_11'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_12'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_13'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_3'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_4'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_6'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_7'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_8'",
+        "admitted": false
+      },
+      {
+        "key": "cli.history.state",
+        "value": "'badhist_9'",
+        "admitted": false
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'-1'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'-5'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'10'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'100'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'25'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'5'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'50'",
+        "admitted": true
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.maxpeers",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'15000000'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'30000000'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'5000'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'60000000'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'8000000'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.miner.gaslimit",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'-1'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'1'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'2'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'3'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'6'",
+        "admitted": true
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.miner.maxblobs",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'30330'",
+        "admitted": true
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'30340'",
+        "admitted": true
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'30350'",
+        "admitted": true
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.quic.port",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_0'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_10'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_11'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_12'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_13'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_3'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_4'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_6'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_7'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_8'",
+        "admitted": false
+      },
+      {
+        "key": "cli.state.scheme",
+        "value": "'badscheme_9'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_0'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_10'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_11'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_12'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_13'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_3'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_4'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_6'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_7'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_8'",
+        "admitted": false
+      },
+      {
+        "key": "cli.syncmode",
+        "value": "'badsync_9'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'128'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'16'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'32'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'64'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountqueue",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'16'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'32'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'4'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'64'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'8'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.accountslots",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'1024'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'128'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'256'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'32'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'4096'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalqueue",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'-5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'0'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'2048'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'256'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'4096'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'512'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'64'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'8192'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.globalslots",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'-1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'1'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'10'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'100'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'25'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'5'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'50'",
+        "admitted": true
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricebump",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_0'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_10'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_11'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_12'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_13'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_3'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_4'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_5'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_6'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_7'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_8'",
+        "admitted": false
+      },
+      {
+        "key": "cli.txpool.pricelimit",
+        "value": "'badpl_9'",
+        "admitted": false
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'2'",
+        "admitted": false
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'3'",
+        "admitted": true
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'4'",
+        "admitted": true
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'5'",
+        "admitted": true
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'bad1'",
+        "admitted": false
+      },
+      {
+        "key": "cli.verbosity",
+        "value": "'bad2'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_0'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_1'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_10'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_11'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_12'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_13'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_2'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_3'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_4'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_5'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_6'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_7'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_8'",
+        "admitted": false
+      },
+      {
+        "key": "genesis.difficulty",
+        "value": "'baddiff_9'",
+        "admitted": false
+      }
+    ]
+  }
+}

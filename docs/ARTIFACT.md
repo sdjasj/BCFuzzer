@@ -1,100 +1,55 @@
-# Artifact evaluation guide
+# Artifact Evaluation Guide
 
-This guide walks through validating the BCFuzzer artifact: the engine,
-the 12 minimized BCB test cases, and the calibration evidence.
+This guide describes how to validate the BCFuzzer artifact, inspect the archived evidence for all 20 confirmed and fixed BCBs, regenerate Tables 2-5 and Figures 8 and 11, and run live campaigns.
 
-## 0. Prerequisites
+## 1. Functional Sanity Checks (< 1 minute)
 
-- Python 3.10+, `pip install -r requirements.txt`
-- The four blockchain source trees checked out per `docs/ENVIRONMENT.md`
-- Toolchains: Go 1.24 + goc, Rust 1.94 + llvm-cov, gcc-14 (for full
-  live reproduction; unit tests and calibrate mode need only Python)
+Run the core unit tests and inspect the four platform schemas and interaction corpora:
 
-Run `./setup.sh` to verify the workspace layout and bind `test_cases/`.
-
-## 1. Unit tests (no networks)
-
-```
-python3 tests/test_bcfuzzer_mutator.py       # mutation rules, rollback, exemption
-python3 tests/test_bcfuzzer_mei_scheduler.py  # MEI classification + two-level scheduling
+```bash
+python3 -m unittest discover -s bcfuzzer/tests -v
+python3 bcfuzzer/cli.py list --target all
 ```
 
-Both should print `all ... tests passed`.
+Expected result: all 4 unit tests pass in < 1 second, and `cli.py list` prints deployment profiles, typed configuration items, and interaction seeds for `geth`, `fisco`, `chainmaker`, and `aptos`.
 
-## 2. Engine import sanity
+## 2. Regenerating Paper Tables and Figures (< 1 minute)
 
-```
-python3 -c "from bcfuzzer.oracle import BcbOracle; from bcfuzzer.scheduler import TwoLevelScheduler; print('OK')"
-python3 full_bcfuzzer.py --list
-```
+All quantitative tables (Tables 2, 3, 4, and 5) and data plots (Figure 8 deployment-scope breakdown and Figure 11 component ablation comparison) can be regenerated directly from the archived JSON files under `results/`:
 
-The second command lists the 20 BUG_SPECS (12 Table-1 bugs + extra
-ChainMaker variants).
-
-## 3. Minimized PoC test cases (Table 1)
-
-Pick a bug whose target source tree is built, e.g. FISCO BCB #4:
-
-```
-cd test_cases/fisco/01_min_seal_time
-bash poc_reproduce.sh
+```bash
+python3 scripts/regenerate_tables_and_figures.py --out-dir generated
 ```
 
-Expected: `[POC 复现成功]` (or `结果: PASS`) printed, exit 0.
+This command prints the Markdown tables matching Tables 2-5 in the paper and writes vector PDFs and PNGs into `generated/`:
+- `generated/fig8_discovery_breakdown.pdf` / `.png`
+- `generated/fig11_ablation_comparison.pdf` / `.png`
 
-The two ChainMaker race bugs (#2, #3) may print
-`[POC VERSION-GUARDED]` if the pinned ChainMaker v3.0.0 release no
-longer triggers the race (net-libp2p RWMutex hardening). This is the
-documented version-dependence; the discovery path is still recorded.
+## 3. Inspecting Archived Bug Evidence (RQ1)
 
-To run a target's full regression set:
+Every one of the 20 confirmed and fixed BCBs listed in Table 1 has archived findings, raw node logs, `/proc` telemetry traces, and single-variable control records under `results/rq1_rq2_rq4_20bugs/BCFuzzer/`:
+- Summary index: [bugs/BUG_CATALOG.md](../bugs/BUG_CATALOG.md)
+- Machine-readable summary: `results/rq1_rq2_rq4_20bugs/rq1_rq2_rq4_summary.json`
+- Per-platform reports and raw logs:
+  - `results/rq1_rq2_rq4_20bugs/BCFuzzer/chainmaker/`
+  - `results/rq1_rq2_rq4_20bugs/BCFuzzer/fisco/`
+  - `results/rq1_rq2_rq4_20bugs/BCFuzzer/geth/`
+  - `results/rq1_rq2_rq4_20bugs/BCFuzzer/aptos/`
 
+## 4. Reproducing Live Experiments on Unmodified Binaries (RQ1-RQ4)
+
+After building or pointing to the four unmodified target binaries per [ENVIRONMENT.md](ENVIRONMENT.md):
+
+```bash
+# Run stochastic multi-scope fuzzing on a target platform (geth | fisco | chainmaker | aptos | all)
+python3 bcfuzzer/cli.py run --target geth --strategy fuzz --max-iterations 30 --workers 2
+
+# Run RQ1/RQ3/RQ4 comparison against ECFuzz, ConfDiagDetector, ConfErr, ConfTest, and ablations
+python3 bcfuzzer/eval/run_fresh_rq1_rq2_rq4.py
+
+# Run RQ3 MEI admission-pruning ablation
+python3 bcfuzzer/eval/run_fresh_rq3_mei.py
+
+# Run equal-budget 2-hour live-node line coverage evaluation (requires instrumented binaries)
+python3 bcfuzzer/eval/run_fresh_coverage.py --budget-secs 7200 --out-dir results/coverage_2h_rerun
 ```
-python3 bcfuzzer_campaign.py --target fisco --mode regress \
-    --bugs fs-04,fs-05,fs-06,fs-07 --output /tmp/regress-fisco
-```
-
-## 4. Calibration (oracle fires on the bug set)
-
-```
-python3 bcfuzzer_campaign.py --target aptos --mode calibrate \
-    --bugs ap-10,ap-11,ap-12 --output /tmp/calib-aptos
-```
-
-Each `calibration/<bug>.json` records the expected vs fired oracle
-signals and the raw observations (before/after ledger heights, victim
-nodes, panic text).
-
-## 5. Fuzz campaign (24-hour, all four targets)
-
-A single 6-hour leg:
-
-```
-python3 bcfuzzer_campaign.py --target geth --output /tmp/bcfz-geth \
-    --nodes 13 --controlled 4 --budget-minutes 360 --seed 42
-```
-
-All four targets serially (legs must not overlap — the network factories
-boot unreliably under concurrent 13-node loads):
-
-```
-./run_campaign.sh
-```
-
-Each leg writes `result.json` (deduped BugReports, MEI summary, pool
-size), `timeline.jsonl` (per-round placement, verdicts, mutations, seed
-results, sequences, failures), and `state/{mei,scheduler,oracle}.json`.
-
-## 6. Expected outcomes
-
-- **Unit tests**: all pass.
-- **PoC test cases**: 10 of 12 reproduce on the pinned versions; BCB #2
-  and #3 may report `[POC VERSION-GUARDED]` (documented).
-- **Calibration**: the oracle fires the expected signal for each bug
-  (per `calibration.py`'s `oracle_signals`).
-- **Fuzz campaign**: MEI unexplored→0, scheduler pool grows, the BCB
-  Oracle reports the Table-1 manifestations on the targets where the
-  trigger path is exercised within the budget.
-
-See `docs/notes/stage-g-campaign-analysis.md` for the 24-hour campaign
-analysis (per-leg findings, defect/fix log).

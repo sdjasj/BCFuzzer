@@ -1,0 +1,19 @@
+{
+  "platform": "aptos",
+  "tool": "BCFuzzer_noCfg",
+  "budget_secs": 7200,
+  "binary": "/workspace/BCFuzzer/bin/aptos-node-cov",
+  "run_stats": {
+    "iters": 1153,
+    "admitted": 549,
+    "rejected": 604,
+    "elapsed_secs": 7201.3
+  },
+  "coverage": {
+    "total_lines": 381474,
+    "covered_lines": 74764,
+    "pct": 19.6,
+    "files": 1855
+  },
+  "timestamp_utc": "2026-12-18T14:59:58Z"
+}

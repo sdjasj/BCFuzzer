@@ -1,0 +1,450 @@
+=== BCFuzzer Runtime Evidence: BCB-FISCO-003-cd046c ===
+Timestamp:      2026-12-18T08:10:28.056703+00:00
+Platform:       fisco (profile=fisco_pbft_ext, scope=single_validator)
+Detector:       D3 (PeerFailure, severity=critical)
+Title:          Untrusted external peer penetrated honest mTLS routing tables
+Summary:        Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 78, 'node5': 91, 'node9': 87}
+Interaction:    fisco_external_selfsigned_join
+Admission:      admitted ()
+Duration:       9.02s
+Mutations:      [{"op": "net_disable_ssl_verify", "key": "ini.p2p.enable_ssl_verify", "category": "network", "carrier": "node_config", "value": false, "scope": "single_validator", "profile": "fisco_pbft_ext", "meta": {"tags": ["external_rogue"], "preferred_seed": "fisco_external_selfsigned_join"}}]
+
+--- Structured Runtime Metrics ---
+consensus_metrics: {}
+network_metrics:   {
+  "rogue_short_id": "aa216493",
+  "honest_router_hits": {
+    "node1": 78,
+    "node5": 91,
+    "node9": 87
+  },
+  "untrusted_peer_in_honest_router": 3,
+  "affected_nodes": [
+    "node1",
+    "node5",
+    "node9"
+  ],
+  "router_penetration_summary": "Self-signed rogue peer (aa216493) penetrated 3 honest mTLS router tables: {'node1': 78, 'node5': 91, 'node9': 87}"
+}
+tx_results:        {}
+config_audit:      {}
+
+--- Live Node Status Summary ---
+  node=node0          role=controlled alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node1          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node2          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node3          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node4          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node5          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node6          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node7          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node8          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+  node=node9          role=honest     alive=True  exit=None  height=0      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=0 extra={}
+
+--- Key Raw Node Log Excerpts ---
+
+>>> [node0] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node0] RUNTIME LOG (excerpt) <<<
+[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=3,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=7db2e0c8...
+info|2026-12-18 16:10:18.857196|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.857224|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=3,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=7db2e0c8...
+info|2026-12-18 16:10:18.857368|fisco-bcos-0x000000000674d880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.857915|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.857927|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=3,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=7db2e0c8...
+info|2026-12-18 16:10:18.858278|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=3,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=3,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=7db2e0c8...
+info|2026-12-18 16:10:18.859186|fisco-bcos-0x000000000674d880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=3,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=3,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=7db2e0c8...
+info|2026-12-18 16:10:19.005481|fisco-bcos-0x00007f5555efa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=1
+info|2026-12-18 16:10:19.005516|fisco-bcos-0x00007f5555efa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:19.011354|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=2
+info|2026-12-18 16:10:19.011369|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:19.011453|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=3
+info|2026-12-18 16:10:19.011461|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:19.017039|fisco-bcos-0x00007f553cff96c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=4
+info|2026-12-18 16:10:19.017052|fisco-bcos-0x00007f553cff96c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:19.023635|fisco-bcos-0x00007f5555efa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=5
+info|2026-12-18 16:10:19.023653|fisco-bcos-0x00007f5555efa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:19.030959|ioService-0x00007f54d77fe6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:19.045313|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=6
+info|2026-12-18 16:10:19.045325|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:19.050658|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=7
+info|2026-12-18 16:10:19.050669|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:19.091625|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=8
+info|2026-12-18 16:10:19.091640|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:19.093405|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=9
+info|2026-12-18 16:10:19.093413|fisco-bcos-0x00007f553d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:19.103518|ioService-0x00007f54ceffd6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+
+>>> [node1] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node1] RUNTIME LOG (excerpt) <<<
+NodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.524852|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=406,version=3,packetType=5
+trace|2026-12-18 16:10:26.532004|syncWorker-0x00007f4ab9f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=5,seq=402,rsp=false
+trace|2026-12-18 16:10:26.566893|fisco-bcos-0x00007f4b12ffd6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=994fb147cce577a57600df104efda6b2ead9d513cfc095a08f02722f587cc38c79cfecd0ad465238dbdf6326dc2ced348c6e4c13a0b7fccc2597f5a0b6f46e3c,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.725265|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=415,version=3,packetType=5
+trace|2026-12-18 16:10:26.732822|syncWorker-0x00007f4ab9f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=5,seq=411,rsp=false
+trace|2026-12-18 16:10:26.768358|fisco-bcos-0x00007f4b12ffd6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=994fb147cce577a57600df104efda6b2ead9d513cfc095a08f02722f587cc38c79cfecd0ad465238dbdf6326dc2ced348c6e4c13a0b7fccc2597f5a0b6f46e3c,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.902267|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=420,version=3,packetType=7
+trace|2026-12-18 16:10:26.915911|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=421,version=3,packetType=9
+trace|2026-12-18 16:10:26.920518|topicSync-0x00007f4b2affd6c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,af68fc52,af77b17c,b28003e2,bd6e45a4,c6277ea1,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.920537|topicSync-0x00007f4b2affd6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=ade474a2,to=0d054029,nextHop=aa216493,type=7,seq=417,rsp=false
+trace|2026-12-18 16:10:26.920575|topicSync-0x00007f4b2affd6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=7,seq=417,rsp=false
+trace|2026-12-18 16:10:26.923413|seqSync-0x00007f4b2bfff6c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,af68fc52,af77b17c,b28003e2,bd6e45a4,c6277ea1,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.923425|seqSync-0x00007f4b2bfff6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=ade474a2,to=0d054029,nextHop=aa216493,type=9,seq=0,rsp=false
+trace|2026-12-18 16:10:26.923479|seqSync-0x00007f4b2bfff6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=9,seq=418,rsp=false
+trace|2026-12-18 16:10:26.942319|syncWorker-0x00007f4ab9f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=5,seq=422,rsp=false
+trace|2026-12-18 16:10:26.945920|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=426,version=3,packetType=5
+trace|2026-12-18 16:10:26.982979|fisco-bcos-0x00007f4b137fe6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=994fb147cce577a57600df104efda6b2ead9d513cfc095a08f02722f587cc38c79cfecd0ad465238dbdf6326dc2ced348c6e4c13a0b7fccc2597f5a0b6f46e3c,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:27.139734|fisco-bcos-0x00007f4b137fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=435,version=3,packetType=5
+trace|2026-12-18 16:10:27.143146|syncWorker-0x00007f4ab9f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=5,seq=431,rsp=false
+trace|2026-12-18 16:10:27.153993|fisco-bcos-0x00007f4b28ff96c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=69,version=3,packetType=9
+trace|2026-12-18 16:10:27.154045|fisco-bcos-0x00007f4b28ff96c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=994fb147cce577a57600df104efda6b2ead9d513cfc095a08f02722f587cc38c79cfecd0ad465238dbdf6326dc2ced348c6e4c13a0b7fccc2597f5a0b6f46e3c,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:27.340196|fisco-bcos-0x00007f4b12ffd6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:48304,seq=444,version=3,packetType=5
+trace|2026-12-18 16:10:27.344084|syncWorker-0x00007f4ab9f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=ade474a2,to=aa216493,type=5,seq=440,rsp=false
+trace|2026-12-18 16:10:27.382828|fisco-bcos-0x00007f4b12ffd6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=994fb147cce577a57600df104efda6b2ead9d513cfc095a08f02722f587cc38c79cfecd0ad465238dbdf6326dc2ced348c6e4c13a0b7fccc2597f5a0b6f46e3c,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+
+>>> [node2] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node2] RUNTIME LOG (excerpt) <<<
+CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=2,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=5360502b...
+info|2026-12-18 16:10:18.832291|fisco-bcos-0x0000000034421880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.832719|fisco-bcos-0x0000000034421880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.832733|fisco-bcos-0x0000000034421880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=2,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=5360502b...
+info|2026-12-18 16:10:18.833112|fisco-bcos-0x0000000034421880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=2,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=2,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=5360502b...
+info|2026-12-18 16:10:18.834037|fisco-bcos-0x0000000034421880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=2,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=2,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=5360502b...
+info|2026-12-18 16:10:18.891929|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=1
+info|2026-12-18 16:10:18.892561|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:18.907262|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=2
+info|2026-12-18 16:10:18.907276|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:18.923153|fisco-bcos-0x00007f4ae6ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=3
+info|2026-12-18 16:10:18.923164|fisco-bcos-0x00007f4ae6ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:18.925321|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:18.925327|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:18.930379|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=5
+info|2026-12-18 16:10:18.930388|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:18.932962|ioService-0x00007f4a857fa6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:18.936541|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=6
+info|2026-12-18 16:10:18.936554|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:18.960407|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=7
+info|2026-12-18 16:10:18.960420|fisco-bcos-0x00007f4b044ca6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.966024|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=8
+info|2026-12-18 16:10:18.966038|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:19.014300|ioService-0x00007f4a857fa6c0|[NETWORK][Host]obtainP2pInfo ,node_info=3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501e0
+info|2026-12-18 16:10:19.014467|ioService-0x00007f4a857fa6c0|[NETWORK][Host]startPeerSession, Remote=127.0.0.1:15670,local endpoint=127.0.0.1:53436,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.014772|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service]onConnect,p2pid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.015185|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service]updateStaticNodes,nodeid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.015213|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Service2]try to updateP2pInfo,p2pID=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.015246|fisco-bcos-0x00007f4ae77fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=9
+
+>>> [node3] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node3] RUNTIME LOG (excerpt) <<<
+ut=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.831198|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=fd208c96...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.846314|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.846368|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.846415|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT]asyncNotifySealProposal success,startIndex=1,endIndex=1,maxTxsToSeal=1000
+info|2026-12-18 16:10:18.846419|fisco-bcos-0x0000000026e48880|[CONSENSUS][SEALER]asyncNotifySealProposal,startIndex=1,endIndex=1,maxTxsPerBlock=1000
+info|2026-12-18 16:10:18.846422|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT]notifySealer: notify the new leader to seal block,lockNotifyT=0,idx=1,startIndex=1,endIndex=1,notifyBeginIndex=1,waitSealUntil=0,waitResealUntil=0,maxTxsToSeal=1000,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.846492|fisco-bcos-0x0000000026e48880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.846821|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.846832|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.847191|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=1,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.850784|fisco-bcos-0x0000000026e48880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=1,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=1,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=37eaf245...
+info|2026-12-18 16:10:18.921004|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=1
+info|2026-12-18 16:10:18.921038|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:18.933726|fisco-bcos-0x00007f06caffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=2
+info|2026-12-18 16:10:18.933738|fisco-bcos-0x00007f06caffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:18.936723|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=3
+info|2026-12-18 16:10:18.936737|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:18.949687|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=4
+info|2026-12-18 16:10:18.949697|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:18.958623|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=5
+info|2026-12-18 16:10:18.958634|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:18.958699|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=6
+info|2026-12-18 16:10:18.958705|fisco-bcos-0x00007f06b5ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.965460|fisco-bcos-0x00007f06caffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=7
+info|2026-12-18 16:10:18.965468|fisco-bcos-0x00007f06caffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:18.991084|ioService-0x00007f064f7fe6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:18.993935|fisco-bcos-0x00007f06b67fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=8
+info|2026-12-18 16:10:18.993949|fisco-bcos-0x00007f06b67fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+
+>>> [node4] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node4] RUNTIME LOG (excerpt) <<<
+CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=0ad57e19...
+info|2026-12-18 16:10:18.823120|fisco-bcos-0x00000000421b9880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.823616|fisco-bcos-0x00000000421b9880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.823628|fisco-bcos-0x00000000421b9880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=0ad57e19...
+info|2026-12-18 16:10:18.824122|fisco-bcos-0x00000000421b9880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=0,wait(ms)=1,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=0ad57e19...
+info|2026-12-18 16:10:18.825278|fisco-bcos-0x00000000421b9880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=0,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=0,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=0ad57e19...
+info|2026-12-18 16:10:18.891472|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=1
+info|2026-12-18 16:10:18.891520|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:18.907847|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=2
+info|2026-12-18 16:10:18.907858|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:18.910865|ioService-0x00007faeaf7fe6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:18.927033|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=3
+info|2026-12-18 16:10:18.927046|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:18.927465|fisco-bcos-0x00007faf306586c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:18.927480|fisco-bcos-0x00007faf306586c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:18.937879|fisco-bcos-0x00007faf127fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=5
+info|2026-12-18 16:10:18.937892|fisco-bcos-0x00007faf127fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.939663|fisco-bcos-0x00007faf127fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=6
+info|2026-12-18 16:10:18.939680|fisco-bcos-0x00007faf127fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:18.991708|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=7
+info|2026-12-18 16:10:18.991723|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:18.993054|fisco-bcos-0x00007faf127fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=8
+info|2026-12-18 16:10:18.993072|fisco-bcos-0x00007faf127fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:19.009670|ioService-0x00007faeaf7fe6c0|[NETWORK][Host]obtainP2pInfo ,node_info=3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501e0
+info|2026-12-18 16:10:19.009769|ioService-0x00007faeaf7fe6c0|[NETWORK][Host]startPeerSession, Remote=127.0.0.1:15670,local endpoint=127.0.0.1:53448,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.009809|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service]onConnect,p2pid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.009907|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service]updateStaticNodes,nodeid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.009915|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Service2]try to updateP2pInfo,p2pID=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.009943|fisco-bcos-0x00007faf11ffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=9
+
+>>> [node5] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node5] RUNTIME LOG (excerpt) <<<
+=10,nodes=0d054029,aa216493,ac70b98b,ade474a2,af68fc52,af77b17c,b28003e2,bd6e45a4,dc351009,e808a1d2,
+trace|2026-12-18 16:10:25.923132|seqSync-0x00007f54b24876c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=c6277ea1,to=0d054029,nextHop=aa216493,type=9,seq=0,rsp=false
+trace|2026-12-18 16:10:25.923162|seqSync-0x00007f54b24876c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=9,seq=371,rsp=false
+trace|2026-12-18 16:10:26.112016|syncWorker-0x00007f543cf796c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=5,seq=375,rsp=false
+trace|2026-12-18 16:10:26.123687|fisco-bcos-0x00007f54aa7fc6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=390,version=3,packetType=5
+trace|2026-12-18 16:10:26.124388|fisco-bcos-0x00007f5491ffb6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=bb4315f8b462fb86258c9109b18a878cd348b519ffdc23bcaef13586b0263ed1b9bb89db3b195fcf71c01526f2e7e7f758f2422de05e24b88e894fd62522fe60,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.314434|syncWorker-0x00007f543cf796c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=5,seq=384,rsp=false
+trace|2026-12-18 16:10:26.315751|fisco-bcos-0x00007f5491ffb6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=bb4315f8b462fb86258c9109b18a878cd348b519ffdc23bcaef13586b0263ed1b9bb89db3b195fcf71c01526f2e7e7f758f2422de05e24b88e894fd62522fe60,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.324023|fisco-bcos-0x00007f54aa7fc6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=399,version=3,packetType=5
+trace|2026-12-18 16:10:26.515568|syncWorker-0x00007f543cf796c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=5,seq=393,rsp=false
+trace|2026-12-18 16:10:26.515996|fisco-bcos-0x00007f5491ffb6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=bb4315f8b462fb86258c9109b18a878cd348b519ffdc23bcaef13586b0263ed1b9bb89db3b195fcf71c01526f2e7e7f758f2422de05e24b88e894fd62522fe60,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.560734|fisco-bcos-0x00007f54917fa6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=408,version=3,packetType=5
+trace|2026-12-18 16:10:26.716939|syncWorker-0x00007f543cf796c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=5,seq=402,rsp=false
+trace|2026-12-18 16:10:26.717755|fisco-bcos-0x00007f5491ffb6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=bb4315f8b462fb86258c9109b18a878cd348b519ffdc23bcaef13586b0263ed1b9bb89db3b195fcf71c01526f2e7e7f758f2422de05e24b88e894fd62522fe60,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.760326|fisco-bcos-0x00007f54aa7fc6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=417,version=3,packetType=5
+trace|2026-12-18 16:10:26.900122|fisco-bcos-0x00007f5491ffb6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=420,version=3,packetType=7
+trace|2026-12-18 16:10:26.915726|topicSync-0x00007f54b14856c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,ade474a2,af68fc52,af77b17c,b28003e2,bd6e45a4,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.915768|topicSync-0x00007f54b14856c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=c6277ea1,to=0d054029,nextHop=aa216493,type=7,seq=408,rsp=false
+trace|2026-12-18 16:10:26.915833|topicSync-0x00007f54b14856c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=7,seq=408,rsp=false
+trace|2026-12-18 16:10:26.916566|fisco-bcos-0x00007f54917fa6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=421,version=3,packetType=9
+trace|2026-12-18 16:10:26.918650|syncWorker-0x00007f543cf796c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=5,seq=412,rsp=false
+trace|2026-12-18 16:10:26.919222|fisco-bcos-0x00007f5491ffb6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=bb4315f8b462fb86258c9109b18a878cd348b519ffdc23bcaef13586b0263ed1b9bb89db3b195fcf71c01526f2e7e7f758f2422de05e24b88e894fd62522fe60,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.923199|seqSync-0x00007f54b24876c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,ade474a2,af68fc52,af77b17c,b28003e2,bd6e45a4,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.923210|seqSync-0x00007f54b24876c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=c6277ea1,to=0d054029,nextHop=aa216493,type=9,seq=0,rsp=false
+trace|2026-12-18 16:10:26.923253|seqSync-0x00007f54b24876c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=c6277ea1,to=aa216493,type=9,seq=418,rsp=false
+
+>>> [node6] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node6] RUNTIME LOG (excerpt) <<<
+18 16:10:18.872262|fisco-bcos-0x00000000253fc880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=9,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=d4f523cc...
+info|2026-12-18 16:10:18.872415|fisco-bcos-0x00000000253fc880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.872967|fisco-bcos-0x00000000253fc880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.872981|fisco-bcos-0x00000000253fc880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=9,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=d4f523cc...
+info|2026-12-18 16:10:18.873367|fisco-bcos-0x00000000253fc880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=9,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=9,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=d4f523cc...
+info|2026-12-18 16:10:18.874538|fisco-bcos-0x00000000253fc880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=9,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=9,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=d4f523cc...
+info|2026-12-18 16:10:18.926937|fisco-bcos-0x00007f61667fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=1
+info|2026-12-18 16:10:18.926968|fisco-bcos-0x00007f61667fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:18.954384|fisco-bcos-0x00007f61667fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=2
+info|2026-12-18 16:10:18.954396|fisco-bcos-0x00007f61667fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:18.954676|fisco-bcos-0x00007f614dffb6c0|[P2PService][Service2][onNewSession]routerTable not changed,dst=af68fc52
+info|2026-12-18 16:10:18.958548|fisco-bcos-0x00007f61667fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=3
+info|2026-12-18 16:10:18.958558|fisco-bcos-0x00007f61667fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:18.970961|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:18.970972|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:18.987358|fisco-bcos-0x00007f61667fc6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=5
+info|2026-12-18 16:10:18.987378|fisco-bcos-0x00007f61667fc6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:18.994835|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=6
+info|2026-12-18 16:10:18.994854|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.999605|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=7
+info|2026-12-18 16:10:18.999621|fisco-bcos-0x00007f614d7fa6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:19.014911|ioService-0x00007f60eb7fe6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:19.023543|ioService-0x00007f60eb7fe6c0|[NETWORK][Host]obtainP2pInfo ,node_info=3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501e0
+info|2026-12-18 16:10:19.023622|ioService-0x00007f60eb7fe6c0|[NETWORK][Host]startPeerSession, Remote=127.0.0.1:15670,local endpoint=127.0.0.1:53498,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.023733|fisco-bcos-0x00007f614dffb6c0|[P2PService][Service]onConnect,p2pid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.023812|fisco-bcos-0x00007f614dffb6c0|[P2PService][Service]updateStaticNodes,nodeid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.023820|fisco-bcos-0x00007f614dffb6c0|[P2PService][Service2]try to updateP2pInfo,p2pID=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.023834|fisco-bcos-0x00007f614dffb6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=8
+info|2026-12-18 16:10:19.023855|fisco-bcos-0x00007f614dffb6c0|[P2PService][Service2][onNewSession]update routerTable,dst=aa216493
+
+>>> [node7] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node7] RUNTIME LOG (excerpt) <<<
+CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:10:18.856758|fisco-bcos-0x0000000012fd4880|[BLOCK SYNC]#### BlockSyncConfig resetConfig,number=0,consNodeSize=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.857211|fisco-bcos-0x0000000012fd4880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.857227|fisco-bcos-0x0000000012fd4880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:10:18.857602|fisco-bcos-0x0000000012fd4880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=8,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:10:18.858343|fisco-bcos-0x0000000012fd4880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=8,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=8,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=cab623be...
+info|2026-12-18 16:10:18.912357|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=1
+info|2026-12-18 16:10:18.913938|fisco-bcos-0x00007f57277fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=2
+info|2026-12-18 16:10:18.913949|fisco-bcos-0x00007f57277fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:18.921137|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:18.927074|fisco-bcos-0x00007f57446f76c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=3
+info|2026-12-18 16:10:18.927085|fisco-bcos-0x00007f57446f76c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:18.929409|fisco-bcos-0x00007f57446f76c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:18.929416|fisco-bcos-0x00007f57446f76c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:18.936796|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=e808a1d2,nextHop=empty,size=5
+info|2026-12-18 16:10:18.936830|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=e808a1d2
+info|2026-12-18 16:10:18.936942|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=6
+info|2026-12-18 16:10:18.936948|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.949733|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=7
+info|2026-12-18 16:10:18.949744|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:18.952955|fisco-bcos-0x00007f57277fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=8
+info|2026-12-18 16:10:18.952969|fisco-bcos-0x00007f57277fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:18.965169|ioService-0x00007f56cdffb6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:19.010809|ioService-0x00007f56cdffb6c0|[NETWORK][Host]obtainP2pInfo ,node_info=3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501e0
+info|2026-12-18 16:10:19.010912|ioService-0x00007f56cdffb6c0|[NETWORK][Host]startPeerSession, Remote=127.0.0.1:15670,local endpoint=127.0.0.1:53454,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.010950|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service]onConnect,p2pid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.011032|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service]updateStaticNodes,nodeid=aa216493,endpoint=127.0.0.1:15670
+info|2026-12-18 16:10:19.011039|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Service2]try to updateP2pInfo,p2pID=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.011052|fisco-bcos-0x00007f5726ffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=aa216493,nextHop=empty,size=9
+
+>>> [node8] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node8] RUNTIME LOG (excerpt) <<<
+Size=10,observerNodeSize=0,type=CONSENSUS_NODE
+info|2026-12-18 16:10:18.870041|fisco-bcos-0x000000002619c880|[CONSENSUS][PBFT][METRIC]resetConfig,committedIndex=0,propHash=1dd72490...,blockCountLimit=1000,leaderPeriod=1,consensusNodesSize=10
+info|2026-12-18 16:10:18.870054|fisco-bcos-0x000000002619c880|[CONSENSUS][PBFT][METRIC]^^^^^^^^Report,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=0,changeCycle=0,expectedCheckPoint=1,Idx=4,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=8ab78946...
+info|2026-12-18 16:10:18.870496|fisco-bcos-0x000000002619c880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=1,fromIdx=4,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=1,changeCycle=0,expectedCheckPoint=1,Idx=4,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=8ab78946...
+info|2026-12-18 16:10:18.871338|fisco-bcos-0x000000002619c880|[CONSENSUS][PBFT]addViewChangeReq,reqHash=1dd72490...,reqIndex=0,reqV=2,fromIdx=4,wait(ms)=0,weight=1,maxCommittedIndex=0,maxPrecommitIndex=0 preparedProposalInfo: ,committedIndex=0,consNum=1,committedHash=1dd72490...,view=0,toView=2,changeCycle=0,expectedCheckPoint=1,Idx=4,sealUntil=0,waitResealUntil=0,consensusTimeout=3000,nodeId=8ab78946...
+info|2026-12-18 16:10:18.925559|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=bd6e45a4,nextHop=empty,size=1
+info|2026-12-18 16:10:18.925597|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Service2][onNewSession]update routerTable,dst=bd6e45a4
+info|2026-12-18 16:10:18.937817|fisco-bcos-0x00007f7bfeffd6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af68fc52,nextHop=empty,size=2
+info|2026-12-18 16:10:18.937830|fisco-bcos-0x00007f7bfeffd6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af68fc52
+info|2026-12-18 16:10:18.938150|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=dc351009,nextHop=empty,size=3
+info|2026-12-18 16:10:18.938175|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Service2][onNewSession]update routerTable,dst=dc351009
+info|2026-12-18 16:10:18.959324|ioService-0x00007f7b9f7fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=af77b17c,nextHop=empty,size=4
+info|2026-12-18 16:10:18.959337|ioService-0x00007f7b9f7fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=af77b17c
+info|2026-12-18 16:10:18.966759|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ade474a2,nextHop=empty,size=5
+info|2026-12-18 16:10:18.966773|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Service2][onNewSession]update routerTable,dst=ade474a2
+info|2026-12-18 16:10:18.968454|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=c6277ea1,nextHop=empty,size=6
+info|2026-12-18 16:10:18.968467|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=c6277ea1
+info|2026-12-18 16:10:18.982289|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=ac70b98b,nextHop=empty,size=7
+info|2026-12-18 16:10:18.982320|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=ac70b98b
+info|2026-12-18 16:10:19.005716|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Router][updateDstNodeEntry]insert new entry into the routerTable,distance=1,dst=b28003e2,nextHop=empty,size=8
+info|2026-12-18 16:10:19.005746|fisco-bcos-0x00007f7bff7fe6c0|[P2PService][Service2][onNewSession]update routerTable,dst=b28003e2
+info|2026-12-18 16:10:19.029127|ioService-0x00007f7b9d7fa6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:19.047902|ioService-0x00007f7b97fff6c0|[Gateway][Factory][NEW]SSLContext pubHex: 3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501
+info|2026-12-18 16:10:19.048428|ioService-0x00007f7b97fff6c0|[NETWORK][Host]obtainP2pInfo ,node_info=3082010a0282010100aa216493115cac1aeddc076598149ce1facdea84e75e345a257734e254833bb9cb1d6febd558f484ba83477e224d947123bf2cf791682c325a24d0de2cbec2d974ee961fd33d414afceeba839939ceb793e52e287f583f72f175e8492f887e85523140e644e7a2628c7446efa52c536ef72959f59e6a0d7e5731e3b06d6adfe7172a9e128ee709cb6c872ab0ef77097d3b308c5c8247eb52684becbfc110d8a2bdffe8c682229f47304b7d88043310c9baf4e71cef6ff8eb4fbd45cf501e0
+info|2026-12-18 16:10:19.048440|ioService-0x00007f7b97fff6c0|[NETWORK][Host]handshakeServer succ,remote endpoint=127.0.0.1:51818,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.048562|ioService-0x00007f7b97fff6c0|[NETWORK][Host]startPeerSession, Remote=127.0.0.1:51818,local endpoint=127.0.0.1:15678,shortP2pid=hash-6ea1a6b2,rawP2pID=aa216493
+info|2026-12-18 16:10:19.048634|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Service]onConnect,p2pid=aa216493,endpoint=127.0.0.1:51818
+info|2026-12-18 16:10:19.049220|fisco-bcos-0x00007f7c14ff96c0|[P2PService][Service2]try to updateP2pInfo,p2pID=hash-6ea1a6b2,rawP2pID=aa216493
+
+>>> [node9] STDERR/STDOUT (tail) <<<
+
+the error = [libproviders.so: cannot open shared object file: No such file or directory]
+FISCO BCOS Version : 3.17.1
+Build Time         : 20260915 06:59:00
+Build Type         : Linux/g++/Release
+Git Branch         : HEAD
+Git Commit         : b29d0cbe161e2cb743aba89967c71fc4160dc9bb
+[2026-12-18 16:10:18] The fisco-bcos is running...
+
+
+>>> [node9] RUNTIME LOG (excerpt) <<<
+2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=b28003e2,to=0d054029,nextHop=aa216493,type=9,seq=0,rsp=false
+trace|2026-12-18 16:10:25.924896|seqSync-0x00007f3f77fff6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=9,seq=338,rsp=false
+trace|2026-12-18 16:10:25.925227|fisco-bcos-0x00007f3f7c56d6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=380,version=3,packetType=5
+trace|2026-12-18 16:10:26.112465|syncWorker-0x00007f3f05f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=5,seq=342,rsp=false
+trace|2026-12-18 16:10:26.113524|fisco-bcos-0x00007f3f5f7fe6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=a9422f5533e9fbd1bc8432fa373c47671367e17ce78604dedcfb70ecd4a95e440e3611b65e97a8eaea6f79e4bd629e570a9c17f0dd1216261791012975e18cc8,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.158458|fisco-bcos-0x00007f3f5f7fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=389,version=3,packetType=5
+trace|2026-12-18 16:10:26.313604|syncWorker-0x00007f3f05f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=5,seq=351,rsp=false
+trace|2026-12-18 16:10:26.316580|fisco-bcos-0x00007f3f5effd6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=a9422f5533e9fbd1bc8432fa373c47671367e17ce78604dedcfb70ecd4a95e440e3611b65e97a8eaea6f79e4bd629e570a9c17f0dd1216261791012975e18cc8,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.358889|fisco-bcos-0x00007f3f5effd6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=398,version=3,packetType=5
+trace|2026-12-18 16:10:26.514543|syncWorker-0x00007f3f05f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=5,seq=360,rsp=false
+trace|2026-12-18 16:10:26.517072|fisco-bcos-0x00007f3f5effd6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=a9422f5533e9fbd1bc8432fa373c47671367e17ce78604dedcfb70ecd4a95e440e3611b65e97a8eaea6f79e4bd629e570a9c17f0dd1216261791012975e18cc8,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.560538|fisco-bcos-0x00007f3f5f7fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=407,version=3,packetType=5
+trace|2026-12-18 16:10:26.716113|syncWorker-0x00007f3f05f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=5,seq=369,rsp=false
+trace|2026-12-18 16:10:26.717447|fisco-bcos-0x00007f3f5f7fe6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=a9422f5533e9fbd1bc8432fa373c47671367e17ce78604dedcfb70ecd4a95e440e3611b65e97a8eaea6f79e4bd629e570a9c17f0dd1216261791012975e18cc8,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.760338|fisco-bcos-0x00007f3f5effd6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=416,version=3,packetType=5
+trace|2026-12-18 16:10:26.916517|topicSync-0x00007f3f76ffd6c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,ade474a2,af68fc52,af77b17c,bd6e45a4,c6277ea1,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.916826|fisco-bcos-0x00007f3f5f7fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=420,version=3,packetType=7
+trace|2026-12-18 16:10:26.918284|topicSync-0x00007f3f76ffd6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=b28003e2,to=0d054029,nextHop=aa216493,type=7,seq=375,rsp=false
+trace|2026-12-18 16:10:26.918760|syncWorker-0x00007f3f05f7b6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=5,seq=379,rsp=false
+trace|2026-12-18 16:10:26.919778|fisco-bcos-0x00007f3f5f7fe6c0|[P2PService][Service]onMessage receive message,p2pid=aa216493,endpoint=127.0.0.1:15670,seq=421,version=3,packetType=9
+trace|2026-12-18 16:10:26.920126|topicSync-0x00007f3f76ffd6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=7,seq=375,rsp=false
+trace|2026-12-18 16:10:26.920477|fisco-bcos-0x00007f3f5f7fe6c0|[Gateway][Gateway][Retry: asyncSendMessageByNodeID success],dstP2P=aa216493,srcNodeID=a9422f5533e9fbd1bc8432fa373c47671367e17ce78604dedcfb70ecd4a95e440e3611b65e97a8eaea6f79e4bd629e570a9c17f0dd1216261791012975e18cc8,dstNodeID=7db2e0c8cc24811d01845cbdea6ae249eb5d46c2b9e0e2afcc856c19dc704f72156264f308cb45f752b4c72b0e4ff1354f961d080fdda8315f93b2e6b011567d,moduleID=2000
+trace|2026-12-18 16:10:26.937867|seqSync-0x00007f3f77fff6c0|[P2PService][Router][getAllReachableNode],nodes size=10,nodes=0d054029,aa216493,ac70b98b,ade474a2,af68fc52,af77b17c,bd6e45a4,c6277ea1,dc351009,e808a1d2,
+trace|2026-12-18 16:10:26.937880|seqSync-0x00007f3f77fff6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]forwardMessage to nextHop,from=b28003e2,to=0d054029,nextHop=aa216493,type=9,seq=0,rsp=false
+trace|2026-12-18 16:10:26.940471|seqSync-0x00007f3f77fff6c0|[P2PService][Service2][asyncSendMessageByNodeIDWithMsgForward]sendMessage to dstNode,from=b28003e2,to=aa216493,type=9,seq=385,rsp=false

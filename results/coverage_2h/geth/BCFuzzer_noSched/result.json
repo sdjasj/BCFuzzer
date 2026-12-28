@@ -1,0 +1,19 @@
+{
+  "platform": "geth",
+  "tool": "BCFuzzer_noSched",
+  "budget_secs": 7200,
+  "binary": "/workspace/BCFuzzer/bin/geth-cov",
+  "run_stats": {
+    "iters": 846,
+    "admitted": 726,
+    "rejected": 120,
+    "elapsed_secs": 7206.3
+  },
+  "coverage": {
+    "total_lines": 133659,
+    "covered_lines": 18735,
+    "pct": 14.02,
+    "files": 719
+  },
+  "timestamp_utc": "2026-12-18T10:56:59Z"
+}

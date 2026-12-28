@@ -1,0 +1,72 @@
+28d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.345] >> ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.346] Invalid neighbor node received           ip=127.0.0.1    addr=127.0.0.1:15834          err="not contained in netrestrict list"
+TRACE[12-18|16:12:09.346] << NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.346] << ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+DEBUG[12-18|16:12:09.802] Failed to add random port mapping        protocol=UDP extport=13625 intport=15837 err="SOAP fault. Code: s:Client | Explanation: UPnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+DEBUG[12-18|16:12:09.802] Couldn't add port mapping                proto=UDP extport=0 intport=15837 interface="UPNP IGDv1-IP1" err="SOAP fault. Code: s:Client | Explanation: UPnPError | Detail: <UPnPError xmlns=\"urn:schemas-upnp-org:control-1-0\"><errorCode>501</errorCode><errorDescription>Port mapping table id full !</errorDescription></UPnPError>"
+TRACE[12-18|16:12:09.821] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.821] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.822] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.822] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.847] >> PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.847] >> PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.847] << PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:09.848] << PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err="unsolicited reply"
+DEBUG[12-18|16:12:09.848] Bad discv4 packet                        addr=[::ffff:127.0.0.1]:15834 err="unsolicited reply"
+TRACE[12-18|16:12:10.018] << PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.018] >> PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.019] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.019] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.322] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.322] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.322] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.322] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.348] >> ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.348] >> FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.349] << ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+TRACE[12-18|16:12:10.349] Invalid neighbor node received           ip=127.0.0.1    addr=127.0.0.1:15834          err="not contained in netrestrict list"
+TRACE[12-18|16:12:10.349] << NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834          err=<nil>
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+TRACE[12-18|16:12:02.808] << PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.808] >> PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.808] >> PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.809] << PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.815] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.816] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.818] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:02.818] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+DEBUG[12-18|16:12:02.819] Rejected inbound connection              addr=127.0.0.1:59972 err="not in netrestrict list"
+TRACE[12-18|16:12:03.309] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.310] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.335] >> FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.335] >> ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.336] Invalid neighbor node received           ip=127.0.0.1 addr=127.0.0.1:15834 err="not contained in netrestrict list"
+TRACE[12-18|16:12:03.336] << NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.336] << ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.336] Discarding dial candidate                id=ab2bfbaa1d028d06 ip=127.0.0.1 reason="not contained in netrestrict list"
+TRACE[12-18|16:12:03.811] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.811] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.814] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.814] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.814] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.814] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.836] >> FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.836] >> ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.837] Invalid neighbor node received           ip=127.0.0.1 addr=127.0.0.1:15834 err="not contained in netrestrict list"
+TRACE[12-18|16:12:03.837] << NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.837] << ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.837] Discarding dial candidate                id=ab2bfbaa1d028d06 ip=127.0.0.1 reason="not contained in netrestrict list"
+TRACE[12-18|16:12:03.895] << PING/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.895] >> PONG/v4                               id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.896] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:03.896] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.312] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.312] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.315] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.315] >> NEIGHBORS/v4                          id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.316] << ENRREQUEST/v4                         id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.316] >> ENRRESPONSE/v4                        id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>
+TRACE[12-18|16:12:04.814] << FINDNODE/v4                           id=ab2bfbaa1d028d06 addr=127.0.0.1:15834 err=<nil>

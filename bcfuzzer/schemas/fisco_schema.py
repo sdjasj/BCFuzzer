@@ -1,0 +1,457 @@
+"""Typed Config Schema & Interaction Corpus for FISCO BCOS v3.17.1."""
+
+from __future__ import annotations
+
+from typing import List
+
+from bcfuzzer.core.models import (
+    ConfigCarrier,
+    ConfigCategory,
+    ConfigItem,
+    InteractionKind,
+    InteractionSeed,
+    PlacementScope,
+    ValueKind,
+)
+
+FISCO_PROFILES = ["fisco_pbft_evm", "fisco_rpbft_evm", "fisco_pbft_wasm", "fisco_pbft_ext"]
+
+
+def build_fisco_schema() -> List[ConfigItem]:
+    """Return FISCO BCOS typed configuration items across config.ini and config.genesis."""
+    return [
+        # --- CONSENSUS (Node-local config.ini) ---
+        ConfigItem(
+            key="ini.experimental.single_point_consensus",
+            default_value=False,
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.BOOL,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_single_point_true",
+                    "value": True,
+                    "meta": {"tags": ["hot_reload_kill"], "preferred_seed": "fisco_advance_and_kill_mutant"},
+                },
+            ),
+            priority=95,
+            description="Single-point consensus toggle in [experimental]",
+        ),
+        # --- NETWORK (Node-local config.ini) ---
+        ConfigItem(
+            key="ini.p2p.uuid",
+            default_value="",
+            category=ConfigCategory.NETWORK,
+            value_kind=ValueKind.PEER_REF,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "net_uuid_clone_peer1",
+                    "value": "__PEER1_P2PID__",
+                    "meta": {"tags": ["peer_uuid_clone"], "preferred_seed": "fisco_hot_reload_txs"},
+                },
+                {
+                    "__op__": "net_uuid_oversized_24m_rotating",
+                    "value": {"mode": "rotating_large", "size_bytes": 24 * 1024 * 1024, "cycles": 20},
+                    "meta": {"tags": ["rotating_reconnect"], "preferred_seed": "fisco_rotating_reconnect_oom"},
+                },
+            ),
+            priority=95,
+            description="P2P gateway UUID (peer-identity clone & oversized rotating string)",
+        ),
+        ConfigItem(
+            key="ini.p2p.enable_ssl_verify",
+            default_value=True,
+            category=ConfigCategory.NETWORK,
+            value_kind=ValueKind.BOOL,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_ext",),
+            candidate_values=(
+                {
+                    "__op__": "net_disable_ssl_verify",
+                    "value": False,
+                    "meta": {"tags": ["external_rogue"], "preferred_seed": "fisco_external_selfsigned_join"},
+                },
+            ),
+            priority=95,
+            description="Disable P2P mTLS certificate verification on one consortium node",
+        ),
+        # --- TRANSACTION (Node-local config.ini) ---
+        ConfigItem(
+            key="ini.txpool.check_block_limit",
+            default_value=True,
+            category=ConfigCategory.TRANSACTION,
+            value_kind=ValueKind.BOOL,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "tx_disable_block_limit_check",
+                    "value": False,
+                    "meta": {
+                        "genesis_override": {"chain.block_limit": 5},
+                        "tags": ["expired_replay"],
+                        "preferred_seed": "fisco_expired_tx_replay",
+                    },
+                },
+            ),
+            priority=95,
+            description="Disable txpool block_limit freshness check on one validator",
+        ),
+        ConfigItem(
+            key="ini.experimental.check_transaction_signature",
+            default_value=True,
+            category=ConfigCategory.TRANSACTION,
+            value_kind=ValueKind.BOOL,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "tx_disable_sig_check",
+                    "value": False,
+                    "meta": {"tags": ["invalid_sig"], "preferred_seed": "fisco_invalid_sig_rotation"},
+                },
+            ),
+            priority=90,
+            description="Disable tx signature verification on one validator",
+        ),
+        # --- OTHER / EXECUTOR (Node-local config.ini) ---
+        ConfigItem(
+            key="ini.executor.vm_cache_size",
+            default_value=1024,
+            category=ConfigCategory.OTHER,
+            value_kind=ValueKind.UINT32,
+            carrier=ConfigCarrier.NODE_CONFIG,
+            allowed_scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "other_vm_cache_zero",
+                    "value": 0,
+                    "meta": {
+                        "genesis_override": {"executor.version": 0},
+                        "tags": ["startup_only"],
+                        "preferred_seed": "fisco_startup_audit",
+                    },
+                },
+            ),
+            priority=92,
+            description="EVM LRU cache capacity boundary (0 causes eviction on empty cache)",
+        ),
+        # --- CONSENSUS (Shared Genesis config.genesis) ---
+        ConfigItem(
+            key="genesis.chain.block_limit",
+            default_value=1000,
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.INT,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_rpbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_rpbft_block_limit_10",
+                    "value": 10,
+                    "meta": {"tags": ["epoch_boundary"], "preferred_seed": "fisco_epoch_advance"},
+                },
+            ),
+            priority=92,
+            description="RPBFT chain.block_limit < hardcoded 600 rotation offset",
+        ),
+        ConfigItem(
+            key="genesis.consensus.epoch_block_num",
+            default_value=10,
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.UINT32,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_rpbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_rpbft_epoch_block_num_zero",
+                    "value": 0,
+                    "meta": {"tags": ["single_tx"], "preferred_seed": "fisco_single_tx"},
+                },
+            ),
+            priority=95,
+            description="RPBFT epoch_block_num=0 modulo divide-by-zero boundary",
+        ),
+        ConfigItem(
+            key="genesis.consensus.vote_weights",
+            default_value="equal_1",
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.WEIGHT_VECTOR,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_weight_u64_wrap_to_1",
+                    "value": [9223372036854775807, 9223372036854775802, 1, 1, 1, 1, 1, 1, 1, 1],
+                    "meta": {"tags": ["quorum_isolation"], "preferred_seed": "fisco_quorum_loss_isolation"},
+                },
+            ),
+            priority=95,
+            description="PBFT validator voteWeight vector summing to 2^64 + 1 (uint64 wrap)",
+        ),
+        ConfigItem(
+            key="genesis.consensus.coupled_block_tx_count_and_period",
+            default_value={},
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.COUPLED,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_evm",),
+            coupled_keys=("consensus.block_tx_count_limit", "consensus.leader_period"),
+            candidate_values=(
+                {
+                    "__op__": "cons_block_tx_limit_pow2_62_period_4",
+                    "value": {
+                        "consensus.block_tx_count_limit": 4611686018427387904,
+                        "consensus.leader_period": 4,
+                    },
+                    "meta": {"tags": ["sysconfig_period"], "preferred_seed": "fisco_sysconfig_period_advance"},
+                },
+            ),
+            priority=92,
+            description="Coupled block_tx_count_limit=2^62 + runtime leader_period=4 size_t window overflow",
+        ),
+        ConfigItem(
+            key="genesis.consensus.duplicate_node_ids",
+            default_value=0,
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.NODE_LIST,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_dup_4_validator_slots",
+                    "value": {"duplicate_count": 4},
+                    "meta": {"tags": ["single_tx"], "preferred_seed": "fisco_single_tx"},
+                },
+            ),
+            priority=90,
+            description="Duplicate nodeID entries in genesis validator list lowering unique voters below quorum",
+        ),
+        ConfigItem(
+            key="genesis.consensus.leader_period",
+            default_value=1,
+            category=ConfigCategory.CONSENSUS,
+            value_kind=ValueKind.INT,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_evm",),
+            candidate_values=(
+                {
+                    "__op__": "cons_leader_period_4_audit",
+                    "value": 4,
+                    "meta": {"tags": ["startup_audit"], "preferred_seed": "fisco_startup_audit"},
+                },
+            ),
+            priority=88,
+            description="Genesis leader_period>1 silent drop & GroupInfo metadata mismatch",
+        ),
+        # --- TRANSACTION / OTHER (Coupled Shared Genesis) ---
+        ConfigItem(
+            key="genesis.coupled.balance_policy1_serial",
+            default_value={},
+            category=ConfigCategory.TRANSACTION,
+            value_kind=ValueKind.COUPLED,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_evm",),
+            coupled_keys=(
+                "executor.is_serial_execute",
+                "features.feature_balance",
+                "features.feature_balance_precompiled",
+                "features.feature_balance_policy1",
+            ),
+            candidate_values=(
+                {
+                    "__op__": "tx_balance_policy1_zero_gas",
+                    "value": {
+                        "executor.version": 0,
+                        "executor.is_serial_execute": "true",
+                        "features.feature_balance": 1,
+                        "features.feature_balance_precompiled": 1,
+                        "features.feature_balance_policy1": 1,
+                    },
+                    "meta": {"tags": ["fresh_eoa_sdk"], "preferred_seed": "fisco_fresh_eoa_zero_gas"},
+                },
+            ),
+            priority=92,
+            description="Coupled serial execution + feature_balance_policy1=1 on gas_price=0 chain",
+        ),
+        ConfigItem(
+            key="genesis.coupled.wasm_executor_v0_auth",
+            default_value={},
+            category=ConfigCategory.OTHER,
+            value_kind=ValueKind.COUPLED,
+            carrier=ConfigCarrier.CHAIN_GENESIS,
+            allowed_scopes=(PlacementScope.SHARED_GENESIS,),
+            profiles=("fisco_pbft_wasm",),
+            coupled_keys=("executor.is_wasm", "executor.version", "executor.is_serial_execute", "executor.auth_admin_account"),
+            candidate_values=(
+                {
+                    "__op__": "other_wasm_v0_auth_init",
+                    "value": {
+                        "executor.is_wasm": "true",
+                        "executor.version": 0,
+                        "executor.is_serial_execute": "true",
+                        "executor.is_auth_check": "false",
+                        "executor.auth_admin_account": "0x5389decc6b6f9d0a99207262b5b9b067e171b337",
+                    },
+                    "meta": {"tags": ["syscontract_probe"], "preferred_seed": "fisco_syscontract_probe"},
+                },
+            ),
+            priority=92,
+            description="WASM chain with default executor.version=0 & auth_admin_account",
+        ),
+    ]
+
+
+def build_fisco_interactions() -> List[InteractionSeed]:
+    """Return FISCO BCOS distributed interaction corpus D = T U M U L."""
+    return [
+        InteractionSeed(
+            seed_id="fisco_startup_audit",
+            kind=InteractionKind.MESSAGE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.OTHER, ConfigCategory.CONSENSUS),
+            profiles=("fisco_pbft_evm", "fisco_rpbft_evm", "fisco_pbft_wasm"),
+            estimated_secs=10,
+            description="Start cluster, verify process health, and audit configured vs runtime genesis/PBFT params",
+        ),
+        InteractionSeed(
+            seed_id="fisco_single_tx",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.CONSENSUS, ConfigCategory.TRANSACTION),
+            profiles=("fisco_pbft_evm", "fisco_rpbft_evm"),
+            estimated_secs=15,
+            description="Submit normal Web3 transaction and verify Block 1 commit across all nodes",
+        ),
+        InteractionSeed(
+            seed_id="fisco_epoch_advance",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.CONSENSUS,),
+            profiles=("fisco_rpbft_evm",),
+            estimated_secs=25,
+            description="Advance RPBFT chain across epoch_block_num=10 boundary with normal transactions",
+        ),
+        InteractionSeed(
+            seed_id="fisco_hot_reload_txs",
+            kind=InteractionKind.LIFECYCLE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.NETWORK, ConfigCategory.CONSENSUS),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            estimated_secs=25,
+            description="Start default cluster, hot-reload mutated node0, submit normal txs, check view changes & heights",
+        ),
+        InteractionSeed(
+            seed_id="fisco_advance_and_kill_mutant",
+            kind=InteractionKind.LIFECYCLE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.CONSENSUS,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            required_tags=("hot_reload_kill",),
+            estimated_secs=45,
+            description="Hot-reload node0, advance node0 past pipeline watermark, stop node0, test honest liveness",
+        ),
+        InteractionSeed(
+            seed_id="fisco_rotating_reconnect_oom",
+            kind=InteractionKind.LIFECYCLE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.NETWORK,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            required_tags=("rotating_reconnect",),
+            estimated_secs=65,
+            description="Rotate oversized p2p.uuid on node0 across reconnect cycles while monitoring honest peer RSS/OOM",
+        ),
+        InteractionSeed(
+            seed_id="fisco_external_selfsigned_join",
+            kind=InteractionKind.LIFECYCLE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.NETWORK,),
+            profiles=("fisco_pbft_ext",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            estimated_secs=15,
+            description="Connect external self-signed peer to node0 and inspect honest mTLS peers' RIP routing tables",
+        ),
+        InteractionSeed(
+            seed_id="fisco_expired_tx_replay",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.TRANSACTION,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            required_tags=("expired_replay",),
+            estimated_secs=35,
+            description="Deploy counter, commit tight-blockLimit native tx, advance past window, replay via node0",
+        ),
+        InteractionSeed(
+            seed_id="fisco_invalid_sig_rotation",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.TRANSACTION,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SINGLE_VALIDATOR,),
+            required_tags=("invalid_sig",),
+            estimated_secs=25,
+            description="Submit invalid-signature tx + 15 valid txs across leader rotation and inspect peer rejections/view changes",
+        ),
+        InteractionSeed(
+            seed_id="fisco_quorum_loss_isolation",
+            kind=InteractionKind.LIFECYCLE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.CONSENSUS,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SHARED_GENESIS,),
+            required_tags=("quorum_isolation",),
+            estimated_secs=20,
+            description="Commit Block 1, stop 9/10 nodes leaving solo node0, submit tx to test BFT quorum safety",
+        ),
+        InteractionSeed(
+            seed_id="fisco_sysconfig_period_advance",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.CONSENSUS,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SHARED_GENESIS,),
+            required_tags=("sysconfig_period",),
+            estimated_secs=25,
+            description="Set runtime consensus_leader_period=4 via SystemConfig and advance past block 8 sealing window",
+        ),
+        InteractionSeed(
+            seed_id="fisco_fresh_eoa_zero_gas",
+            kind=InteractionKind.TRANSACTION,
+            platform="fisco",
+            category_affinities=(ConfigCategory.TRANSACTION,),
+            profiles=("fisco_pbft_evm",),
+            scopes=(PlacementScope.SHARED_GENESIS,),
+            required_tags=("fresh_eoa_sdk",),
+            estimated_secs=15,
+            description="Submit fresh-EOA zero-gas native tx via SDK and inspect NotEnoughCash revert",
+        ),
+        InteractionSeed(
+            seed_id="fisco_syscontract_probe",
+            kind=InteractionKind.MESSAGE,
+            platform="fisco",
+            category_affinities=(ConfigCategory.OTHER,),
+            profiles=("fisco_pbft_wasm",),
+            scopes=(PlacementScope.SHARED_GENESIS,),
+            estimated_secs=12,
+            description="Start WASM chain and probe genesis AUTH_COMMITTEE (0x...10001) code & _committee() call",
+        ),
+    ]

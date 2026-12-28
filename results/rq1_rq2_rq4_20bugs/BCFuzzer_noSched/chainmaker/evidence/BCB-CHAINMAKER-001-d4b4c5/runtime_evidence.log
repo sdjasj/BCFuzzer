@@ -1,0 +1,721 @@
+=== BCFuzzer Runtime Evidence: BCB-CHAINMAKER-001-d4b4c5 ===
+Timestamp:      2026-12-18T08:21:57.883559+00:00
+Platform:       chainmaker (profile=cm_tbft, scope=single_non_validator)
+Detector:       D1 (PeerFailure, severity=critical)
+Title:          Uncaught node crash/panic (go_panic: panic: proto: wrong wireType = 0 for field Msg)
+Summary:        10 node(s) crashed/panicked: node1(honest,rc=2): go_panic: panic: proto: wrong wireType = 0 for field Msg; node2(honest,rc=2): go_panic: panic: proto: wrong wireType = 0 for field Msg; node3(honest,rc=2): go_panic: panic: proto: wrong wireType = 0 for field Msg; node4(honest,rc=2): go_panic: panic: proto: wrong wireType = 0 for field Msg
+Interaction:    cm_nonval_idle_observe
+Admission:      admitted ()
+Duration:       20.39s
+Mutations:      [{"op": "cons_switch_raft_on_tbft", "key": "bc1.consensus.cross_protocol_switch", "category": "consensus", "carrier": "chain_genesis", "value": {"consensus_type": 4, "append_self_node": true}, "scope": "single_non_validator", "profile": "cm_tbft", "meta": {"observe_secs": 20, "tags": ["nonval_crash"], "preferred_seed": "cm_nonval_idle_observe"}}]
+
+--- Structured Runtime Metrics ---
+consensus_metrics: {}
+network_metrics:   {}
+tx_results:        {}
+config_audit:      {}
+
+--- Live Node Status Summary ---
+  node=node1          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=212351 extra={}
+  node=node2          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=205361 extra={}
+  node=node3          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=206083 extra={}
+  node=node4          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=208727 extra={}
+  node=node5          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=210440 extra={}
+  node=node6          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=212360 extra={}
+  node=node7          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=212730 extra={}
+  node=node8          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=201627 extra={}
+  node=node9          role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=205303 extra={}
+  node=node10         role=honest     alive=False exit=2     height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=211405 extra={}
+  node=rogue_nv       role=controlled alive=True  exit=None  height=-1     rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=275728 extra={}
+
+--- Key Raw Node Log Excerpts ---
+
+>>> [node1] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.862155 I | Allocated new queue in 21.361µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1724 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc020d95400, {0xc02b6864e0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc020d95400, 0xc02b4dbb90)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1723
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node1] RUNTIME LOG (excerpt) <<<
+] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:51.785	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:51.785	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:52.933	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.934	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+
+2026-12-18 16:21:37.862155 I | Allocated new queue in 21.361µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1724 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc020d95400, {0xc02b6864e0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc020d95400, 0xc02b4dbb90)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1723
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node2] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.689166 I | Allocated new queue in 30.831µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1697 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc029409600, {0xc02b438480, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc029409600, 0xc02b420cc0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1696
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node2] RUNTIME LOG (excerpt) <<<
+] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:51.799	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:51.799	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:52.764	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.765	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.766	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:56.795	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.795	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.795	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.796	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+
+2026-12-18 16:21:37.689166 I | Allocated new queue in 30.831µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1697 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc029409600, {0xc02b438480, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc029409600, 0xc02b420cc0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1696
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node3] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.698754 I | Allocated new queue in 4.02µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1808 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02928d200, {0xc02b4a4510, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02928d200, 0xc02b48cc48)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1807
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node3] RUNTIME LOG (excerpt) <<<
+us] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.778	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.779	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.779	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.779	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.779	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.779	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+
+2026-12-18 16:21:37.698754 I | Allocated new queue in 4.02µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1808 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02928d200, {0xc02b4a4510, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02928d200, 0xc02b48cc48)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1807
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node4] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.871717 I | Allocated new queue in 20.141µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1780 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc000547c00, {0xc02b469cb0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc000547c00, 0xc02b45ea50)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1779
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node4] RUNTIME LOG (excerpt) <<<
+] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.953	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+
+2026-12-18 16:21:37.871717 I | Allocated new queue in 20.141µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1780 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc000547c00, {0xc02b469cb0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc000547c00, 0xc02b45ea50)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1779
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node5] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.852550 I | Allocated new queue in 19.91µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1717 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc0294ace00, {0xc02b589560, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc0294ace00, 0xc02b3f6c48)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1716
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node5] RUNTIME LOG (excerpt) <<<
+s] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:52.928	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.929	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+
+2026-12-18 16:21:37.852550 I | Allocated new queue in 19.91µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1717 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc0294ace00, {0xc02b589560, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc0294ace00, 0xc02b3f6c48)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1716
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node6] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.869707 I | Allocated new queue in 6.751µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1727 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a558800, {0xc02b692fc0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a558800, 0xc02b45b8c0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1726
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node6] RUNTIME LOG (excerpt) <<<
+s] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.938	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.939	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.939	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.939	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.939	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+
+2026-12-18 16:21:37.869707 I | Allocated new queue in 6.751µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1727 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a558800, {0xc02b692fc0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a558800, 0xc02b45b8c0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1726
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node7] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.872803 I | Allocated new queue in 26.83µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1783 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a5d4000, {0xc02b5b65a0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a5d4000, 0xc02b5c00a8)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1782
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node7] RUNTIME LOG (excerpt) <<<
+s] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:51.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:52.941	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.942	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.943	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.943	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+
+2026-12-18 16:21:37.872803 I | Allocated new queue in 26.83µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1783 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a5d4000, {0xc02b5b65a0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a5d4000, 0xc02b5c00a8)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1782
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node8] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.897661 I | Allocated new queue in 20µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1734 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02940b600, {0xc02b3f3770, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02940b600, 0xc02b3f0768)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1733
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node8] RUNTIME LOG (excerpt) <<<
+nsus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:51.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:51.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.990	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+
+2026-12-18 16:21:37.897661 I | Allocated new queue in 20µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1734 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02940b600, {0xc02b3f3770, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02940b600, 0xc02b3f0768)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1733
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node9] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.722654 I | Allocated new queue in 23.922µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1692 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc020e47c00, {0xc02b3e01e0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc020e47c00, 0xc02b3a79f8)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1691
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node9] RUNTIME LOG (excerpt) <<<
+] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:51.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:52.796	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.797	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.797	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.797	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.797	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.797	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:56.781	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.782	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+
+2026-12-18 16:21:37.722654 I | Allocated new queue in 23.922µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1692 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc020e47c00, {0xc02b3e01e0, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc020e47c00, 0xc02b3a79f8)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1691
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node10] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:37.882962 I | Allocated new queue in 5.75µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1760 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a6cc000, {0xc02b607740, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a6cc000, 0xc02b47a8a0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1759
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [node10] RUNTIME LOG (excerpt) <<<
+us] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:51.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:51.784	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmeEvbLkCjGC4GWJETHFc9Wj7xPrEDRoWfJUFEC4iPUuiS, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg, chain id: chain1)
+2026-12-18 16:21:52.946	[INFO]	[Net]	libp2pnet/libp2p_net.go:948	[Net] add peer to chain pub-sub white list, (pid: QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt, chain id: chain1)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj](1/0/PROPOSE)
+2026-12-18 16:21:56.783	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.10/tbft_status_broadcaster.go:204	[QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc](1/0/PROPOSE) send state to [QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt](1/0/PROPOSE)
+
+2026-12-18 16:21:37.882962 I | Allocated new queue in 5.75µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1760 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).createConsensusMsgFromTBFTMsgBz(0xc02a6cc000, {0xc02b607740, 0x2e, 0x2e})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2657 +0x7a5
+chainmaker.org/chainmaker/consensus-tbft/v2.(*ConsensusTBFTImpl).OnMessage(0xc02a6cc000, 0xc02b47a8a0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:530 +0x75f
+created by chainmaker.org/chainmaker/common/v2/msgbus.(*messageBusImpl).notify in goroutine 1759
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/common/v2@v2.3.12/msgbus/message_bus.go:286 +0x257
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
+
+>>> [rogue_nv] STDERR/STDOUT (tail) <<<
+2026-12-18 16:21:45.818885 I | Allocated new queue in 95.053µs; Capacity: 32314 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [rogue_nv] RUNTIME LOG (excerpt) <<<
+eer from peer tls cert map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT] send msg handler close. 
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT]
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:169	[Host] disconnecting ...
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:188	[Host] connection disconnected, remove peer from host(remote peer-id:[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN], remote multi-addr:[/ip4/127.0.0.1/tcp/16135]).
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:192	[Host] remove connection done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:194	[Host] remove peer from peer chain id map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:196	[Host] remove peer from local chain id map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:198	[Host] remove peer from peer tls cert map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN] send msg handler close. 
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN]
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:169	[Host] disconnecting ...
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:188	[Host] connection disconnected, remove peer from host(remote peer-id:[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg], remote multi-addr:[/ip4/127.0.0.1/tcp/16130]).
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:192	[Host] remove connection done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:194	[Host] remove peer from peer chain id map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:196	[Host] remove peer from local chain id map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:198	[Host] remove peer from peer tls cert map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg] send msg handler close. 
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg]
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg
+
+2026-12-18 16:21:45.818885 I | Allocated new queue in 95.053µs; Capacity: 32314 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	4334695055756953 became follower at term 0
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	4334695055756953 became follower at term 1
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	4334695055756953 became follower at term 0
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	4334695055756953 became follower at term 1

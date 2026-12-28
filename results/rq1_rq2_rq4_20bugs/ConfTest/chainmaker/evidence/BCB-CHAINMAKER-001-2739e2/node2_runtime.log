@@ -1,0 +1,55 @@
+:160	[Host] new connection connected(remote peer-id:QmV4qqdjqf43ZWN9obqkVXZ1yLcojNK8qFEZbCUrjFztSW, remote multi-addr:/ip4/127.0.0.1/tcp/16856)
+2026-12-18 16:25:17.286	[INFO]	[Net]	libp2pnet/libp2p_net.go:1058	[Net] add to pubsub white list(peer-id:QmTqj47NaAq9u3QT8JBpMVaui3csgMomBw6aePh6ufa2cU, chain-id:chain3)
+2026-12-18 16:25:17.286	[INFO]	[Net]	libp2pnet/libp2p_net.go:1058	[Net] add to pubsub white list(peer-id:QmV4qqdjqf43ZWN9obqkVXZ1yLcojNK8qFEZbCUrjFztSW, chain-id:chain3)
+2026-12-18 16:25:17.286	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:578	find a new peer: [QmTqj47NaAq9u3QT8JBpMVaui3csgMomBw6aePh6ufa2cU]
+2026-12-18 16:25:17.286	[INFO]	[Net]	cmtls/handeshake.go:116	serverHandshake ok:127.0.0.1:16859
+2026-12-18 16:25:17.290	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:578	find a new peer: [QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP]
+2026-12-18 16:25:17.290	[WARN]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:594	ignoring connection from not whitelisted peer: QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP
+2026-12-18 16:25:17.290	[INFO]	[Net]	libp2pnet/libp2p_host.go:150	[Host] connecting ...
+2026-12-18 16:25:17.291	[INFO]	[Net]	libp2pnet/libp2p_host.go:160	[Host] new connection connected(remote peer-id:QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP, remote multi-addr:/ip4/127.0.0.1/tcp/16859)
+2026-12-18 16:25:17.292	[INFO]	[Net]	libp2pnet/libp2p_net.go:1058	[Net] add to pubsub white list(peer-id:QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP, chain-id:chain3)
+2026-12-18 16:25:17.292	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:578	find a new peer: [QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP]
+2026-12-18 16:25:21.049	[INFO]	[Sync] [35;1m@chain3[0m	sync/scheduler.go:204	has receive majorityBlocks, local node block: 0, max height with peers: 0
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:437	start ConsensusTBFTImpl[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2]
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:193	RegisterStatusInterceptor, size before:0
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:173	RegisterStatusCoder:26
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:132	AddRemoter:QmQQ6ASwvNjHuARJX828GfMDptU127fpoPGxNeYTcdHijP
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:132	AddRemoter:QmTqj47NaAq9u3QT8JBpMVaui3csgMomBw6aePh6ufa2cU
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:132	AddRemoter:QmV4qqdjqf43ZWN9obqkVXZ1yLcojNK8qFEZbCUrjFztSW
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:68	AddBroadcaster(TBFT) succeed
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:2528	[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2] replayWal chainHeight: 0 and walHeight: 0
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:1702	[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2]attempt enter new height to (1)
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:684	[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2](0/0/NEW_HEIGHT) update chain config, TimeoutPropose: 0s, TimeoutProposeDelta: 0s, parse TimeoutPropose error: time: invalid duration "not-a-duration"
+2026-12-18 16:25:21.050	[ERROR]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:1710	[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2](0/0/NEW_HEIGHT) update chain config failed: time: invalid duration "not-a-duration"
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:313	StatusConsistentEngine Start
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	consistent_service/consistent_service.go:317	broadcasters[TBFT] Start
+2026-12-18 16:25:21.050	[INFO]	[Consensus] [35;1m@chain3[0m	v2@v2.3.10/consensus_tbft_impl.go:754	[Qmd8F9493jvRwMRfKCkjbAGuWnGEPNWG5fMcyav5rP2eu2] handle start
+2026-12-18 16:25:22.270	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:117	[ConnSupervisor] all necessary peers connected.
+
+badger 2026/12/18 16:25:17 INFO: All 0 tables opened in 0s
+badger 2026/12/18 16:25:17 INFO: Discard stats nextEmptySlot: 0
+badger 2026/12/18 16:25:17 INFO: Set nextTxnTs to 0
+badger 2026/12/18 16:25:17 INFO: All 0 tables opened in 0s
+badger 2026/12/18 16:25:17 INFO: Discard stats nextEmptySlot: 0
+badger 2026/12/18 16:25:17 INFO: Set nextTxnTs to 0
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x226c6bb]
+
+goroutine 1025 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.(*heightRoundVoteSet).getRoundVoteSet(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/vote.go:520
+chainmaker.org/chainmaker/consensus-tbft/v2.sendState(0xc017d22000, {0x4c19508, 0xc019859020}, 0xc00003be60, 0xc019887cc0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/tbft_status_broadcaster.go:188 +0x21b
+chainmaker.org/chainmaker/consensus-tbft/v2.(*StatusBroadcaster).PreBroadcaster.func1({0x4c19508, 0xc019858ed0}, {0x4c19508, 0xc019859020})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/tbft_status_broadcaster.go:98 +0x305
+chainmaker.org/chainmaker/consensus-utils/v2/consistent_service.(*StatusConsistentEngine).tickerHandle(0xc01987abd0, {0x4c31658, 0xc019859110}, {0x4302000?, 0xc019831498?})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-utils/v2@v2.3.9/consistent_service/consistent_service.go:294 +0x362
+created by chainmaker.org/chainmaker/consensus-utils/v2/consistent_service.(*StatusConsistentEngine).handle in goroutine 885
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-utils/v2@v2.3.9/consistent_service/consistent_service.go:324 +0x217
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x226c6bb]

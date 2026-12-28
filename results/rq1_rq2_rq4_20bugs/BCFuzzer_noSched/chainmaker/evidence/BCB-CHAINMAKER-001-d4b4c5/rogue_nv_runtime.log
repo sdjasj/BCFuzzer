@@ -1,0 +1,46 @@
+eer-id:[QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT], remote multi-addr:[/ip4/127.0.0.1/tcp/16134]).
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:192	[Host] remove connection done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:194	[Host] remove peer from peer chain id map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:196	[Host] remove peer from local chain id map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:198	[Host] remove peer from peer tls cert map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT] send msg handler close. 
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT]
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:169	[Host] disconnecting ...
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:188	[Host] connection disconnected, remove peer from host(remote peer-id:[QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN], remote multi-addr:[/ip4/127.0.0.1/tcp/16135]).
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:192	[Host] remove connection done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:194	[Host] remove peer from peer chain id map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:196	[Host] remove peer from local chain id map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.989	[INFO]	[Net]	libp2pnet/libp2p_host.go:198	[Host] remove peer from peer tls cert map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN] send msg handler close. 
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN]
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:169	[Host] disconnecting ...
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:188	[Host] connection disconnected, remove peer from host(remote peer-id:[QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg], remote multi-addr:[/ip4/127.0.0.1/tcp/16130]).
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:192	[Host] remove connection done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:194	[Host] remove peer from peer chain id map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:196	[Host] remove peer from local chain id map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:198	[Host] remove peer from peer tls cert map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:200	[Host] remove peer from peer pubkey map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:206	[Host] the identity of the peer is not removed, no need to remove the cert id map.(remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_peer_sendmsg_handler.go:84	[PeerSendMsgHandler] the peer [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg] send msg handler close. 
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:324	[Host] close the peer send msg handler, peer: [QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg]
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2pnet/libp2p_host.go:211	[Host] remove peer from peer stream manager map done (remote peer-id:QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg)
+2026-12-18 16:21:56.990	[INFO]	[Net]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg
+
+2026-12-18 16:21:45.818885 I | Allocated new queue in 95.053µs; Capacity: 32314 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	4334695055756953 became follower at term 0
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	4334695055756953 became follower at term 1
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	4334695055756953 became follower at term 0
+2026-12-18 16:21:45.865	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	4334695055756953 became follower at term 1

@@ -1,0 +1,53 @@
+{
+  "report_id": "BCB-GETH-001-3b426a",
+  "timestamp": "2026-12-18T08:12:00.929791+00:00",
+  "platform": "geth",
+  "profile": "geth_discv5",
+  "scope": "external_peer",
+  "placement_hash": "88155467a95abaae8c62",
+  "seed_id": "geth_discv_peering",
+  "bug_type": "PeerFailure",
+  "detector_id": "D3",
+  "title": "Unverified outbound network dial/probe to advertised IP",
+  "severity": "critical",
+  "summary": "Honest node1 (discv5) sent outbound probes to advertised special4 IP 203.0.113.1: tcp_dials=0, udp_findnode=2, udp_ping=1",
+  "mutations": [
+    {
+      "op": "net_nat_special4",
+      "key": "cli.nat",
+      "category": "network",
+      "carrier": "cli_flag",
+      "value": "extip:203.0.113.1",
+      "scope": "external_peer",
+      "profile": "geth_discv5",
+      "meta": {
+        "target_ip": "203.0.113.1",
+        "ip_class": "special4",
+        "honest_netrestrict": "127.0.0.0/8",
+        "tags": [
+          "discv_probe"
+        ]
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1"
+  ],
+  "evidence": {
+    "target_ip": "203.0.113.1",
+    "ip_class": "special4",
+    "protocol": "discv5",
+    "tcp_dials": 0,
+    "udp_findnode": 2,
+    "udp_ping": 1,
+    "unverified_outbound_dials": 3,
+    "bypassed_netrestrict": true,
+    "special4_dialed": true,
+    "affected_nodes": [
+      "node1"
+    ],
+    "outbound_dial_summary": "Honest node1 (discv5) sent outbound probes to advertised special4 IP 203.0.113.1: tcp_dials=0, udp_findnode=2, udp_ping=1"
+  },
+  "duration_secs": 11.66,
+  "matched_known_id": null
+}

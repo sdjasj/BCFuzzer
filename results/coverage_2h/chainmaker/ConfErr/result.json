@@ -1,0 +1,19 @@
+{
+  "platform": "chainmaker",
+  "tool": "ConfErr",
+  "budget_secs": 7200,
+  "binary": "/workspace/BCFuzzer/bin/chainmaker-cov",
+  "run_stats": {
+    "iters": 4328,
+    "admitted": 845,
+    "rejected": 3483,
+    "elapsed_secs": 7200.6
+  },
+  "coverage": {
+    "total_lines": 254558,
+    "covered_lines": 18633,
+    "pct": 7.32,
+    "files": 1001
+  },
+  "timestamp_utc": "2026-12-18T10:56:54Z"
+}

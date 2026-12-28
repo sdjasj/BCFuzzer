@@ -1,0 +1,158 @@
+{
+  "tool": "BCFuzzer_singleScope",
+  "duration_secs": 266.9,
+  "executed_tests": 8,
+  "matched_catalog_ids": [
+    "AP-HA-05",
+    "CM-02",
+    "FB-01",
+    "FB-03",
+    "FB-05",
+    "FB-RC-07",
+    "GE-HA-04",
+    "GE-HA-06"
+  ],
+  "matched_paper_ids": [
+    3,
+    7,
+    8,
+    9,
+    10,
+    15,
+    16,
+    20
+  ],
+  "top20_count": 8,
+  "exec_log": [
+    {
+      "platform": "chainmaker",
+      "profile": "cm_raft",
+      "scope": "single_validator",
+      "key": "multichain.auxiliary_chain_tx_param_size",
+      "op": "tx_multichain_bc2_param_1mb",
+      "seed": "cm_multichain_large_tx",
+      "admission": "admitted",
+      "duration_secs": 45.93,
+      "findings": [
+        "D4:ProgressFailure"
+      ],
+      "report_ids": [
+        "BCB-CHAINMAKER-001-535b41"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.p2p.uuid",
+      "op": "net_uuid_oversized_24m_rotating",
+      "seed": "fisco_rotating_reconnect_oom",
+      "admission": "admitted",
+      "duration_secs": 64.87,
+      "findings": [
+        "D2:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-001-cc728a"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.txpool.check_block_limit",
+      "op": "tx_disable_block_limit_check",
+      "seed": "fisco_expired_tx_replay",
+      "admission": "admitted",
+      "duration_secs": 29.19,
+      "findings": [
+        "D7:TransactionFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-002-62fda2"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_ext",
+      "scope": "single_validator",
+      "key": "ini.p2p.enable_ssl_verify",
+      "op": "net_disable_ssl_verify",
+      "seed": "fisco_external_selfsigned_join",
+      "admission": "admitted",
+      "duration_secs": 8.98,
+      "findings": [
+        "D3:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-003-cd046c"
+      ]
+    },
+    {
+      "platform": "fisco",
+      "profile": "fisco_pbft_evm",
+      "scope": "single_validator",
+      "key": "ini.experimental.single_point_consensus",
+      "op": "cons_single_point_true",
+      "seed": "fisco_advance_and_kill_mutant",
+      "admission": "admitted",
+      "duration_secs": 57.66,
+      "findings": [
+        "D4:ProgressFailure"
+      ],
+      "report_ids": [
+        "BCB-FISCO-004-2a2a90"
+      ]
+    },
+    {
+      "platform": "geth",
+      "profile": "geth_pos_engine",
+      "scope": "single_validator",
+      "key": "cli.coupled.nat_quic_port",
+      "op": "net_nat_pmp_with_quic_port",
+      "seed": "geth_nat_quic_enr",
+      "admission": "admitted",
+      "duration_secs": 4.43,
+      "findings": [
+        "D3:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-GETH-001-a1d739"
+      ]
+    },
+    {
+      "platform": "geth",
+      "profile": "geth_pos_engine",
+      "scope": "single_validator",
+      "key": "cli.blobpool.fetchprobability",
+      "op": "tx_blobpool_fetchprob_100",
+      "seed": "geth_eth72_blob_partial_delivery",
+      "admission": "admitted",
+      "duration_secs": 5.53,
+      "findings": [
+        "D2:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-GETH-002-45e736"
+      ]
+    },
+    {
+      "platform": "aptos",
+      "profile": "aptos_validators",
+      "scope": "single_validator",
+      "key": "yaml.consensus.quorum_store.coupled_batch_request_amp",
+      "op": "cons_qs_batch_request_num_peers_100k",
+      "seed": "aptos_qs_batch_request_load",
+      "admission": "admitted",
+      "duration_secs": 44.15,
+      "findings": [
+        "D1:PeerFailure",
+        "D6:ProgressFailure"
+      ],
+      "report_ids": [
+        "BCB-APTOS-001-a6940b",
+        "BCB-APTOS-002-47bad6"
+      ]
+    }
+  ]
+}

@@ -1,172 +1,93 @@
 # BCFuzzer
 
-BCFuzzer is a framework for detecting **Blockchain Configuration Bugs
-(BCBs)** — inter-node or network-wide failures caused by node-local
-configuration interactions with transactions or inter-node protocol
-messages. It combines a mutation-rule model for divergent configuration
-items, a two-level multi-node configuration scheduler, transaction and
-inter-node-message interaction corpora, and two runtime oracles that
-capture security and availability issues. BCFuzzer discovered **12
-previously unknown BCBs** across four widely-used blockchain platforms:
-Go-Ethereum, FISCO BCOS, ChainMaker, and Aptos.
+**BCFuzzer** is a general framework for detecting cross-node **Blockchain Configuration Bugs (BCBs)** through multi-scope configuration and workload interaction fuzzing.
 
-## Repository structure
+BCFuzzer integrates three core components:
+1. **Mutable Items Model (MIM) and Two-Stage Mutation Eligibility Identifier (MEI)** (`bcfuzzer/core/models.py`, `bcfuzzer/core/mutator.py`, `bcfuzzer/core/mei.py`): models typed configuration items and coupled option pairs across six deployment scopes, separating consistent from inconsistent options while routing post-parse startup crashes and CPU hangs directly to the Oracle.
+2. **Two-Level Type-Aware Configuration Scheduler** (`bcfuzzer/core/scheduler.py`, `bcfuzzer/core/engine.py`): coordinates exploration and fuzzing workers over admitted placements and pairs each placement with category-matched least-tested workloads from $\mathcal{D} = \mathcal{T} \cup \mathcal{M} \cup \mathcal{L}$.
+3. **Three-Dimensional Cross-Node BCB Oracle** (`bcfuzzer/oracle/bcb_oracle.py`, `bcfuzzer/oracle/reporter.py`): monitors honest peers for **Peer Failures**, **Progress Failures**, and **Transaction Failures**, archiving replayable telemetry bundles and raw logs.
 
-```
+Evaluated across **ChainMaker v2.3.10**, **FISCO BCOS v3.17.1**, **Go-Ethereum v1.17.11-unstable**, and **Aptos `main @134ece4e`**, BCFuzzer uncovered **20 previously unknown cross-node BCBs** (**18 fixed** and **2 confirmed**), finding 10x to 20x more bugs and achieving 31.6% to 88.1% higher live-node line coverage than four state-of-the-art configuration-testing tools (ECFuzz, ConfDiagDetector, ConfErr, and ConfTest).
+
+---
+
+## Repository Structure
+
+```text
 BCFuzzer/
-├── bcfuzzer/                  # the fuzzing engine (design §3)
-│   ├── common.py              # ItemSpec / MutationOp / Seed / BugReport data model
-│   ├── item_catalog.py        # declarative config-item inventory (4 targets, 12 bug triggers)
-│   ├── mutator.py             # type-aware mutation rules (snapshot/rollback, dangerous_legal exemption)
-│   ├── mei.py                 # Mutation-Effective Index (consistent/inconsistent/unexplored)
-│   ├── scheduler.py           # two-level scheduler (exploration + fuzzing roles, P_unexplored, placement hash)
-│   ├── corpus_t.py            # transaction-corpus seeds (T)
-│   ├── corpus_m.py           # inter-node-message seeds (M, incl. ChainMaker capability flags)
-│   ├── sequences.py           # drive_blocks / rotate_role / restart_cycle / concurrent_workload / submit_pair
-│   ├── oracle.py              # BCB Oracle (peer/progress/transaction failure, durable windows)
-│   ├── calibration.py        # calibrate mode — prove oracle fires on the 12 bug set
-│   ├── regression.py          # regress mode — re-run minimized PoC test cases
-│   └── targets/               # per-target network factories + adapters
-│       ├── geth_net.py geth_adapter.py
-│       ├── fisco_net.py fisco_adapter.py
-│       ├── chainmaker_net.py chainmaker_adapter.py
-│       └── aptos_net.py aptos_adapter.py
-├── bcfuzzer_campaign.py       # main driver: --mode {fuzz, calibrate, regress}
-├── full_bcfuzzer.py           # BUG_SPECS registry + run_bug (PoC test-case harness)
-├── config_mutators.py         # 4 baseline strategies (ECFuzz / ConfTest / ConfErr / ConfDiagDetector)
-├── goc_utils.py               # Go coverage tooling (goc server, profile merge)
-├── live_node_*.py             # platform live-node adapters (imported, not modified)
-├── targets.py live_profiles.py adapter_cli.py seeded_tests/  # shared adapter layer
-├── llvm_profile_flush.c       # LD_PRELOAD helper for aptos coverage
-├── test_cases/                # minimized test cases for all 12 BCBs (Table 1)
-├── tests/                     # unit tests (mutator, MEI/scheduler, campaign)
-├── docs/                      # ENVIRONMENT.md, ARTIFACT.md, notes/
-├── setup.sh                   # wire the workspace contract (symlinks)
-├── run_campaign.sh            # drive a 4-target fuzz campaign
-└── requirements.txt
+├── README.md                              # Artifact overview and quickstart
+├── Dockerfile                             # Reproducible Ubuntu 22.04 container
+├── requirements.txt                       # Python dependencies
+├── bcfuzzer/
+│   ├── cli.py                             # CLI entrypoint (run | eval | list)
+│   ├── core/                              # MIM, type-aware mutator, Two-Stage MEI, Two-Level Scheduler, engine, isolation utils
+│   ├── adapters/                          # Narrow adapters for ChainMaker, FISCO BCOS, Go-Ethereum, and Aptos
+│   ├── schemas/                           # Typed configuration schemas & interaction corpora (T, M, L)
+│   ├── oracle/                            # Three-dimensional BCB Oracle & evidence reporter
+│   ├── eval/                              # Baseline adapters, RQ1-RQ4 runners, 2-hour coverage & ablation scripts
+│   ├── tools/                             # Native Go & Rust workload helpers (ETH/72 blob peer, Aptos tx & loadgen)
+│   └── tests/                             # Unit tests for MIM, Mutator, MEI, Scheduler, and Oracle
+├── bugs/
+│   └── BUG_CATALOG.md                     # Catalog and archived evidence index for all 20 confirmed/fixed BCBs (Table 1)
+├── results/
+│   ├── rq1_rq2_rq4_20bugs/                # Archived findings, raw logs, /proc telemetry & single-variable controls
+│   ├── coverage_2h/                       # Equal-budget 2-hour live-node coverage JSON summaries across 4 platforms
+│   └── rq3_mei/                           # MEI admission pruning ablation traces
+├── scripts/
+│   └── regenerate_tables_and_figures.py   # Regenerates Tables 2-5 and Figures 8 & 11 directly from results/
+└── docs/
+    ├── ENVIRONMENT.md                     # Pinned upstream commits, toolchains, and binary build steps
+    └── ARTIFACT.md                        # Step-by-step artifact evaluation instructions
 ```
 
-## Requirements
+---
 
-```
-pip install -r requirements.txt
-```
+## Summary of Main Results
 
-Python 3.10+. The platform source trees (Go-Ethereum, ChainMaker,
-FISCO-BCOS, Aptos) and their toolchains are external — see
-`docs/ENVIRONMENT.md` for pinned commits and build steps.
+### RQ1 & RQ2: Detected BCBs and Live-Node Line Coverage (Tables 1-3)
 
-## Workspace contract
+| Tool | Detected BCBs | FISCO BCOS Lines | Go-Ethereum Lines | ChainMaker Lines | Aptos Lines | Total Lines |
+|---|---:|---:|---:|---:|---:|---:|
+| **BCFuzzer** | **20 / 20** | **24,563** | **34,995** | **49,852** | **93,140** | **202,550** |
+| ECFuzz | 1 / 20 | 17,938 | 18,601 | 27,758 | 69,531 | 133,828 |
+| ConfTest | 1 / 20 | 18,357 | 18,535 | 24,323 | 69,124 | 130,339 |
+| ConfErr | 2 / 20 | 18,668 | 18,562 | 18,633 | 70,154 | 126,017 |
+| ConfDiagDetector | 2 / 20 | 17,698 | 18,572 | 19,109 | 70,226 | 125,605 |
 
-The platform adapters (`live_node_*.py`) and PoC scripts assume the four
-blockchain source trees and the bug corpus are siblings under a common
-workspace root (default `/home/geth/tse`). Run `setup.sh` to verify the
-layout and bind the shipped `test_cases/` to the expected path:
+### RQ3 & RQ4: Component Ablation Studies (Tables 4-5)
 
-```
-./setup.sh                       # default workspace /home/geth/tse
-./setup.sh /path/to/workspace    # custom workspace root
-```
+| Variant | Detected BCBs | Total Covered Lines | Live Valid Startup Rate |
+|---|---:|---:|---:|
+| `BCFuzzer^-_noCfg` (without MIM & Two-Stage MEI) | 4 / 20 | 166,787 | 60.5% (5,844 / 9,656) |
+| `BCFuzzer^-_noSched` (without Two-Level Scheduler) | 4 / 20 | 133,020 | 94.1% |
+| **Full BCFuzzer** | **20 / 20** | **202,550** | **94.3% (4,271 / 4,529)** |
 
-`setup.sh` symlinks `test_cases/` → `$WORKSPACE/inter-node-bugs-final` so
-the regression harness resolves without an external corpus checkout.
+---
 
-## Quick start
+## Quickstart
 
-### 1. Unit tests (no networks needed)
+### 1. Local Verification (No Blockchain Binaries Required)
 
-```
-python3 tests/test_bcfuzzer_mutator.py
-python3 tests/test_bcfuzzer_mei_scheduler.py
-```
+```bash
+pip3 install -r requirements.txt
 
-### 2. Minimized PoC test cases (Table 1)
+# Run core unit tests (MIM, Mutator, Two-Stage MEI, Two-Level Scheduler, BCB Oracle)
+python3 -m unittest discover -s bcfuzzer/tests -v
 
-List the 12 BCBs and their PoC scripts:
+# Inspect all 4 platform schemas, deployment scopes, and interaction corpora
+python3 bcfuzzer/cli.py list --target all
 
-```
-python3 full_bcfuzzer.py --list
-```
-
-Reproduce a single BCB (requires the target source tree):
-
-```
-cd test_cases/fisco/01_min_seal_time
-bash poc_reproduce.sh
+# Regenerate Tables 2-5 and Figures 8 & 11 directly from archived results/
+python3 scripts/regenerate_tables_and_figures.py --out-dir generated
 ```
 
-Or run the regression harness over a target's bug set:
+### 2. Docker Verification
 
-```
-python3 bcfuzzer_campaign.py --target fisco --mode regress --bugs fs-04,fs-05,fs-06,fs-07 --output /tmp/regress-fisco
-```
-
-### 3. Calibration (prove the oracle fires on the bug set)
-
-```
-python3 bcfuzzer_campaign.py --target aptos --mode calibrate --bugs ap-10,ap-11,ap-12 --output /tmp/calib-aptos
+```bash
+docker build -t bcfuzzer-artifact .
+docker run --rm bcfuzzer-artifact
 ```
 
-### 4. Fuzz campaign (24-hour, 13-node networks)
+### 3. Live Fuzzing and Reproduction on Unmodified Binaries
 
-A single leg (6 hours, seed 42):
-
-```
-python3 bcfuzzer_campaign.py --target geth --output /tmp/bcfz-geth \
-    --nodes 13 --controlled 4 --budget-minutes 360 --seed 42
-```
-
-All four targets serially:
-
-```
-./run_campaign.sh
-```
-
-## Table 1 — the 12 BCBs
-
-| # | Target | Type | Config trigger | Test case |
-|---|--------|------|----------------|-----------|
-| 1 | ChainMaker | Peer Failure | `pool_type=batch` + turbo TxCount | `test_cases/chainmaker/09_batch_turbo_cutblock_crash/` |
-| 2 | ChainMaker | Peer Failure | `net.seeds` race peer-info map | `test_cases/chainmaker/11_net_seeds_peer_map_race/` |
-| 3 | ChainMaker | Peer Failure | cert reconfig + logger race | `test_cases/chainmaker/12_cert_reconfig_logger_race/` |
-| 4 | FISCO BCOS | Progress Failure | `consensus.min_seal_time=60s` | `test_cases/fisco/01_min_seal_time/` |
-| 5 | FISCO BCOS | Progress Failure | `check_transaction_signature=false` | `test_cases/fisco/02_check_transaction_signature/` |
-| 6 | FISCO BCOS | Progress Failure | `txpool.check_block_limit=false` | `test_cases/fisco/03_check_block_limit/` |
-| 7 | FISCO BCOS | Progress Failure | `chain.block_limit=1` | `test_cases/fisco/04_chain_block_limit/` |
-| 8 | Go-Ethereum | Progress Failure | `miner.gaslimit=5000` | `test_cases/geth/01_miner_gaslimit_collapse/` |
-| 9 | Go-Ethereum | Transaction Failure | `blobpool.pricebump=1000000` | `test_cases/geth/02_blobpool_pricebump/` |
-| 10 | Aptos | Progress Failure | `round_initial_timeout_ms=0` | `test_cases/aptos/01_round_initial_timeout_zero/` |
-| 11 | Aptos | Progress Failure | `sync_only=true` | `test_cases/aptos/02_sync_only_true/` |
-| 12 | Aptos | Progress Failure | `safety_rules.service=process` | `test_cases/aptos/03_safety_rules_dead_process/` |
-
-See `test_cases/README.md` for the full mapping and reproduction notes.
-BCB #2 and #3 may not reproduce on the pinned ChainMaker v3.0.0 release
-(net-libp2p RWMutex hardening); their PoC scripts print
-`[POC VERSION-GUARDED]` and point to the original issue evidence.
-
-## Engine modules
-
-- **MEI** (`mei.py`): Mutation-Effective Index — tracks valid/invalid/
-  unexplored admission outcomes per (op, item, value); admission is the
-  sole feedback source.
-- **Two-level scheduler** (`scheduler.py`): assigns exploration / fuzzing /
-  normal roles; maintains a config pool; picks the least-tested seed per
-  placement hash with `P_unexplored = 1/(|V|+1)`.
-- **T/M corpora** (`corpus_t.py`, `corpus_m.py`): transaction seeds
-  (normal-node RPC) and inter-node-message seeds (controlled-node direct
-  delivery, incl. ChainMaker capability flags).
-- **BCB Oracle** (`oracle.py`): peer failure (process death + panic
-  signatures), progress failure (durable stall + view-change storm),
-  transaction failure (receipt/fork + replacement-rejection); durable
-  windows and capacity metrics.
-- **Sequences** (`sequences.py`): `drive_blocks`, `rotate_role`,
-  `restart_cycle`, `concurrent_workload`, `submit_pair`.
-- **Calibration / regression** (`calibration.py`, `regression.py`):
-  replay the 12 bug set through fuzzer primitives / PoC scripts.
-
-## Anonymization
-
-This artifact is anonymized for double-blind review. Author identity has
-been removed from the git history and source files. Issue-tracker
-references in the bug reports point to public ChainMaker issues and are
-not author self-identification.
+See [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) for pinned upstream commits and build instructions, and [docs/ARTIFACT.md](docs/ARTIFACT.md) for step-by-step RQ1-RQ4 live execution commands.

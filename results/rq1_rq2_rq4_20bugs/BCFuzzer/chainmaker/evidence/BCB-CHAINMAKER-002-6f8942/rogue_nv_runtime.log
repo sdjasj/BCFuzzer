@@ -1,0 +1,45 @@
+t]	libp2p-pubsub@v1.2.0/pubsub.go:738	leave whitelist peer QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT: [/ip4/127.0.0.1/tcp/15096]}, times: 1),failed to dial: failed to dial QmYk6YSbJKYRuMLuSKYRXbzPNeEVNF2iACgwJ1Dof32UzT: all dials failed
+  * [/ip4/127.0.0.1/tcp/15096] dial tcp4 127.0.0.1:15096: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15096] dial tcp4 192.168.5.204:15096: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15096] dial tcp4 172.17.0.1:15096: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt: [/ip4/127.0.0.1/tcp/15098]}, times: 1),failed to dial: failed to dial QmZTeoYeB5QiMGAAHJvUsuyWP5rQ9ijr4YGmNCKRKAj8Bt: all dials failed
+  * [/ip4/127.0.0.1/tcp/15098] dial tcp4 127.0.0.1:15098: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15098] dial tcp4 192.168.5.204:15098: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15098] dial tcp4 172.17.0.1:15098: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN: [/ip4/127.0.0.1/tcp/15097]}, times: 1),failed to dial: failed to dial QmbH1xGf7XF16twY9hQgrRVun7mi4pX1gNGaTbnxZaNBiN: all dials failed
+  * [/ip4/127.0.0.1/tcp/15097] dial tcp4 127.0.0.1:15097: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15097] dial tcp4 192.168.5.204:15097: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15097] dial tcp4 172.17.0.1:15097: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg: [/ip4/127.0.0.1/tcp/15092]}, times: 1),failed to dial: failed to dial QmXzDW6pDKkM9LbUt9qVPNin3URs1j52Thwy5L8svNAaEg: all dials failed
+  * [/ip4/127.0.0.1/tcp/15092] dial tcp4 127.0.0.1:15092: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15092] dial tcp4 192.168.5.204:15092: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15092] dial tcp4 172.17.0.1:15092: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur: [/ip4/127.0.0.1/tcp/15100]}, times: 1),failed to dial: failed to dial QmQtdfEk91JsxFJXkU2W4mkhhgbV5eM54KwVc9b9qcWZur: all dials failed
+  * [/ip4/127.0.0.1/tcp/15100] dial tcp4 127.0.0.1:15100: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15100] connections per ip limit exceeded for /ip4/172.17.0.1/tcp/15100
+  * [/ip4/192.168.5.204/tcp/15100] dial tcp4 192.168.5.204:15100: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49: [/ip4/127.0.0.1/tcp/15093]}, times: 1),failed to dial: failed to dial QmYN7R6EKbHaP1XE65t1iVAb6ATYbQb9CFkr7aoXFifb49: all dials failed
+  * [/ip4/127.0.0.1/tcp/15093] dial tcp4 127.0.0.1:15093: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15093] dial tcp4 192.168.5.204:15093: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15093] dial tcp4 172.17.0.1:15093: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc: [/ip4/127.0.0.1/tcp/15101]}, times: 1),failed to dial: failed to dial QmVB1vtgufgnb3x2zSeK3hTaa71emcKmgMFUfGnHBGgKwc: all dials failed
+  * [/ip4/127.0.0.1/tcp/15101] dial tcp4 127.0.0.1:15101: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15101] dial tcp4 192.168.5.204:15101: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15101] dial tcp4 172.17.0.1:15101: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj: [/ip4/127.0.0.1/tcp/15099]}, times: 1),failed to dial: failed to dial QmXXLXBhZWG78PX42zDqhu9Ydf1jUeRHxbbF2E2aHNt8cj: all dials failed
+  * [/ip4/127.0.0.1/tcp/15099] dial tcp4 127.0.0.1:15099: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15099] dial tcp4 192.168.5.204:15099: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15099] dial tcp4 172.17.0.1:15099: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS: [/ip4/127.0.0.1/tcp/15095]}, times: 1),failed to dial: failed to dial QmV4PwUqVqWBhPTd1YtA9F4aJ9mSL7J7k7mN9jK9BxrwZS: all dials failed
+  * [/ip4/127.0.0.1/tcp/15095] dial tcp4 127.0.0.1:15095: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15095] dial tcp4 192.168.5.204:15095: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15095] dial tcp4 172.17.0.1:15095: connect: connection refused
+2026-12-18 16:05:30.314	[INFO]	[Net]	libp2pnet/libp2p_connection_supervisor.go:187	[ConnSupervisor] try to connect to peer failed(peer: {QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj: [/ip4/127.0.0.1/tcp/15094]}, times: 1),failed to dial: failed to dial QmU1g1bDnzycpy7fhM423oFjXnzzr3iL4zZK3rP1kyzbyj: all dials failed
+  * [/ip4/127.0.0.1/tcp/15094] dial tcp4 127.0.0.1:15094: connect: connection refused
+  * [/ip4/192.168.5.204/tcp/15094] dial tcp4 192.168.5.204:15094: connect: connection refused
+  * [/ip4/172.17.0.1/tcp/15094] dial tcp4 172.17.0.1:15094: connect: connection refused
+
+2026-12-18 16:04:54.210412 I | Allocated new queue in 19.179µs; Capacity: 32314 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc

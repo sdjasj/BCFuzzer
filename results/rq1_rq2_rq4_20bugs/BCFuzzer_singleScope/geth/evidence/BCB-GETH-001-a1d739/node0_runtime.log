@@ -1,0 +1,44 @@
+              @0          blob: (target: 6, max: 9, fraction: 5007716)
+INFO [12-18|16:20:40.177]  - Osaka:                       @0         
+INFO [12-18|16:20:40.177] 
+INFO [12-18|16:20:40.177] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [12-18|16:20:40.177] 
+INFO [12-18|16:20:40.177] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [12-18|16:20:40.177] 
+INFO [12-18|16:20:40.177] Loaded most recent local block           number=0 hash=e94b5d..b75a7a age=57y9mo2w
+INFO [12-18|16:20:40.178] Initialized transaction indexer          range="last 2350000 blocks"
+DEBUG[12-18|16:20:40.346] Blobpool tip threshold updated           tip=1
+INFO [12-18|16:20:40.347] Enabled snap-sync                        head=0 hash=e94b5d..b75a7a
+INFO [12-18|16:20:40.348] Selected snap sync state syncer          version=1
+INFO [12-18|16:20:40.348] Gasprice oracle is ignoring threshold set threshold=2
+INFO [12-18|16:20:40.348] Registered sync override service
+INFO [12-18|16:20:40.349] Starting peer-to-peer node               instance=Geth/v1.17.11-unstable/linux-amd64/go1.25.0
+DEBUG[12-18|16:20:40.361] Listener up                              protocol=tcp addr=[::]:16110
+INFO [12-18|16:20:40.361] NAT mapped alternative port              proto=TCP extport=16119 intport=16110 interface=NAT-PMP(127.0.0.1)
+DEBUG[12-18|16:20:40.361] External IP changed                      ip=127.0.0.1 interface=NAT-PMP(127.0.0.1)
+INFO [12-18|16:20:40.361] failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+INFO [12-18|16:20:40.361] QUIC/WebTransport listener enabled       addr=[::]:16113
+DEBUG[12-18|16:20:40.361] UDP listener up                          addr=[::]:16110
+INFO [12-18|16:20:40.362] NAT mapped alternative port              proto=UDP extport=16118 intport=16113 interface=NAT-PMP(127.0.0.1)
+DEBUG[12-18|16:20:40.362] Listener up                              protocol=quic addr=[::]:16113
+INFO [12-18|16:20:40.362] NAT mapped alternative port              proto=UDP extport=16117 intport=16110 interface=NAT-PMP(127.0.0.1)
+INFO [12-18|16:20:40.370] Generated JWT secret                     path=/tmp/bcfuzzer_runs/bcfuzz_geth_z1lt97r1/n0/geth/jwtsecret
+DEBUG[12-18|16:20:40.372] Allowed origin(s) for WS RPC interface [localhost]
+INFO [12-18|16:20:40.372] HTTP server started                      endpoint=127.0.0.1:16111 auth=false prefix= cors= vhosts=localhost
+INFO [12-18|16:20:40.373] WebSocket enabled                        url=ws://127.0.0.1:16112
+INFO [12-18|16:20:40.373] HTTP server started                      endpoint=127.0.0.1:16112 auth=true  prefix= cors=localhost vhosts=localhost
+INFO [12-18|16:20:40.378] New local node record                    seq=1,797,582,040,361 id=0c127f9e1555571d ip=127.0.0.1 udp=16118 tcp=16119
+INFO [12-18|16:20:40.378] Started log indexer
+INFO [12-18|16:20:40.380] New local node record                    seq=1,797,582,040,362 id=0c127f9e1555571d ip=127.0.0.1 udp=16117 tcp=16119
+INFO [12-18|16:20:40.380] Started P2P networking                   self="enode://06627c3a3b57908afe05778801a83aefa1636f2e4a5923b13f6b785ee33894873fee7d5d1185ad7cd8e7227e0749b709ba2c24c2792349bdcd9bf6b59fb7f4f2@127.0.0.1:16119?discport=16117"
+DEBUG[12-18|16:20:40.419] Served eth_blockNumber                   conn=127.0.0.1:33642 reqid=1 duration="131.116µs"
+DEBUG[12-18|16:20:41.693] Served admin_nodeInfo                    conn=127.0.0.1:33652 reqid=1 duration="566.4µs"
+DEBUG[12-18|16:20:41.707] Adding p2p peer                          peercount=1 id=35df94baaeaa02bd conn=inbound addr=127.0.0.1:48642 name=Geth/v1.17.11-unstab...
+DEBUG[12-18|16:20:41.708] Ethereum peer connected                  id=35df94baaeaa02bd conn=inbound name=Geth/v1.17.11-unstab...
+DEBUG[12-18|16:20:43.706] Served admin_nodeInfo                    conn=127.0.0.1:33660 reqid=1 duration="251.119µs"
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+INFO [12-18|16:20:40.361] NAT mapped alternative port              proto=TCP extport=16119 intport=16110 interface=NAT-PMP(127.0.0.1)
+INFO [12-18|16:20:40.362] NAT mapped alternative port              proto=UDP extport=16118 intport=16113 interface=NAT-PMP(127.0.0.1)
+INFO [12-18|16:20:40.362] NAT mapped alternative port              proto=UDP extport=16117 intport=16110 interface=NAT-PMP(127.0.0.1)

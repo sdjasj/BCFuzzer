@@ -1,0 +1,46 @@
+ #0       
+INFO [12-18|20:54:58.546]  - Tangerine Whistle (EIP 150): #0       
+INFO [12-18|20:54:58.546]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [12-18|20:54:58.546]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [12-18|20:54:58.546]  - Byzantium:                   #0       
+INFO [12-18|20:54:58.546]  - Constantinople:              #0       
+INFO [12-18|20:54:58.546]  - Petersburg:                  #0       
+INFO [12-18|20:54:58.546]  - Istanbul:                    #0       
+INFO [12-18|20:54:58.546]  - Berlin:                      #0       
+INFO [12-18|20:54:58.546]  - London:                      #0       
+INFO [12-18|20:54:58.546]  - Arrow Glacier:               #0       
+INFO [12-18|20:54:58.546]  - Gray Glacier:                #0       
+INFO [12-18|20:54:58.546] 
+INFO [12-18|20:54:58.546] Merge configured:
+INFO [12-18|20:54:58.546]  - Total terminal difficulty:  0
+INFO [12-18|20:54:58.546]  - Merge netsplit block:       #0       
+INFO [12-18|20:54:58.546] 
+INFO [12-18|20:54:58.546] Post-Merge hard forks (timestamp based):
+INFO [12-18|20:54:58.546]  - Shanghai:                    @0         
+INFO [12-18|20:54:58.546]  - Cancun:                      @0          blob: (target: 3, max: 6, fraction: 3338477)
+INFO [12-18|20:54:58.546]  - Prague:                      @0          blob: (target: 6, max: 9, fraction: 5007716)
+INFO [12-18|20:54:58.546]  - Osaka:                       @0         
+INFO [12-18|20:54:58.546] 
+INFO [12-18|20:54:58.546] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [12-18|20:54:58.546] 
+INFO [12-18|20:54:58.546] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [12-18|20:54:58.546] 
+INFO [12-18|20:54:58.547] Loaded most recent local block           number=0 hash=e94b5d..b75a7a age=57y9mo2w
+INFO [12-18|20:54:58.547] Initialized transaction indexer          range="last 2350000 blocks"
+INFO [12-18|20:54:58.878] Enabled full-sync                        head=0 hash=e94b5d..b75a7a
+INFO [12-18|20:54:58.883] Gasprice oracle is ignoring threshold set threshold=2
+INFO [12-18|20:54:58.889] Registered sync override service
+INFO [12-18|20:54:58.889] Starting peer-to-peer node               instance=Geth/v1.17.11-unstable/linux-amd64/go1.25.0
+INFO [12-18|20:54:58.916] New local node record                    seq=1,797,598,498,915 id=40b993187b42645b ip=127.0.0.1 udp=0 tcp=30114
+INFO [12-18|20:54:58.916] Loaded JWT secret file                   path=/tmp/bcfuzzer_runs/bcfuzz_geth_7b12yt6y/jwt.hex crc32=0x6fe9bc36
+INFO [12-18|20:54:58.916] Started P2P networking                   self="enode://8456d1ef01cf83d6eac312ab476e53047f502d6e8e19bfe2e38666739215f66fa9f0635c4c8efbfbdecf8ffaab31f420bd6210101ff518b1ec6a2533f23bbeea@127.0.0.1:30114?discport=0"
+INFO [12-18|20:54:58.922] HTTP server started                      endpoint=127.0.0.1:30115 auth=false prefix= cors= vhosts=localhost
+INFO [12-18|20:54:58.949] WebSocket enabled                        url=ws://127.0.0.1:30116
+INFO [12-18|20:54:58.949] HTTP server started                      endpoint=127.0.0.1:30116 auth=true  prefix= cors=localhost vhosts=localhost
+INFO [12-18|20:54:58.951] Started log indexer
+INFO [12-18|20:54:58.955] Starting work on payload                 id=0x036aabd99f870f7a
+INFO [12-18|20:54:58.956] Updated payload                          id=0x036aabd99f870f7a number=1 hash=1a4bba..ea5626 txs=0 withdrawals=0 gas=0 fees=0 root=67491e..5ae889 elapsed="362.764µs"
+INFO [12-18|20:54:59.461] Stopping work on payload                 id=0x036aabd99f870f7a reason=delivery
+INFO [12-18|20:54:59.475] Imported new potential chain segment     number=1 hash=1a4bba..ea5626 blocks=1 txs=0 mgas=0.000 elapsed=4.400ms     mgasps=0.000 triedirty=0.00B
+INFO [12-18|20:54:59.482] Chain head was updated                   number=1 hash=1a4bba..ea5626 root=67491e..5ae889 elapsed="214.923µs"
+INFO [12-18|20:54:59.483] Indexed transactions                     blocks=2 txs=0 tail=0 elapsed="387.874µs"

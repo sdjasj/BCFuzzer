@@ -1,0 +1,384 @@
+=== BCFuzzer Runtime Evidence: BCB-CHAINMAKER-001-535b41 ===
+Timestamp:      2026-12-18T08:17:56.810968+00:00
+Platform:       chainmaker (profile=cm_raft, scope=single_validator)
+Detector:       D4 (ProgressFailure, severity=critical)
+Title:          9/10 honest validators permanently deadlocked by multi-chain RWSet mismatch
+Summary:        node1 committed height 3; honest nodes frozen at [2, 2, 2, 2, 2, 2, 2, 2, 2] (rwset_mismatch=84)
+Interaction:    cm_multichain_large_tx
+Admission:      admitted ()
+Duration:       45.93s
+Mutations:      [{"op": "tx_multichain_bc2_param_1mb", "key": "multichain.auxiliary_chain_tx_param_size", "category": "transaction", "carrier": "multi_chain", "value": {"chain_id": "chain2", "tx_parameter_size": 1}, "scope": "single_validator", "profile": "cm_raft", "meta": {"tags": ["multichain_large_tx"], "preferred_seed": "cm_multichain_large_tx"}}]
+
+--- Structured Runtime Metrics ---
+consensus_metrics: {
+  "cm02tx_out": "resp=message:\"OK\" tx_id:\"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef\"  err=<nil>",
+  "node1_height": 3,
+  "honest_heights": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "node2_rwset_mismatch_count": 84,
+  "honest_stalled": true,
+  "stall_severity": "critical",
+  "stall_title": "9/10 honest validators permanently deadlocked by multi-chain RWSet mismatch",
+  "stall_summary": "node1 committed height 3; honest nodes frozen at [2, 2, 2, 2, 2, 2, 2, 2, 2] (rwset_mismatch=84)",
+  "stalled_nodes": [
+    "node2",
+    "node3",
+    "node4",
+    "node5",
+    "node6",
+    "node7",
+    "node8",
+    "node9",
+    "node10"
+  ]
+}
+network_metrics:   {}
+tx_results:        {}
+config_audit:      {}
+
+--- Live Node Status Summary ---
+  node=node1          role=controlled alive=True  exit=None  height=3      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=645072 extra={}
+  node=node2          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=401847 extra={}
+  node=node3          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=396064 extra={}
+  node=node4          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=397745 extra={}
+  node=node5          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=400905 extra={}
+  node=node6          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=401490 extra={}
+  node=node7          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=392247 extra={}
+  node=node8          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=407374 extra={}
+  node=node9          role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=408611 extra={}
+  node=node10         role=honest     alive=True  exit=None  height=2      rss=0.0->0.0MiB cpu=0.00->0.00cores fds=0->0 log_bytes=396166 extra={}
+
+--- Key Raw Node Log Excerpts ---
+
+>>> [node1] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:28.507605 I | Allocated new queue in 5.129µs; Capacity: 32218 
+2026-12-18 16:17:28.838225 I | Allocated new queue in 6.041µs; Capacity: 32222 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+
+
+>>> [node1] RUNTIME LOG (excerpt) <<<
+node [QmbC9FpTzpakHyuvUA1FvU75VjT713UXbQd2nmtE8hi5aw] with rwset [true]
+2026-12-18 16:17:49.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:50.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:50.927	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmREAskxAv48auNwyiNWypEZtK7mtcQgbK8DsLoUEt1VVz]
+2026-12-18 16:17:50.927	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmeK3QdKmR1o3uk7AAjQRT54V1toLvnUWdF6XRwJEEDcC7]
+2026-12-18 16:17:50.927	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmNwtLYKquPHuk7xW1P2gUP4tSUh7n5CZy2nu7QFy8ebwK]
+2026-12-18 16:17:50.928	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmXFSaiTZNYW43uc148tyqCZBmCbw5dgryu8oggnBi44Ar]
+2026-12-18 16:17:50.928	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmbUoYAh1UbSTTcB666THD1NHFqNAVyN2R5td6H7SHfBJP]
+2026-12-18 16:17:50.930	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmbC9FpTzpakHyuvUA1FvU75VjT713UXbQd2nmtE8hi5aw]
+2026-12-18 16:17:50.932	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmVoAn7eAUKZcvfanNd9qa1Xcv2tMMdkVifB2Nj3bhsWVT]
+2026-12-18 16:17:50.935	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmV9UABQwdgj44tcuxeztFAFRKsm1S5K3oA51vDC3FK4k2]
+2026-12-18 16:17:50.941	[WARN]	[Sync] [31;1m@chain1[0m	sync/blockchain_sync_server.go:307	received duplicate request to get block [height: 3, batch_size: 1] from node [QmTcjv5NVL6FiCcw6aswLy9RaFZRCQnVg8LtHDvXMePfr8]
+2026-12-18 16:17:51.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:52.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:53.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:54.900	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+2026-12-18 16:17:55.901	[INFO]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1290	sendProposeState isProposer: true
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+2026-12-18 16:17:10.856	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 0
+2026-12-18 16:17:10.857	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	5570574c326d714e became follower at term 1
+2026-12-18 16:17:24.117	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [1](count:1,hash:960e68009ae10f76768d89313cfcb5a53bb6607ef8d46d4159f91bf191d5bb0f)time used(check:0,db:22,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:22,interval:1797581844117)
+2026-12-18 16:17:24.942	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [2](count:1,hash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9)time used(check:0,db:11,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:11,interval:825)
+2026-12-18 16:17:28.888	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 2
+2026-12-18 16:17:28.916	[INFO]	[Consensus] [34;1m@chain2[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 0
+2026-12-18 16:17:28.916	[INFO]	[Consensus] [34;1m@chain2[0m	v3@v3.5.1/bootstrap.go:50	5570574c326d714e became follower at term 1
+2026-12-18 16:17:48.490	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [3](count:1,hash:202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff)time used(check:0,db:29,ss:1,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:30,interval:1797581868490)
+2026-12-18 16:17:10.856	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 0
+2026-12-18 16:17:10.857	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/bootstrap.go:50	5570574c326d714e became follower at term 1
+2026-12-18 16:17:24.117	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [1](count:1,hash:960e68009ae10f76768d89313cfcb5a53bb6607ef8d46d4159f91bf191d5bb0f)time used(check:0,db:22,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:22,interval:1797581844117)
+2026-12-18 16:17:24.942	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [2](count:1,hash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9)time used(check:0,db:11,ss:0,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:11,interval:825)
+2026-12-18 16:17:28.888	[INFO]	[Consensus] [31;1m@chain1[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 2
+2026-12-18 16:17:28.916	[INFO]	[Consensus] [34;1m@chain2[0m	v3@v3.5.1/raft.go:360	5570574c326d714e became follower at term 0
+2026-12-18 16:17:28.916	[INFO]	[Consensus] [34;1m@chain2[0m	v3@v3.5.1/bootstrap.go:50	5570574c326d714e became follower at term 1
+2026-12-18 16:17:48.490	[INFO]	[Core] [31;1m@chain1[0m	common/block_helper.go:1161	commit block [3](count:1,hash:202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff)time used(check:0,db:29,ss:1,conf:0,pool:0,pubConEvent:0,filter:0,other:0,total:30,interval:1797581868490)
+
+>>> [node2] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.922961 I | Allocated new queue in 63.493µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.014954 I | Allocated new queue in 25.892µs; Capacity: 192146 
+
+
+>>> [node2] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.214	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.214	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.215	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.580	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.580	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.580	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.580	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.580	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.580	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.933	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.933	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.933	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.933	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.933	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.933	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.287	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.287	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.287	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.287	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.288	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.288	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node3] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.903871 I | Allocated new queue in 15.94µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.000215 I | Allocated new queue in 35.743µs; Capacity: 192146 
+
+
+>>> [node3] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.229	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.229	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.229	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.608	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.609	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.609	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.609	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.609	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.609	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.987	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.988	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.988	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.988	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.988	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.988	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.371	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.371	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.371	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.371	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.371	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.371	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node4] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.920649 I | Allocated new queue in 59.354µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.005531 I | Allocated new queue in 25.761µs; Capacity: 192146 
+
+
+>>> [node4] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.184	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.184	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.184	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.560	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.560	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.560	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.560	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.560	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.561	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.940	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.940	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.940	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.940	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.940	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.941	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.316	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.316	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.316	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.316	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.316	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.316	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node5] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.737419 I | Allocated new queue in 35.652µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.024223 I | Allocated new queue in 25.281µs; Capacity: 192146 
+
+
+>>> [node5] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.192	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.192	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.192	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.583	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.583	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.583	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.583	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.583	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.583	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.993	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.993	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.993	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.993	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.993	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.993	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.375	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.375	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.375	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.375	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.375	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.376	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node6] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.735650 I | Allocated new queue in 21.38µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.014917 I | Allocated new queue in 69.544µs; Capacity: 192146 
+
+
+>>> [node6] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.199	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.199	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.200	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.574	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.574	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.574	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.574	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.574	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.574	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.930	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.930	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.930	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.930	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.930	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.931	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.287	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.287	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.287	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.287	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.287	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.287	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node7] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.923408 I | Allocated new queue in 68.034µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.024905 I | Allocated new queue in 44.872µs; Capacity: 192146 
+
+
+>>> [node7] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.237	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.237	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.237	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.620	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.620	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.620	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.620	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.620	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.621	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.988	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.988	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.988	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.988	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.988	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.988	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.352	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.352	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.352	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.352	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.352	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.352	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node8] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.738145 I | Allocated new queue in 7.761µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.020020 I | Allocated new queue in 22.092µs; Capacity: 192146 
+
+
+>>> [node8] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.172	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.172	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.172	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.541	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.541	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.541	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.541	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.541	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.541	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.901	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.901	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.901	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.901	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.901	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.902	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.269	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.269	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.270	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.270	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.270	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.270	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node9] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.730914 I | Allocated new queue in 19.351µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.015211 I | Allocated new queue in 40.622µs; Capacity: 192146 
+
+
+>>> [node9] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.283	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.283	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.283	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.670	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.670	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.670	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.670	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.670	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.671	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.033	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.033	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.033	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.034	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.034	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.034	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.404	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.404	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.404	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.404	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.404	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.405	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+
+>>> [node10] STDERR/STDOUT (tail) <<<
+2026-12-18 16:17:10.730517 I | Allocated new queue in 17.551µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+2026-12-18 16:17:25.010260 I | Allocated new queue in 27.11µs; Capacity: 192146 
+
+
+>>> [node10] RUNTIME LOG (excerpt) <<<
+k height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.176	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.176	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.176	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.569	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.570	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.570	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.570	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.570	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.570	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.946	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:49.946	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:49.946	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:49.946	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:49.947	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:49.947	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.317	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:634	verify tx rw set failed, block height:3, err:tx[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef] rwset hash expect 6fa805d7097cd922faff1aafe808d6764c6e720cfd10ebca88c4ff9b93aeb56e, got 26b2d761ec521c08e799719d89b6b55ea729c96d4983804d4ce79c513bcb29e5, rwset details:{"tx_id":"18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef","tx_reads":[{"key":"Q291bnRlciNoZWFydGJlYXQ=","contract_name"
+2026-12-18 16:17:50.317	[WARN]	[Core] [31;1m@chain1[0m	common/tx_helper.go:668	Block rw set verify fail txs
+2026-12-18 16:17:50.317	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:421	verify tx failed, block height:3, err:Block rw set verify fail txs
+2026-12-18 16:17:50.317	[ERROR]	[Core] [31;1m@chain1[0m	common/tx_helper.go:428	verify tx failed, block height:3, rw set verify failed tx ids:[18f24b2f5cf9c552ca274b59318114807137d84661d64b9ea2b82d445687f4ef], err:Block rw set verify fail txs
+2026-12-18 16:17:50.318	[WARN]	[Core] [31;1m@chain1[0m	verifier/block_verifier_impl.go:181	verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff),preBlockHash:0a534163ef3c503ad8ad74f30c2e292c35584c153bf0e57ce44628a04c655eb9, verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 
+2026-12-18 16:17:50.318	[ERROR]	[Consensus] [31;1m@chain1[0m	v2@v2.3.8/consensus_raft_impl.go:1270	verify block: 3-202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff fail: verify failed [3](202739d8e0082b414d5bdb4c6ba6c97d49650c8b5f8b95df5e8b77b101ee28ff), Block rw set verify fail txs 

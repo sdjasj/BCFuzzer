@@ -1,0 +1,42 @@
+{
+  "tool": "ConfTest",
+  "duration_secs": 15.0,
+  "executed_tests": 2,
+  "matched_catalog_ids": [
+    "CM-NEW-14"
+  ],
+  "matched_paper_ids": [
+    5
+  ],
+  "top20_count": 1,
+  "exec_log": [
+    {
+      "platform": "chainmaker",
+      "profile": "cm_dpos",
+      "scope": "shared_genesis",
+      "key": "bc1.dpos.ext_config.TBFT_propose_timeout",
+      "op": "cons_dpos_invalid_duration_segv",
+      "seed": "cm_dpos_startup_idle",
+      "admission": "startup_anomaly",
+      "duration_secs": 12.15,
+      "findings": [
+        "D1:PeerFailure"
+      ],
+      "report_ids": [
+        "BCB-CHAINMAKER-001-2739e2"
+      ]
+    },
+    {
+      "platform": "geth",
+      "profile": "geth_pos_engine",
+      "scope": "shared_genesis",
+      "key": "genesis.gasLimit",
+      "op": "cons_gaslimit_below_min_5000",
+      "seed": "geth_startup_smoke",
+      "admission": "admitted",
+      "duration_secs": 0.78,
+      "findings": [],
+      "report_ids": []
+    }
+  ]
+}

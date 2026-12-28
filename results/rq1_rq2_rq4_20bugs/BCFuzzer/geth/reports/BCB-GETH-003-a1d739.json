@@ -1,0 +1,110 @@
+{
+  "report_id": "BCB-GETH-003-a1d739",
+  "timestamp": "2026-12-18T08:12:17.278374+00:00",
+  "platform": "geth",
+  "profile": "geth_pos_engine",
+  "scope": "single_validator",
+  "placement_hash": "2da0d011e346455b4355",
+  "seed_id": "geth_nat_quic_enr",
+  "bug_type": "PeerFailure",
+  "detector_id": "D3",
+  "title": "NAT port-mapping ENR corruption (unmapped enr.QUIC / overwritten enr.UDP)",
+  "severity": "high",
+  "summary": "NAT-PMP mapped disc_udp 15846->15853, quic_udp 15849->15854, tcp 15846->15855, yet peer-visible ENR advertises udp=15853, quic=15849, tcp=15855 (quic_unmapped=True, udp_overwritten_by_quic=False)",
+  "mutations": [
+    {
+      "op": "net_nat_pmp_with_quic_port",
+      "key": "cli.coupled.nat_quic_port",
+      "category": "network",
+      "carrier": "cli_flag",
+      "value": {
+        "nat": "pmp:127.0.0.1",
+        "quic.port": "auto"
+      },
+      "scope": "single_validator",
+      "profile": "geth_pos_engine",
+      "meta": {
+        "tags": [
+          "nat_quic_enr"
+        ],
+        "preferred_seed": "geth_nat_quic_enr"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node0",
+    "node1"
+  ],
+  "evidence": {
+    "local_disc_udp": 15846,
+    "local_quic_udp": 15849,
+    "nat_mapped_disc_udp": 15853,
+    "nat_mapped_quic_udp": 15854,
+    "nat_mapped_tcp": 15855,
+    "enr_self": {
+      "seq": 1797581531946,
+      "eth": "c684488f179780",
+      "id": "7634",
+      "ip": "127.0.0.1",
+      "qh": "9ac25f8f64c86df335f0570cc364d2dc161f94118aae2cb52b77ab4adac7c381ab9de917f7d13adaf401fca0c563e26d44a85184886878a90b9df1eb95109592",
+      "quic": 15849,
+      "secp256k1": "02e906c6259a34f5167bd10935c331afd7dbb40d6184a671690855844de404675a",
+      "snap": "",
+      "tcp": 15855,
+      "udp": 15853
+    },
+    "enr_peer_visible": {
+      "seq": 1797581531946,
+      "eth": "c684488f179780",
+      "id": "7634",
+      "ip": "127.0.0.1",
+      "qh": "9ac25f8f64c86df335f0570cc364d2dc161f94118aae2cb52b77ab4adac7c381ab9de917f7d13adaf401fca0c563e26d44a85184886878a90b9df1eb95109592",
+      "quic": 15849,
+      "secp256k1": "02e906c6259a34f5167bd10935c331afd7dbb40d6184a671690855844de404675a",
+      "snap": "",
+      "tcp": 15855,
+      "udp": 15853
+    },
+    "peer_count_node1": 1,
+    "pmp_requests": [
+      {
+        "op": "map_TCP",
+        "int_port": 15846,
+        "ext_port": 15855,
+        "lifetime": 600
+      },
+      {
+        "op": "ext_ip",
+        "ip": "127.0.0.1"
+      },
+      {
+        "op": "map_UDP",
+        "int_port": 15849,
+        "ext_port": 15854,
+        "lifetime": 600
+      },
+      {
+        "op": "map_UDP",
+        "int_port": 15846,
+        "ext_port": 15853,
+        "lifetime": 600
+      },
+      {
+        "op": "map_TCP",
+        "int_port": 15846,
+        "ext_port": 15855,
+        "lifetime": 600
+      }
+    ],
+    "quic_unmapped": true,
+    "udp_overwritten_by_quic": false,
+    "enr_nat_port_mismatch": true,
+    "affected_nodes": [
+      "node0",
+      "node1"
+    ],
+    "enr_mismatch_summary": "NAT-PMP mapped disc_udp 15846->15853, quic_udp 15849->15854, tcp 15846->15855, yet peer-visible ENR advertises udp=15853, quic=15849, tcp=15855 (quic_unmapped=True, udp_overwritten_by_quic=False)"
+  },
+  "duration_secs": 4.4,
+  "matched_known_id": null
+}

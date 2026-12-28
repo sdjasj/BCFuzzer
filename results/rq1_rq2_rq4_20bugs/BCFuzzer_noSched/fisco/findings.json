@@ -1,0 +1,70 @@
+[
+  {
+    "report_id": "BCB-FISCO-001-893504",
+    "timestamp": "2026-12-18T08:23:03.862020+00:00",
+    "platform": "fisco",
+    "profile": "fisco_rpbft_evm",
+    "scope": "shared_genesis",
+    "placement_hash": "775d4014c692f1b81058",
+    "seed_id": "fisco_single_tx",
+    "bug_type": "PeerFailure",
+    "detector_id": "D1",
+    "title": "Uncaught node crash/panic (unexpected_exit(-8))",
+    "severity": "critical",
+    "summary": "4 node(s) crashed/panicked: node0(honest,rc=-8): unexpected_exit(-8); node6(honest,rc=-8): unexpected_exit(-8); node7(honest,rc=-8): unexpected_exit(-8); node9(honest,rc=-8): unexpected_exit(-8)",
+    "mutations": [
+      {
+        "op": "cons_rpbft_epoch_block_num_zero",
+        "key": "genesis.consensus.epoch_block_num",
+        "category": "consensus",
+        "carrier": "chain_genesis",
+        "value": 0,
+        "scope": "shared_genesis",
+        "profile": "fisco_rpbft_evm",
+        "meta": {
+          "tags": [
+            "single_tx"
+          ],
+          "preferred_seed": "fisco_single_tx"
+        }
+      }
+    ],
+    "affected_nodes": [
+      "node0",
+      "node6",
+      "node7",
+      "node9"
+    ],
+    "evidence": {
+      "crashes": [
+        {
+          "node": "node0",
+          "role": "honest",
+          "exit_code": -8,
+          "signature": "unexpected_exit(-8)"
+        },
+        {
+          "node": "node6",
+          "role": "honest",
+          "exit_code": -8,
+          "signature": "unexpected_exit(-8)"
+        },
+        {
+          "node": "node7",
+          "role": "honest",
+          "exit_code": -8,
+          "signature": "unexpected_exit(-8)"
+        },
+        {
+          "node": "node9",
+          "role": "honest",
+          "exit_code": -8,
+          "signature": "unexpected_exit(-8)"
+        }
+      ],
+      "admission": "admitted"
+    },
+    "duration_secs": 9.96,
+    "matched_known_id": null
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "report_id": "BCB-CHAINMAKER-001-2739e2",
+  "timestamp": "2026-12-18T08:25:28.849170+00:00",
+  "platform": "chainmaker",
+  "profile": "cm_dpos",
+  "scope": "shared_genesis",
+  "placement_hash": "f1d41b25af30ef587ac8",
+  "seed_id": "cm_dpos_startup_idle",
+  "bug_type": "PeerFailure",
+  "detector_id": "D1",
+  "title": "Uncaught node crash/panic (go_panic: panic: runtime error: invalid memory address or nil pointer dereferenc)",
+  "severity": "critical",
+  "summary": "4 node(s) crashed/panicked: node1(honest,rc=2): go_panic: panic: runtime error: invalid memory address or nil pointer dereference; node2(honest,rc=2): go_panic: panic: runtime error: invalid memory address or nil pointer dereference; node3(honest,rc=2): go_panic: panic: runtime error: invalid memory address or nil pointer dereference; node4(honest,rc=2): go_panic: panic: runtime error: invalid memory address or nil pointer dereference",
+  "mutations": [
+    {
+      "op": "cons_dpos_invalid_duration_segv",
+      "key": "bc1.dpos.ext_config.TBFT_propose_timeout",
+      "category": "consensus",
+      "carrier": "chain_genesis",
+      "value": "not-a-duration",
+      "scope": "shared_genesis",
+      "profile": "cm_dpos",
+      "meta": {
+        "tags": [
+          "dpos_startup"
+        ],
+        "preferred_seed": "cm_dpos_startup_idle"
+      }
+    }
+  ],
+  "affected_nodes": [
+    "node1",
+    "node2",
+    "node3",
+    "node4"
+  ],
+  "evidence": {
+    "crashes": [
+      {
+        "node": "node1",
+        "role": "honest",
+        "exit_code": 2,
+        "signature": "go_panic: panic: runtime error: invalid memory address or nil pointer dereference"
+      },
+      {
+        "node": "node2",
+        "role": "honest",
+        "exit_code": 2,
+        "signature": "go_panic: panic: runtime error: invalid memory address or nil pointer dereference"
+      },
+      {
+        "node": "node3",
+        "role": "honest",
+        "exit_code": 2,
+        "signature": "go_panic: panic: runtime error: invalid memory address or nil pointer dereference"
+      },
+      {
+        "node": "node4",
+        "role": "honest",
+        "exit_code": 2,
+        "signature": "go_panic: panic: runtime error: invalid memory address or nil pointer dereference"
+      }
+    ],
+    "admission": "startup_anomaly"
+  },
+  "duration_secs": 12.15,
+  "matched_known_id": null
+}

@@ -1,0 +1,20 @@
+2026-12-18 16:21:58.302056 I | Allocated new queue in 62.652µs; Capacity: 32218 
+using crypto CryptoEngine = tjfoc
+using crypto CryptoEngine = tjfoc
+panic: proto: wrong wireType = 0 for field Msg
+
+goroutine 1295 [running]:
+chainmaker.org/chainmaker/consensus-tbft/v2.mustUnmarshal(...)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:136
+chainmaker.org/chainmaker/consensus-tbft/v2.createStateMsgFromTBFTMsgBz({0xc02b830cc0, 0x32, 0x32})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/consensus_tbft_impl.go:2721 +0x105
+chainmaker.org/chainmaker/consensus-tbft/v2.(*StatusDecoder).Decode(0xc02afd6c60, {0x3ddeec0?, 0xc02bb600c0?})
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-tbft/v2@v2.3.10/tbft_status.go:133 +0xb6
+chainmaker.org/chainmaker/consensus-utils/v2/consistent_service.(*StatusConsistentEngine).handleReceiveMessage(0xc02afbfce0)
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-utils/v2@v2.3.9/consistent_service/consistent_service.go:216 +0x24e
+created by chainmaker.org/chainmaker/consensus-utils/v2/consistent_service.(*StatusConsistentEngine).Start in goroutine 883
+	/home/user/go/pkg/mod/chainmaker.org/chainmaker/consensus-utils/v2@v2.3.9/consistent_service/consistent_service.go:262 +0xee
+
+
+=== VERBATIM KEY RUNTIME LOG LINES ===
+panic: proto: wrong wireType = 0 for field Msg
