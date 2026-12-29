@@ -17,5 +17,5 @@ RUN pip3 install --no-cache-dir -r /workspace/BCFuzzer/requirements.txt
 
 COPY . /workspace/BCFuzzer
 
-# Default command runs unit tests and regenerates paper tables/figures from archived results
-CMD ["bash", "-lc", "python3 -m unittest discover -s bcfuzzer/tests -v && python3 scripts/regenerate_tables_and_figures.py --out-dir generated"]
+# Default command runs core unit tests and prints modeled platform schemas and corpora
+CMD ["bash", "-lc", "python3 -m unittest discover -s bcfuzzer/tests -v && python3 bcfuzzer/cli.py list --target all"]

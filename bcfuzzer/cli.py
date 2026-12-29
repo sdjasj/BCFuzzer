@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""BCFuzzer CLI: run fuzzing campaigns, systematic verifications, and post-hoc evaluations."""
+"""BCFuzzer CLI: run multi-scope configuration fuzzing campaigns and inspect platform schemas."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 # Ensure parent repo root & pylibs are on sys.path when invoked directly
 _ROOT = str(Path(__file__).resolve().parent.parent)
@@ -24,7 +23,6 @@ from bcfuzzer.adapters.fisco import FiscoAdapter
 from bcfuzzer.adapters.geth import GethAdapter
 from bcfuzzer.core.engine import BCFuzzerEngine, FuzzConfig
 from bcfuzzer.core.utils import PortAllocator
-from bcfuzzer.eval.bug_matcher import evaluate_findings
 
 ADAPTER_MAP = {
     "geth": GethAdapter,
@@ -45,7 +43,6 @@ def cmd_run(args: argparse.Namespace) -> int:
     out_root.mkdir(parents=True, exist_ok=True)
     port_alloc = PortAllocator(args.port_start, args.port_end)
 
-    findings_files: List[Path] = []
     summaries: Dict[str, dict] = {}
     for tgt in targets:
         adapter = _make_adapter(tgt, port_alloc)
@@ -74,24 +71,6 @@ def cmd_run(args: argparse.Namespace) -> int:
             "admission_counts": summary.admission_counts,
             "mei_stats": summary.mei_stats,
         }
-        findings_files.append(tgt_out / "findings.json")
-
-    if args.eval:
-        ev = evaluate_findings(findings_files)
-        (out_root / "evaluation.json").write_text(json.dumps(ev, indent=2))
-        print("\n=== POST-HOC BCB CATALOG EVALUATION ===")
-        print(f"Matched: {ev['total_matched']} / {ev['total_known']} ({ev['recall_pct']}%)")
-        for plat, st in ev["by_platform"].items():
-            print(f"  {plat:12s}: {st['found']:2d} / {st['total']:2d}")
-        if ev["missing_ids"]:
-            print("  Missing:", ", ".join(ev["missing_ids"]))
-    return 0
-
-
-def cmd_eval(args: argparse.Namespace) -> int:
-    paths = [Path(p) for p in args.findings]
-    ev = evaluate_findings(paths)
-    print(json.dumps(ev, indent=2))
     return 0
 
 
@@ -136,14 +115,9 @@ def main() -> int:
     p_run.add_argument("--keys", nargs="*", default=None, help="Restrict to specific config item keys")
     p_run.add_argument("--scopes", nargs="*", default=None, help="Restrict to specific deployment scopes")
     p_run.add_argument("--single-scope", action="store_true", help="Ablation mode: restrict strictly to single_validator scope")
-    p_run.add_argument("--no-config-gen", action="store_true", help="Ablation mode (BCFuzzer_C-): disable MEI, multi-scope, and coupled config modeling")
-    p_run.add_argument("--eval", action="store_true", help="Run post-hoc BCB catalog matcher after completion")
+    p_run.add_argument("--no-config-gen", action="store_true", help="Ablation mode: disable MEI, multi-scope, and coupled config modeling")
     p_run.add_argument("--quiet", action="store_true")
     p_run.set_defaults(func=cmd_run)
-
-    p_eval = sub.add_parser("eval", help="Evaluate one or more findings.json files against the BCB catalog")
-    p_eval.add_argument("findings", nargs="+", help="Paths to findings.json files")
-    p_eval.set_defaults(func=cmd_eval)
 
     p_list = sub.add_parser("list", help="List platform profiles, typed config schemas, and interaction corpora")
     p_list.add_argument("--target", choices=["geth", "fisco", "chainmaker", "aptos", "all"], default="all")

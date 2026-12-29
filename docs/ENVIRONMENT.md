@@ -1,6 +1,6 @@
 # Target Environment & Build Instructions
 
-BCFuzzer evaluates unmodified upstream binaries for bug discovery and startup admission, and source-instrumented builds for equal-budget 2-hour live-node line coverage. All experiments run strictly on isolated local clusters without public mainnet access.
+BCFuzzer runs unmodified upstream binaries for bug discovery and startup admission, and supports source-instrumented builds for live-node line coverage. All campaigns run strictly on isolated local clusters without public mainnet access.
 
 ## Pinned Target Versions
 

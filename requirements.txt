@@ -1,7 +1,5 @@
 PyYAML>=6.0
 requests>=2.31
-matplotlib>=3.8
-numpy>=1.24
 rlp>=4.0
 eth-utils>=2.0
 eth-account>=0.11
